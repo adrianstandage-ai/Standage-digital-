@@ -5,6 +5,7 @@
    Bindings: REVIEWS (KV), MAIL (send_email), optional ASSETS (static site). Secret/var OWNER_EMAIL (verified destination).
    Optional vars: ALLOW_ORIGIN (site that calls this from another domain), HOME_URL. */
 import { EmailMessage } from "cloudflare:email";
+import { handleUploads } from "./uploads.js";
 
 const T = {
   en: {
@@ -76,6 +77,9 @@ async function viaResend(env, subject, text, html) {
   });
   if (!r.ok) throw new Error("resend " + r.status + " " + (await r.text().catch(() => "")).slice(0, 200));
 }
+
+// One-line "email the owner" used by the upload login link
+const ownerMail = (env, subject, text, html) => env.MAIL_MODE === "log" ? console.log("MAIL>>", text) : env.MAIL_MODE === "resend" ? viaResend(env, subject, text, html) : sendMail(env, env.OWNER_EMAIL, subject, text, html);
 
 async function submit(request, env, url) {
   const origin = request.headers.get("origin");
@@ -152,6 +156,8 @@ export default {
     const url = new URL(request.url);
     CORS = env.ALLOW_ORIGIN ? { "access-control-allow-origin": env.ALLOW_ORIGIN, "vary": "Origin" } : {};
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...CORS, "access-control-allow-methods": "GET,POST", "access-control-allow-headers": "content-type", "access-control-max-age": "86400" } });
+    const up = await handleUploads(request, env, url, ownerMail);
+    if (up) return up;
     if (url.pathname === "/api/reviews" && request.method === "GET") {
       const list = (await env.REVIEWS.get("approved", "json")) || [];
       return json(list.map(({ name, role, rating, text, date }) => ({ name, role, rating, text, date })), 200, { "cache-control": "public, max-age=30" });
