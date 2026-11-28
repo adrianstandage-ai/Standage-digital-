@@ -2,7 +2,9 @@
   "name": "sd-reviews",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/m/*"] },
   "kv_namespaces": [{ "binding": "REVIEWS" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "sd-media" }],
   "vars": {
     "SITE_NAME": "Standage Digital",
     "FROM_EMAIL": "reviews@standagedigital.co.uk",

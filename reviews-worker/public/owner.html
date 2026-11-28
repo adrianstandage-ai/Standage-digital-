@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12212B">
+<title>Add photos and videos</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* BRAND: change these per site */
+:root{--bg:#F5F7F6;--surface:#fff;--ink:#12212B;--muted:#55636C;--line:#DCE3E0;--accent:#DDB44A;--accent-ink:#12212B;--ok:#2f8f5b;--bad:#c4473a;--r:20px;
+--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0A1B3A;--surface:#112A52;--ink:#E9EEF0;--muted:#A3B3CC;--line:#223F6E;--accent:#E6BC4E;color-scheme:dark}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--body);min-height:100vh}
+.wrap{max-width:620px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 90px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font-weight:600}
+.bar a,.bar button{color:inherit;background:none;border:0;font:inherit;font-size:.95rem;text-decoration:underline;padding:8px 0;cursor:pointer}
+.lang{display:flex;gap:6px}.lang button{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;font-weight:600}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h1{font:800 clamp(1.9rem,8.5vw,2.6rem)/1.05 var(--display);letter-spacing:-.02em;margin:6px 0 10px}
+h2{font:800 1.35rem/1.15 var(--display);margin:30px 0 12px;letter-spacing:-.01em}
+p{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=email],input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:13px 15px;width:100%;min-height:52px}
+input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:14px 22px;border-radius:999px;border:0;font:700 1.08rem var(--body);cursor:pointer;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#fff));color:var(--accent-ink);box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 40%,transparent);touch-action:manipulation}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--line)}
+.btn.danger{background:var(--bad);color:#fff;box-shadow:none}
+.btn[disabled]{opacity:.55}
+.btn+.btn{margin-top:10px}
+.pick{min-height:132px;flex-direction:column;border-radius:26px;font-size:1.25rem;gap:6px}
+.pick svg{width:38px;height:38px}
+.msg{font-weight:600;margin-top:12px}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+[hidden]{display:none!important}
+.queue{display:grid;gap:10px;margin-top:16px}
+.q{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px}
+.q .th{width:64px;height:64px;border-radius:12px;background:var(--line) center/cover;position:relative;overflow:hidden}
+.q .st{font-weight:600;font-size:.95rem}.q .st.err{color:var(--bad)}.q .st.ok{color:var(--ok)}
+.pg{height:8px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.it{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--line);border:0;padding:0;cursor:pointer}
+.it img{width:100%;height:100%;object-fit:cover;display:block}
+.it .play{position:absolute;left:6px;bottom:6px;background:#000a;color:#fff;border-radius:99px;font-size:.75rem;padding:3px 9px;font-weight:700}
+.it .x{position:absolute;right:6px;top:6px;width:34px;height:34px;border-radius:50%;background:#000b;color:#fff;display:grid;place-items:center;font-size:1.2rem;line-height:1}
+.sheet{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:10;padding:16px}
+.sheet .card{width:100%;max-width:520px;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.sheet img{width:100%;max-height:34vh;object-fit:cover;border-radius:14px;margin-bottom:14px}
+.empty{text-align:center;border:2px dashed var(--line);border-radius:var(--r);padding:28px 18px}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+@media (min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style></head><body>
+<div class="wrap">
+<div class="bar"><span class="lang" id="lang"><button data-l="en" type="button" aria-pressed="true">EN</button><button data-l="ro" type="button" aria-pressed="false">RO</button></span><span><a id="viewsite" href="/gallery/" data-t="view">See it on the website</a> &nbsp; <button id="logout" type="button" hidden data-t="logout">Log out</button></span></div>
+
+<section id="s-load"><div class="spin" style="margin:60px auto"></div></section>
+
+<section id="s-login" hidden>
+<h1 data-t="h_login">Add photos and videos to your website</h1>
+<p class="muted" data-t="p_login">Enter your email and we will send you a link. Tap it and you are in. No password.</p>
+<form class="card" id="f-login" novalidate>
+<label for="em" data-t="email">Your email</label>
+<input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" required>
+<button class="btn" id="b-login" type="submit" style="margin-top:14px" data-t="send">Send me the link</button>
+<p class="msg" id="m-login" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section id="s-app" hidden>
+<h1 data-t="h_app">Add to your website</h1>
+<p class="muted" data-t="p_app">Choose photos or videos from your phone. We shrink them for you, so it is quick.</p>
+<div class="card">
+<label for="cap" data-t="cap">Caption (optional)</label>
+<input id="cap" type="text" maxlength="200" data-ph="cap_ph" placeholder="Say a few words about it">
+<input id="file" type="file" accept="image/*,video/*" multiple hidden>
+<button class="btn pick" id="pick" type="button" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="pick">Add photos or videos</span></button>
+<p class="small muted" style="margin:12px 0 0" data-t="limits">Videos up to 60 seconds and 60 MB. Longer ones: trim them in your gallery first.</p>
+</div>
+<div class="queue" id="queue" aria-live="polite"></div>
+<h2 data-t="h_yours">On your website now</h2>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden><b data-t="empty_h">Nothing here yet</b><p class="muted" style="margin:6px 0 0" data-t="empty_p">Add your first photo and it shows up on your website straight away.</p></div>
+<p class="small muted" style="margin-top:14px" data-t="tapx">Tap a photo to remove it.</p>
+</section>
+</div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"><div class="card"><img id="sheet-img" alt=""><b data-t="rm_q" style="font-size:1.2rem;display:block;margin-bottom:12px">Take this off your website?</b><button class="btn danger" id="rm-yes" type="button" data-t="rm_yes">Yes, remove it</button><button class="btn alt" id="rm-no" type="button" data-t="rm_no">No, keep it</button></div></div>
+
+<script>
+(function(){
+"use strict";
+var S={
+en:{h_login:"Add photos and videos to your website",p_login:"Enter your email and we will send you a link. Tap it and you are in. No password.",email:"Your email",send:"Send me the link",sent:"Done. Check your email and tap the button inside. It can take a minute. Look in spam too.",bad_email:"That email does not look right.",slow:"Please wait a minute and try again.",mailfail:"We could not send the email. Please try again in a minute.",
+h_app:"Add to your website",p_app:"Choose photos or videos from your phone. We shrink them for you, so it is quick.",cap:"Caption (optional)",cap_ph:"Say a few words about it",pick:"Add photos or videos",limits:"Videos up to 60 seconds and 60 MB. Longer ones: trim them in your gallery first.",h_yours:"On your website now",tapx:"Tap a photo to remove it.",empty_h:"Nothing here yet",empty_p:"Add your first photo and it shows up on your website straight away.",
+view:"See it on the website",logout:"Log out",rm_q:"Take this off your website?",rm_yes:"Yes, remove it",rm_no:"No, keep it",
+prep:"Getting ready",up:"Uploading",done:"Done. It is on your website.",tobig:"Too big. Trim it to under 60 seconds and try again.",tolong:"Too long. Trim it to under 60 seconds.",badtype:"This kind of file does not work. Try a normal photo or video.",readfail:"Could not read this file.",neterr:"No signal. Try again.",login:"Please log in again.",full:"Your gallery is full. Remove some first.",fail:"Something went wrong. Try again.",video:"VIDEO"},
+ro:{h_login:"Adaugă poze și videoclipuri pe site",p_login:"Scrie emailul și îți trimitem un link. Apasă pe el și ești înăuntru. Fără parolă.",email:"Emailul tău",send:"Trimite-mi linkul",sent:"Gata. Verifică emailul și apasă butonul din el. Poate dura un minut. Uită-te și în spam.",bad_email:"Emailul nu pare corect.",slow:"Așteaptă un minut și încearcă din nou.",mailfail:"Nu am putut trimite emailul. Încearcă din nou într-un minut.",
+h_app:"Adaugă pe site",p_app:"Alege poze sau videoclipuri din telefon. Le micșorăm noi, așa că merge repede.",cap:"Descriere (opțional)",cap_ph:"Scrie câteva cuvinte",pick:"Adaugă poze sau videoclipuri",limits:"Videoclipuri până la 60 de secunde și 60 MB. Pe cele mai lungi, taie-le întâi în galerie.",h_yours:"Acum pe site",tapx:"Apasă pe o poză ca să o ștergi.",empty_h:"Încă nu e nimic aici",empty_p:"Adaugă prima poză și apare pe site imediat.",
+view:"Vezi pe site",logout:"Ieși",rm_q:"Scoatem asta de pe site?",rm_yes:"Da, șterge",rm_no:"Nu, las-o",
+prep:"Pregătesc",up:"Se încarcă",done:"Gata. Este pe site.",tobig:"Prea mare. Taie-l sub 60 de secunde și încearcă din nou.",tolong:"Prea lung. Taie-l sub 60 de secunde.",badtype:"Acest tip de fișier nu merge. Încearcă o poză sau un video obișnuit.",readfail:"Nu am putut citi fișierul.",neterr:"Fără semnal. Încearcă din nou.",login:"Intră din nou în cont.",full:"Galeria e plină. Șterge câteva întâi.",fail:"Ceva nu a mers. Încearcă din nou.",video:"VIDEO"}
+};
+var LANGS=(document.documentElement.getAttribute("data-langs")||"en,ro").split(",");
+var lang=(function(){try{var s=localStorage.getItem("sd_lang");if(s&&S[s])return s}catch(e){}return /^ro/i.test(navigator.language||"")?"ro":"en"})();
+var $=function(i){return document.getElementById(i)};
+function t(k){return (S[lang]||S.en)[k]||S.en[k]||k}
+function applyLang(){
+document.documentElement.lang=lang;
+[].forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=t(e.getAttribute("data-t"))});
+[].forEach.call(document.querySelectorAll("[data-ph]"),function(e){e.placeholder=t(e.getAttribute("data-ph"))});
+[].forEach.call($("lang").children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===lang)});
+try{localStorage.setItem("sd_lang",lang)}catch(e){}
+}
+if(LANGS.length<2)$("lang").hidden=true;
+$("lang").addEventListener("click",function(e){var l=e.target.getAttribute&&e.target.getAttribute("data-l");if(l){lang=l;applyLang()}});
+
+function show(id){["s-load","s-login","s-app"].forEach(function(s){$(s).hidden=s!==id});$("logout").hidden=id!=="s-app"}
+function api(path,opt){opt=opt||{};opt.credentials="same-origin";opt.headers=Object.assign({"x-sd":"1"},opt.headers||{});return fetch(path,opt)}
+
+/* ---------- login ---------- */
+$("f-login").addEventListener("submit",function(e){
+e.preventDefault();var m=$("m-login"),b=$("b-login"),em=$("em").value.trim();
+m.className="msg";m.textContent="";
+if(!/^\S+@\S+\.\S+$/.test(em)){m.className="msg err";m.textContent=t("bad_email");return}
+b.disabled=true;
+api("/api/owner/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em})}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
+b.disabled=false;
+if(x.s===429){m.className="msg err";m.textContent=t("slow")}
+else if(x.j.ok){m.className="msg ok";m.textContent=t("sent")}
+else{m.className="msg err";m.textContent=x.j.error==="email"?t("bad_email"):t("mailfail")}
+}).catch(function(){b.disabled=false;m.className="msg err";m.textContent=t("neterr")});
+});
+$("logout").addEventListener("click",function(){api("/api/owner/logout",{method:"POST"}).then(function(){show("s-login")})});
+
+/* ---------- gallery list ---------- */
+var items=[];
+function renderGrid(){
+var g=$("grid");g.textContent="";
+$("empty").hidden=items.length>0;
+items.forEach(function(it){
+var b=document.createElement("button");b.type="button";b.className="it";
+var src=it.kind==="video"?it.poster:it.url;
+if(src){var im=new Image();im.src=src;im.alt=it.caption||"";im.loading="lazy";b.appendChild(im)}
+if(it.kind==="video"){var p=document.createElement("span");p.className="play";p.textContent=t("video");b.appendChild(p)}
+var x=document.createElement("span");x.className="x";x.textContent="×";x.setAttribute("aria-hidden","true");b.appendChild(x);
+b.setAttribute("aria-label",t("rm_q"));
+b.addEventListener("click",function(){askRemove(it)});
+g.appendChild(b);
+});
+}
+function loadItems(){return fetch("/api/media?"+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(l){items=l;renderGrid()}).catch(function(){})}
+
+var rmTarget=null;
+function askRemove(it){rmTarget=it;var s=$("sheet-img");s.src=it.kind==="video"?(it.poster||""):it.url;s.hidden=!s.src;$("sheet").hidden=false;$("rm-no").focus()}
+$("rm-no").addEventListener("click",function(){$("sheet").hidden=true;rmTarget=null});
+$("sheet").addEventListener("click",function(e){if(e.target===$("sheet")){$("sheet").hidden=true;rmTarget=null}});
+$("rm-yes").addEventListener("click",function(){
+if(!rmTarget)return;var id=rmTarget.id;$("rm-yes").disabled=true;
+api("/api/owner/delete",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id})}).then(function(r){
+$("rm-yes").disabled=false;$("sheet").hidden=true;rmTarget=null;
+if(r.status===401){show("s-login");return}
+items=items.filter(function(x){return x.id!==id});renderGrid();
+}).catch(function(){$("rm-yes").disabled=false});
+});
+
+/* ---------- picking + preparing files ---------- */
+$("pick").addEventListener("click",function(){$("file").click()});
+$("file").addEventListener("change",function(){
+var files=[].slice.call(this.files||[]),cap=$("cap").value.trim();
+this.value="";
+if(!files.length)return;
+files.forEach(function(f){enqueue(f,cap)});
+$("cap").value="";
+});
+
+var running=false,jobs=[];
+function enqueue(file,cap){
+var el=document.createElement("div");el.className="q";
+el.innerHTML='<div class="th"></div><div><div class="st"></div><div class="pg"><i></i></div></div>';
+$("queue").prepend(el);
+var job={file:file,cap:cap,th:el.querySelector(".th"),st:el.querySelector(".st"),bar:el.querySelector("i"),el:el};
+setStatus(job,t("prep"));
+jobs.push(job);pump();
+}
+function setStatus(j,txt,cls){j.st.textContent=txt;j.st.className="st"+(cls?" "+cls:"")}
+function pump(){if(running)return;var j=jobs.shift();if(!j)return;running=true;
+process(j).then(function(){},function(e){setStatus(j,t(typeof e==="string"?e:"fail"),"err");j.bar.style.background="var(--bad)";j.bar.style.width="100%"}).then(function(){running=false;pump()})}
+
+function isVideo(f){return /^video\//.test(f.type)||/\.(mp4|mov|m4v|webm)$/i.test(f.name||"")}
+function process(j){
+var f=j.file;
+return (isVideo(f)?prepVideo(j):prepPhoto(j)).then(function(p){return send(j,p)});
+}
+function prepPhoto(j){
+var f=j.file;
+return decode(f).then(function(d){
+var MAX=1800,w=d.w,h=d.h,sc=Math.min(1,MAX/Math.max(w,h));
+var cw=Math.round(w*sc),ch=Math.round(h*sc),c=document.createElement("canvas");c.width=cw;c.height=ch;
+var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cw,ch);x.drawImage(d.src,0,0,cw,ch);
+if(d.close)d.close();
+return new Promise(function(res,rej){c.toBlob(function(b){if(!b)return rej("readfail");j.th.style.backgroundImage="url("+URL.createObjectURL(b)+")";res({blob:b,type:"image/jpeg",w:cw,h:ch,kind:"photo"})},"image/jpeg",0.82)});
+},function(){throw "readfail"});
+}
+function decode(f){
+if(window.createImageBitmap){
+return createImageBitmap(f,{imageOrientation:"from-image"}).catch(function(){return createImageBitmap(f)}).then(function(b){return{src:b,w:b.width,h:b.height,close:function(){b.close&&b.close()}}}).catch(function(){return viaImg(f)});
+}
+return viaImg(f);
+}
+function viaImg(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){res({src:im,w:im.naturalWidth,h:im.naturalHeight});setTimeout(function(){URL.revokeObjectURL(u)},3000)};im.onerror=function(){rej()};im.src=u})}
+function prepVideo(j){
+var f=j.file;
+if(f.size>60*1024*1024)return Promise.reject("tobig");
+return new Promise(function(res,rej){
+var v=document.createElement("video"),u=URL.createObjectURL(f),done=false;
+v.muted=true;v.playsInline=true;v.preload="metadata";
+var type=f.type||(/\.webm$/i.test(f.name)?"video/webm":/\.mov$/i.test(f.name)?"video/quicktime":"video/mp4");
+function finish(poster){if(done)return;done=true;URL.revokeObjectURL(u);res({blob:f,type:type,w:v.videoWidth||0,h:v.videoHeight||0,kind:"video",poster:poster})}
+var guard=setTimeout(function(){finish(null)},6000);   // some phones cannot decode a preview: upload anyway, no poster
+v.onloadedmetadata=function(){
+if(v.duration>61){clearTimeout(guard);done=true;URL.revokeObjectURL(u);return rej("tolong")}
+try{v.currentTime=Math.min(0.3,(v.duration||1)/3)}catch(e){clearTimeout(guard);finish(null)}
+};
+v.onseeked=function(){
+clearTimeout(guard);
+try{var s=Math.min(1,900/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement("canvas");c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+c.toBlob(function(b){if(b)j.th.style.backgroundImage="url("+URL.createObjectURL(b)+")";finish(b)},"image/jpeg",0.8)}catch(e){finish(null)}
+};
+v.onerror=function(){clearTimeout(guard);finish(null)};
+v.src=u;
+});
+}
+
+/* ---------- upload ---------- */
+function xhr(url,blob,type,onp){
+return new Promise(function(res,rej){
+var x=new XMLHttpRequest();x.open("POST",url);x.withCredentials=true;x.setRequestHeader("x-sd","1");x.setRequestHeader("content-type",type);
+if(onp&&x.upload)x.upload.onprogress=function(e){if(e.lengthComputable)onp(e.loaded/e.total)};
+x.onload=function(){var j={};try{j=JSON.parse(x.responseText)}catch(e){}res({s:x.status,j:j})};
+x.onerror=function(){rej("neterr")};x.ontimeout=x.onerror;x.send(blob);
+});
+}
+function send(j,p){
+setStatus(j,t("up")+" 0%");
+var q="?cap="+encodeURIComponent(j.cap)+"&w="+p.w+"&h="+p.h;
+return xhr("/api/owner/upload"+q,p.blob,p.type,function(f){j.bar.style.width=Math.round(f*100)+"%";setStatus(j,t("up")+" "+Math.round(f*100)+"%")}).then(function(r){
+if(r.s===401){show("s-login");throw "login"}
+if(r.s===413)throw "tobig";if(r.s===415)throw "badtype";if(r.s===409)throw "full";
+if(!r.j.ok)throw "fail";
+var item=r.j.item;
+if(p.kind==="video"&&p.poster){
+return xhr("/api/owner/poster?id="+item.id,p.poster,"image/jpeg").then(function(r2){if(r2.j&&r2.j.item)item=r2.j.item;return item}).catch(function(){return item});
+}
+return item;
+}).then(function(item){
+j.bar.style.width="100%";setStatus(j,t("done"),"ok");
+items.unshift(item);renderGrid();
+setTimeout(function(){j.el.style.transition="opacity .5s";j.el.style.opacity="0";setTimeout(function(){j.el.remove()},500)},4000);
+});
+}
+
+/* ---------- start ---------- */
+applyLang();
+api("/api/owner/me").then(function(r){return r.json()}).then(function(j){
+if(j.in){show("s-app");loadItems()}else show("s-login");
+}).catch(function(){show("s-login")});
+})();
+</script>
+</body></html>
