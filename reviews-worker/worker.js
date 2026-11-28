@@ -79,7 +79,7 @@ async function viaResend(env, subject, text, html) {
 }
 
 // One-line "email the owner" used by the upload login link
-const ownerMail = (env, subject, text, html) => env.MAIL_MODE === "log" ? console.log("MAIL>>", text) : env.MAIL_MODE === "resend" ? viaResend(env, subject, text, html) : sendMail(env, env.OWNER_EMAIL, subject, text, html);
+const ownerMail = (env, _to, subject, text, html) => env.MAIL_MODE === "log" ? console.log("MAIL>>", text) : env.MAIL_MODE === "resend" ? viaResend(env, subject, text, html) : sendMail(env, env.OWNER_EMAIL, subject, text, html);
 
 async function submit(request, env, url) {
   const origin = request.headers.get("origin");
