@@ -4,7 +4,7 @@
    Bindings: MEDIA (R2 bucket), REVIEWS (KV, shared with the reviews module; keys are prefixed "up:"/"lg:"/"ses:").
    Vars/secrets: OWNER_EMAIL, SITE_NAME, LANGS ("en" or "ro,en"), optional ALLOW_ORIGIN, HOME_URL, GALLERY_URL.
    Usage from worker.js:  const r = await handleUploads(request, env, url, mail); if (r) return r;
-   where mail(env, subject, text, html) sends an email to env.OWNER_EMAIL. */
+   where mail(env, to, subject, text, html) sends an email to the owner. */
 
 const MAX_PHOTO = 12 * 1024 * 1024;     // after the phone has shrunk it (normally ~300 KB)
 const MAX_VIDEO = 60 * 1024 * 1024;     // about 30 s of phone video
@@ -71,13 +71,14 @@ async function login(request, env, url, mail) {
   if (await env.REVIEWS.get("lg:rl:" + ip)) return jres(env, { ok: false, error: "slow" }, 429);
   await env.REVIEWS.put("lg:rl:" + ip, "1", { expirationTtl: 60 });
   // Same answer whether or not the address matches, so nobody can probe which address is the owner's.
-  if (email === String(env.OWNER_EMAIL || "").trim().toLowerCase()) {
+  const owner = String(env.UPLOAD_OWNER_EMAIL || env.OWNER_EMAIL || "").trim().toLowerCase();   // UPLOAD_OWNER_EMAIL lets us test on Ade's address first
+  if (email === owner) {
     const t = hex(20);
     await env.REVIEWS.put("lg:" + t, "1", { expirationTtl: 900 });
     const link = `${url.origin}/api/owner/verify?t=${t}`, L = langs(env);
     const text = `${L.map(l => T[l].intro).join("\n")}\n\n${L.map(l => T[l].btn + ": " + link).join("\n")}\n\n${L.map(l => T[l].ignore).join("\n")}\n`;
     const html = `<div style="font:18px/1.5 system-ui,Arial,sans-serif;color:#12212b;max-width:520px">${L.map(l => `<p>${esc(T[l].intro)}</p>`).join("")}<p style="margin:22px 0"><a href="${link}" style="display:block;text-align:center;background:#12212b;color:#fff;font-weight:bold;font-size:20px;padding:18px;border-radius:40px;text-decoration:none">${esc(T[L[0]].btn)}</a></p><p style="color:#55636c;font-size:15px">${L.map(l => esc(T[l].ignore)).join("<br>")}</p></div>`;
-    try { await mail(env, T[L[0]].subject(env.SITE_NAME || "your website"), text, html); }
+    try { await mail(env, owner, T[L[0]].subject(env.SITE_NAME || "your website"), text, html); }
     catch (e) { await env.REVIEWS.delete("lg:" + t); return jres(env, { ok: false, error: "mail" }, 502); }
   }
   return jres(env, { ok: true });

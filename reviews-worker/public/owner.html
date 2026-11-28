@@ -101,7 +101,7 @@ view:"Vezi pe site",logout:"Ieși",rm_q:"Scoatem asta de pe site?",rm_yes:"Da, �
 prep:"Pregătesc",up:"Se încarcă",done:"Gata. Este pe site.",tobig:"Prea mare. Taie-l sub 60 de secunde și încearcă din nou.",tolong:"Prea lung. Taie-l sub 60 de secunde.",badtype:"Acest tip de fișier nu merge. Încearcă o poză sau un video obișnuit.",readfail:"Nu am putut citi fișierul.",neterr:"Fără semnal. Încearcă din nou.",login:"Intră din nou în cont.",full:"Galeria e plină. Șterge câteva întâi.",fail:"Ceva nu a mers. Încearcă din nou.",video:"VIDEO"}
 };
 var LANGS=(document.documentElement.getAttribute("data-langs")||"en,ro").split(",");
-var lang=(function(){try{var s=localStorage.getItem("sd_lang");if(s&&S[s])return s}catch(e){}return /^ro/i.test(navigator.language||"")?"ro":"en"})();
+var lang=(function(){try{var s=localStorage.getItem("sd_lang");if(s&&S[s])return s}catch(e){}return LANGS[0]})();   /* first language in data-langs is the default; the EN/RO buttons switch */
 var $=function(i){return document.getElementById(i)};
 function t(k){return (S[lang]||S.en)[k]||S.en[k]||k}
 function applyLang(){
