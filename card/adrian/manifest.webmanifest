@@ -1,0 +1,25 @@
+{
+ "name": "Adrian Standage \u00b7 Standage Digital",
+ "short_name": "Adrian",
+ "description": "Digital business card",
+ "start_url": "/card/adrian/",
+ "scope": "/card/adrian/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0A1F44",
+ "theme_color": "#0A1F44",
+ "icons": [
+  {
+   "src": "/card/adrian/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/card/adrian/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
