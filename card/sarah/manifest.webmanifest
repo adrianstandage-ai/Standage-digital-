@@ -1,0 +1,32 @@
+{
+ "name": "Sarah Herald",
+ "short_name": "Sarah",
+ "description": "Digital contact card",
+ "id": "/card/sarah/",
+ "start_url": "/card/sarah/",
+ "scope": "/card/sarah/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1c1040",
+ "theme_color": "#1c1040",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
