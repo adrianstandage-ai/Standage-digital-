@@ -126,6 +126,32 @@ a{color:inherit}
 @keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
 @keyframes typ{0%{opacity:0;transform:translateY(10px)}12%,88%{opacity:1;transform:none}100%{opacity:0;height:0;padding:0}}
 @keyframes pop{to{opacity:1;transform:none}}
+
+/* Adalina story */
+.story{background:var(--bg)}
+.story .wrap{padding-block:60px 56px;max-width:760px}
+.story h2{font-size:clamp(2rem,8.5vw,3rem)}
+.story .big{font-size:1.25rem;line-height:1.45;font-weight:500}
+.story .eyebrow{color:var(--green)}
+.tl{list-style:none;margin:6px 0 0;padding:0 0 0 26px;display:grid;gap:22px;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--accent)}
+.tl li{position:relative;display:grid;gap:2px}
+.tl li::before{content:"";position:absolute;left:-26px;top:7px;width:17px;height:17px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl b{font-family:var(--display);font-size:1.4rem;line-height:1.15}
+.tl span{font-size:1.12rem;color:var(--muted)}
+.aphones{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 4px}
+.aphones figure{margin:0;display:grid;gap:10px;justify-items:center}
+.aphones figcaption{font-size:.95rem;color:var(--muted);font-weight:600}
+.apho{width:100%;max-width:230px;border-radius:26px;padding:6px;background:#0c1820;box-shadow:0 26px 50px -20px #12212bbb}
+.apho img{width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:21px}
+.story .sh{font-size:1.6rem;margin-top:14px}
+.built{list-style:none;margin:0;padding:0;display:grid}
+.built li{padding:15px 0 15px 40px;border-bottom:1px solid var(--line);font-size:1.1rem;line-height:1.45;position:relative}
+.built li:first-child{border-top:1px solid var(--line)}
+.built li::before{content:"\2713";position:absolute;left:0;top:15px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.built b{font-family:var(--display)}
+.story .honest{font-size:1.08rem;color:var(--muted);border-left:4px solid var(--accent);padding-left:14px}
+@media (min-width:820px){.aphones{gap:30px}.apho{max-width:260px}}
 .first5{font-size:.92rem;color:var(--band-muted)}
 .first5 b{color:var(--accent)}
 
@@ -650,12 +676,38 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.7
 </div></header>
 <main id="p-home" data-page="home">
 <header class="hero home"><i class="aur a"></i><i class="aur b"></i><i class="aur c"></i><div class="wrap">
-  <h1 data-split>A proper website for your business. <em>You message me, it's done.</em></h1>
-  <p class="lead">I'm Adrian Standage, and I live in Basingstoke. I build your site, then look after it, so you never have to touch a thing.</p>
-  <div class="cta-row"><a class="btn primary" href="/start/">Get my free draft</a><a class="btn ghost" href="/examples/">Browse examples</a></div>
-  <p class="first5">Christmas deal: <b>£99</b> starter website until 31 December (then £149). Free draft first, pay when it's live.</p>
-  <div class="swatches" role="group" aria-label="Try different colours on this page"><span>Your colours, your choice. Tap one:</span><button type="button" class="sw on" data-a="#C9A24A" data-i="#12212B" style="background:#C9A24A" aria-label="Gold"></button><button type="button" class="sw" data-a="#E39AB0" data-i="#2B1219" style="background:#E39AB0" aria-label="Rose"></button><button type="button" class="sw" data-a="#8CC7A1" data-i="#10241A" style="background:#8CC7A1" aria-label="Sage green"></button><button type="button" class="sw" data-a="#72B7E6" data-i="#0D2233" style="background:#72B7E6" aria-label="Sky blue"></button><button type="button" class="sw" data-a="#F28F6D" data-i="#2B1209" style="background:#F28F6D" aria-label="Coral"></button></div>
+  <span class="eyebrow" style="color:var(--accent)">A real Basingstoke story</span>
+  <h1 data-split>I built their website. <em>Now they're fully booked.</em></h1>
+  <p class="lead">Adalina Cleaning are two local cleaners. I built their site, their phone app and their business cards. Within a week of going live, they had a new customer.</p>
+  <div class="cta-row"><a class="btn primary" href="/start/">Get my free draft</a><a class="btn ghost" href="#story">See what I built</a></div>
+  <p class="first5">Free draft first. You pay when it's live.</p>
 </div></header>
+
+<section class="story" id="story" aria-labelledby="storyh"><div class="wrap">
+  <span class="eyebrow rv">The proof</span>
+  <h2 class="rv" style="--d:1" id="storyh">Adalina Cleaning, Basingstoke</h2>
+  <p class="big rv" style="--d:2">Adina and Alina clean offices and homes around Basingstoke. Here's what I built for them, and what I can build for your business.</p>
+  <ol class="tl">
+    <li class="rv"><b>Day one</b><span>Their site goes live on their own web address.</span></li>
+    <li class="rv"><b>One week on</b><span>A new customer, through the quote form on their site.</span></li>
+    <li class="rv"><b>Now</b><span>Fully booked.</span></li>
+  </ol>
+  <div class="aphones rv">
+    <figure><div class="apho"><img src="/img/adalina/home.webp" width="520" height="1125" loading="lazy" alt="The home page of the Adalina Cleaning website on a phone"></div><figcaption>Their home page</figcaption></figure>
+    <figure><div class="apho"><img src="/img/adalina/quote.webp" width="520" height="1125" loading="lazy" alt="The quote form on the Adalina Cleaning website on a phone"></div><figcaption>Their quote form</figcaption></figure>
+  </div>
+  <h3 class="rv sh">What I built for them</h3>
+  <ul class="built rv">
+    <li><b>A website</b> that does one job: get people to ask for a quote.</li>
+    <li><b>A quote form</b> that asks "how did you find us?", so they know what's working.</li>
+    <li><b>A phone app</b> for the owners, with their customers in one place.</li>
+    <li><b>Reviews they approve</b> before anything shows, and a page for their own photos.</li>
+    <li><b>Digital business cards</b> they share in local Facebook groups.</li>
+  </ul>
+  <p class="honest rv">I can't promise you the same. Their result came from good cleaning, hard work and quick replies, with a site that made it easy to ask. Mine is the part that makes it easy.</p>
+  <div class="cta-row rv"><a class="btn primary" href="/start/">Get my free draft</a><a class="btn ghost" href="https://adalinacleaning.co.uk" target="_blank" rel="noopener">Visit their site</a></div>
+  <p class="small rv">Shared with Adina and Alina's OK.</p>
+</div></section>
 
 <div class="marq" aria-hidden="true"><div><span>Barbers</span><span>Hair and nails</span><span>Cafés</span><span>Restaurants</span><span>Takeaways</span><span>Garages</span><span>Electricians</span><span>Plumbers</span><span>Builders</span><span>Dog groomers</span><span>Local businesses</span><span>Barbers</span><span>Hair and nails</span><span>Cafés</span><span>Restaurants</span><span>Takeaways</span><span>Garages</span><span>Electricians</span><span>Plumbers</span><span>Builders</span><span>Dog groomers</span><span>Local businesses</span></div></div>
 
