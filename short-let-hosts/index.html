@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website for Airbnb hosts and landlords in Basingstoke | Standage Digital</title>
+<meta name="description" content="A booking website, Google profile and guest guide for Basingstoke short-let hosts and landlords. Local help from Adrian Standage, with no cut of your bookings. Free draft before you pay.">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://standagedigital.co.uk/short-let-hosts/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your own booking website, for Basingstoke short-let hosts">
+<meta property="og:description" content="Booking site, Google profile and guest guide, set up by a local. No cut of your bookings. Free draft before you pay.">
+<meta property="og:url" content="https://standagedigital.co.uk/short-let-hosts/">
+<meta property="og:image" content="https://standagedigital.co.uk/short-let-hosts/img/hero.webp">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Direct-booking website for short-let hosts","serviceType":"Website design for holiday-let and Airbnb hosts","provider":{"@type":"ProfessionalService","name":"Standage Digital","url":"https://standagedigital.co.uk/","telephone":"+447751435993","address":{"@type":"PostalAddress","addressLocality":"Basingstoke","addressRegion":"Hampshire","addressCountry":"GB"}},"areaServed":["Basingstoke","Winchester","Alton","Fleet","Farnham","Newbury"],"offers":[{"@type":"Offer","name":"Setup","price":"295","priceCurrency":"GBP"},{"@type":"Offer","name":"Monthly plan","price":"45","priceCurrency":"GBP"},{"@type":"Offer","name":"Monthly plan plus guest guide and Google posts","price":"79","priceCurrency":"GBP"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Will I get more bookings?","acceptedAnswer":{"@type":"Answer","text":"I can't promise that. I set up the pieces that make it easy for guests to book you direct. Whether they do depends on your place, your photos, your price and how quickly you reply."}},
+{"@type":"Question","name":"Do I have to leave Airbnb or Booking.com?","acceptedAnswer":{"@type":"Answer","text":"No. Most hosts keep their listings and add their own site next to them."}},
+{"@type":"Question","name":"Do you take a cut of my bookings?","acceptedAnswer":{"@type":"Answer","text":"No. You pay the setup and the monthly plan. Guests pay you, not me."}},
+{"@type":"Question","name":"Do you clean the properties?","acceptedAnswer":{"@type":"Answer","text":"No. I can introduce local cleaners and handymen I've checked. You deal with them directly."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FBF8F2;--sand:#F3ECDF;--ink:#12212B;--muted:#4F5F69;--line:rgba(18,33,43,.12);--gold:#DDB44A;--gold2:#B98A1E;--green:#1E8A5A;--sky:#E4F1F2;--navy:#0A1F44;
+--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);overflow-x:hidden;padding-bottom:84px}
+h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.025em;font-weight:800}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;padding:10px 14px;z-index:99;border-radius:8px}
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s,box-shadow .3s}
+.top.solid{background:rgba(251,248,242,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:19px}
+.brand svg{flex:none}
+.navl{display:none;gap:26px;font-weight:600;font-size:16px}.navl a{text-decoration:none;opacity:.8}.navl a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--ink);color:#fff;font:700 17px var(--body);text-decoration:none;border:0;cursor:pointer;box-shadow:0 18px 34px -18px rgba(18,33,43,.9);transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.btn.gold{background:linear-gradient(180deg,#EBC45C,#DDB44A);color:#241a02;box-shadow:0 18px 34px -16px rgba(185,138,30,.9)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--ink)}
+.btn.sm{min-height:46px;padding:0 20px;font-size:15.5px}
+/* hero */
+.hero{position:relative;padding-top:66px;overflow:hidden}
+.hero .ph{position:relative;margin:0 14px;height:min(33svh,290px);border-radius:0 0 34px 34px;overflow:hidden;margin-top:6px;border-radius:30px}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:kb 24s ease-out both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.0) 55%,rgba(18,33,43,.18))}
+.chip{position:absolute;z-index:3;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.3;box-shadow:0 20px 40px -18px rgba(18,33,43,.6);display:flex;gap:10px;align-items:center;animation:bob 6s ease-in-out infinite}
+.chip i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green)}
+.chip i svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.chip small{display:block;color:var(--muted);font-size:12px}
+.chip.c1{left:14px;bottom:16px}.chip.c2{right:14px;top:16px;animation-delay:-3s}.chip.c2 i{background:var(--gold)}.chip.c2 i svg{stroke:#241a02}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.hero .txt{padding:24px 22px 44px;max-width:1160px;margin:0 auto}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold2);margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.eyebrow:before{content:"";width:30px;height:2px;background:var(--gold)}
+.hero h1{font-size:clamp(44px,12.5vw,96px);margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--green);position:relative;white-space:nowrap}
+.hero h1 em:after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.14em;background:var(--gold);border-radius:99px;transform:scaleX(0);transform-origin:left;animation:ul 1s .9s cubic-bezier(.2,.8,.2,1) forwards;z-index:-1}
+@keyframes ul{to{transform:scaleX(1)}}
+.w{display:inline-block;opacity:0;transform:translateY(.5em);animation:wi .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + 150ms)}
+@keyframes wi{to{opacity:1;transform:none}}
+.lead{font-size:20px;color:var(--muted);max-width:560px;margin-bottom:26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.fine{margin-top:16px;font-size:15px;color:var(--muted)}
+/* marquee */
+.mq{background:var(--navy);color:#F5E9C8;overflow:hidden;white-space:nowrap;padding:17px 0;font-family:var(--display);font-weight:700;font-size:19px}
+.mq div{display:inline-block;animation:mq 38s linear infinite}
+.mq span{margin:0 22px}.mq span:after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:44px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:92px 0 0}
+.k{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold2);margin-bottom:12px}
+h2.t{font-size:clamp(36px,9vw,64px);margin-bottom:16px;max-width:760px}
+h2.t em{font-style:normal;color:var(--green)}
+.sub{color:var(--muted);max-width:600px;margin-bottom:28px}
+/* feature rows */
+.row{display:grid;gap:26px;align-items:center;margin-bottom:68px}
+.row .pic{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/4.3;box-shadow:0 40px 70px -40px rgba(18,33,43,.75)}
+.row .pic img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform}
+.row h3{font-size:clamp(30px,7vw,44px);margin-bottom:12px}
+.row p{color:var(--muted);margin-bottom:14px}
+.tag{display:inline-block;font-size:13.5px;font-weight:700;background:var(--sky);color:#0d5a68;border-radius:999px;padding:5px 13px;margin:0 6px 8px 0}
+.num{font-family:var(--display);font-weight:800;font-size:15px;color:var(--gold2);letter-spacing:.14em;margin-bottom:6px}
+/* phone */
+.demo{background:linear-gradient(180deg,var(--sky),#F5F9F8);border-radius:36px;padding:44px 22px;display:grid;gap:36px;align-items:center;margin-top:0}
+.phone{width:min(300px,86%);margin:0 auto;border-radius:44px;background:#0f1a22;padding:11px;box-shadow:0 50px 80px -40px rgba(10,31,68,.8);transform:rotate(-2deg);transition:transform .5s}
+.phone:hover{transform:rotate(0)}
+.scr{border-radius:34px;overflow:hidden;background:#fff;font-size:15px}
+.scr .im{height:150px;background:url(img/living.webp) center/cover}
+.scr .in{padding:16px}
+.scr h4{font-family:var(--display);font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.scr .m{color:var(--muted);font-size:13px;margin:3px 0 12px}
+.pl{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.pl button{font:600 13px var(--body);padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:36px}
+.pl button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nt{display:flex;align-items:center;justify-content:space-between;background:var(--sand);border-radius:14px;padding:8px 10px;margin-bottom:10px;font-weight:600}
+.nt button{width:36px;height:36px;border-radius:50%;border:0;background:#fff;font:700 20px var(--body);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 12px}
+.tot b{font-family:var(--display);font-size:28px}
+.scr .go{display:block;text-align:center;background:linear-gradient(180deg,#EBC45C,#DDB44A);border-radius:14px;padding:12px;font-weight:700;color:#241a02}
+.scr .cap{font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px}
+.demo h2{margin-bottom:12px}
+ul.ticks{list-style:none;margin:6px 0 22px}
+ul.ticks li{padding:8px 0 8px 36px;position:relative}
+ul.ticks li:before{content:"";position:absolute;left:0;top:11px;width:22px;height:22px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+/* calculator */
+.calc{background:var(--navy);color:#fff;border-radius:36px;padding:38px 22px;position:relative;overflow:hidden}
+.calc:before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(221,180,74,.35),transparent 66%)}
+.calc .k{color:#EBCB86}.calc h2 em{color:#EBCB86}
+.calc p{color:#C7D3E6}
+.ctl{margin:20px 0}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:16px;margin-bottom:2px}
+.ctl label b{color:#EBCB86}
+input[type=range]{width:100%;height:40px;accent-color:var(--gold);cursor:pointer}
+.out{display:grid;gap:12px;margin-top:22px;position:relative}
+.o{background:rgba(255,255,255,.09);border-radius:20px;padding:18px 20px}
+.o span{font-size:15px;color:#C7D3E6}.o b{display:block;font-family:var(--display);font-size:38px;line-height:1.1}
+.o.win{background:linear-gradient(180deg,#EBC45C,#DDB44A);color:#241a02}.o.win span{color:#4a3706}
+.verdict{margin-top:16px;font-size:15.5px;color:#DCE5F3;min-height:3em}
+.small{font-size:14px;color:#9FB0CC}
+/* price */
+.prices{display:grid;gap:16px}
+.pr{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px 24px;box-shadow:0 30px 60px -44px rgba(18,33,43,.7)}
+.pr.best{border:2px solid var(--gold);position:relative}
+.pr.best:before{content:"Most pick this";position:absolute;top:-14px;left:22px;background:var(--gold);color:#241a02;font-weight:700;font-size:13px;padding:4px 14px;border-radius:99px}
+.pr h3{font-size:26px;margin-bottom:4px}.pr .big{font-family:var(--display);font-weight:800;font-size:46px;letter-spacing:-.03em}
+.pr .big small{font-size:17px;font-weight:600;color:var(--muted);letter-spacing:0}
+.pr ul{list-style:none;margin:14px 0 0}.pr li{padding:6px 0 6px 28px;position:relative;font-size:17px}
+.pr li:before{content:"";position:absolute;left:0;top:13px;width:14px;height:8px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+/* honest */
+.honest{background:var(--sand);border-radius:32px;padding:34px 24px}
+.honest h2{font-size:clamp(30px,7vw,44px);margin-bottom:14px}
+.honest li{margin:0 0 10px 20px}
+/* gallery strip */
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 22px;margin:0 -22px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 78%;max-width:380px;aspect-ratio:4/5;border-radius:26px;overflow:hidden;scroll-snap-align:center;box-shadow:0 30px 50px -34px rgba(18,33,43,.7)}
+.strip img{width:100%;height:100%;object-fit:cover}
+/* story */
+.story{display:grid;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:32px;padding:28px 22px}
+.story img{border-radius:20px;max-width:230px;margin:0 auto;box-shadow:0 30px 50px -30px rgba(18,33,43,.7)}
+/* form */
+.sheet{background:#fff;border-radius:34px;padding:30px 22px;box-shadow:0 50px 90px -50px rgba(18,33,43,.65);border:1px solid var(--line)}
+.sheet h2{font-size:clamp(30px,7vw,44px);margin-bottom:8px}
+.fg{display:grid;gap:14px;margin:18px 0}
+label.l{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sheet input,.sheet select{width:100%;min-height:56px;font:inherit;font-size:17px;padding:10px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none}
+.sheet input:focus,.sheet select:focus{outline:3px solid rgba(221,180,74,.5);border-color:var(--gold)}
+details{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 22px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details p{margin-top:10px;color:var(--muted)}
+footer{margin-top:90px;background:var(--navy);color:#B9C6DA;padding:44px 0 40px;font-size:15.5px}
+footer a{color:#EBCB86}footer .fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(251,248,242,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;transform:translateY(110%);transition:transform .4s}
+.bar.on{transform:none}.bar a{flex:1}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(min-width:860px){
+ body{padding-bottom:0}.bar{display:none}
+ .navl{display:flex}
+ .hero{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center;max-width:1280px;margin:0 auto;padding:66px 22px 40px;min-height:min(860px,100svh)}
+ .hero .txt{padding:0;order:1}.hero .ph{order:2;margin:0;height:min(78svh,700px);border-radius:44px}
+ .row{grid-template-columns:1fr 1fr;gap:70px;margin-bottom:96px}.row.flip .pic{order:2}
+ .demo{grid-template-columns:.9fr 1.1fr;padding:64px 60px}.phone{width:310px}
+ .prices{grid-template-columns:repeat(3,1fr)}
+ .out{grid-template-columns:repeat(3,1fr)}
+ .story{grid-template-columns:240px 1fr;padding:34px 44px}
+ .strip{margin:0;padding:4px 0 22px;display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}.strip figure{max-width:none;flex:none}
+ .honest{padding:54px 56px}.calc{padding:56px 56px}.sheet{padding:48px 56px}.fg{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.w{opacity:1;transform:none}.hero h1 em:after{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"><div class="wrap nav">
+  <a class="brand" href="/" aria-label="Standage Digital home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2C10 2 2 9.4 2 18.6c0 5 2.4 9.4 6.2 12.4L6.5 38l8.3-3.9c1.6.4 3.4.6 5.2.6 10 0 18-7.4 18-16.6S30 2 20 2z" fill="#C9A24A"/><text x="20" y="26.5" text-anchor="middle" font-family="Bricolage Grotesque, Trebuchet MS, sans-serif" font-weight="800" font-size="21" fill="#12212B">S</text></svg>Standage Digital</a>
+  <nav class="navl" aria-label="Page"><a href="#what">What you get</a><a href="#keep">Fees</a><a href="#price">Prices</a><a href="#faq">Questions</a></nav>
+  <a class="btn sm gold" href="#talk">Free draft</a>
+</div></header>
+
+<main id="main">
+<div class="hero">
+  <div class="ph">
+    <img src="img/hero.webp" width="1400" height="933" alt="A bright, tidy holiday-let living room with a sofa, dining table and big window" fetchpriority="high">
+    <div class="chip c2"><i><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM4 8l8 6 8-6"/></svg></i><div><b>New enquiry</b><small>3 nights · 2 guests · example</small></div></div>
+    <div class="chip c1"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><div><b>Guest guide ready</b><small>Wi-Fi, check-in, bins · example</small></div></div>
+  </div>
+  <div class="txt">
+    <div class="eyebrow">For Basingstoke short-let hosts</div>
+    <h1 aria-label="Let guests book you direct.">
+      <span class="w" style="--i:0">Let</span> <span class="w" style="--i:1">guests</span> <span class="w" style="--i:2">book</span> <span class="w" style="--i:3"><em>you</em></span> <span class="w" style="--i:4"><em>direct.</em></span></h1>
+    <p class="lead">I set up your own booking website, your Google profile and a guest guide for your place. One local person, no cut of your bookings.</p>
+    <div class="ctas"><a class="btn gold" href="#talk">Get my free draft</a><a class="btn line" href="#keep">See the fee sums</a></div>
+    <p class="fine">Free draft first. You pay when you're happy with it.</p>
+  </div>
+</div>
+
+<div class="mq" aria-hidden="true"><div><span>Your own booking site</span><span>Google profile</span><span>Guest guide and QR</span><span>Reviews you control</span><span>Cleaner intros</span><span>Local to Basingstoke</span><span>Your own booking site</span><span>Google profile</span><span>Guest guide and QR</span><span>Reviews you control</span><span>Cleaner intros</span><span>Local to Basingstoke</span></div></div>
+
+<div class="wrap">
+<section id="what">
+  <div class="k rv">What you get</div>
+  <h2 class="t rv">Everything a guest looks for. <em>In one place.</em></h2>
+  <p class="sub rv">You keep Airbnb and Booking.com if you like them. This sits next to them, so a guest who finds you on Google or hears about you from a friend can book you without a middleman.</p>
+
+  <div class="row">
+    <div class="pic rv"><img data-par src="img/living.webp" width="1400" height="934" loading="lazy" alt="Bright living room in a short-let flat"></div>
+    <div class="rv"><div class="num">01</div><h3>Your own booking site</h3>
+      <p>Photos, dates, prices and an enquiry form, built to read well on a phone. Guests ask to book, and it lands straight in your inbox and on your phone.</p>
+      <span class="tag">Date and price check</span><span class="tag">Enquiry form</span><span class="tag">"Why book direct"</span></div>
+  </div>
+  <div class="row flip">
+    <div class="pic rv"><img data-par src="img/view.webp" width="1400" height="933" loading="lazy" alt="Light apartment lounge with a view"></div>
+    <div class="rv"><div class="num">02</div><h3>Found on Google</h3>
+      <p>I set up and tidy your Google Business Profile and add a "Review us on Google" button, so people who search for your place find the real you. I can't promise where you'll show up, but I'll set it up properly.</p></div>
+  </div>
+  <div class="row">
+    <div class="pic rv"><img data-par src="img/plants.webp" width="1400" height="1042" loading="lazy" alt="Cosy flat living area with plants and natural light"></div>
+    <div class="rv"><div class="num">03</div><h3>A guest guide on their phone</h3>
+      <p>Wi-Fi, check-in, bins, parking and your favourite local spots, on one page. Put a QR code in the flat and the same questions stop landing in your messages at 11pm. No app to download.</p></div>
+  </div>
+  <div class="row flip">
+    <div class="pic rv"><img data-par src="img/sofa.webp" width="1400" height="933" loading="lazy" alt="Tidy sofa and window in a holiday let"></div>
+    <div class="rv"><div class="num">04</div><h3>Reviews you control</h3>
+      <p>Guests leave a review on your site. You get an email and approve it with one tap before anything shows. Only real reviews from real guests, nothing made up. You can take one down whenever you want.</p></div>
+  </div>
+  <div class="row">
+    <div class="pic rv"><img data-par src="img/kitchen2.webp" width="1400" height="839" loading="lazy" alt="Clean bright kitchen ready for guests"></div>
+    <div class="rv"><div class="num">05</div><h3>Changeover help, from people I trust</h3>
+      <p>I'm not a cleaning company and I won't pretend to be. But I know local cleaners and handymen, and I can introduce you. You deal with them directly, and they tell you if they've got room.</p></div>
+  </div>
+</section>
+
+<section id="see">
+  <div class="demo">
+    <div class="rv">
+      <div class="k">Try it</div>
+      <h2 class="t">This is what your guests would see</h2>
+      <ul class="ticks"><li>Pick a place and a number of nights</li><li>See the price straight away</li><li>Tap to ask to book</li></ul>
+      <p class="small" style="color:var(--muted)">Example place and example prices. Nothing is sent.</p>
+    </div>
+    <div class="rv"><div class="phone"><div class="scr">
+      <div class="im" role="img" aria-label="Example place"></div>
+      <div class="in">
+        <h4 id="pn">The Mews Flat</h4><div class="m" id="pm">1 bed · sleeps 2 · near the station</div>
+        <div class="pl" role="group" aria-label="Choose an example place"><button type="button" aria-pressed="true" data-n="The Mews Flat" data-m="1 bed · sleeps 2 · near the station" data-p="95" data-i="living">Mews</button><button type="button" aria-pressed="false" data-n="Willow Cottage" data-m="2 bed · sleeps 4 · village edge" data-p="120" data-i="bedroom">Cottage</button><button type="button" aria-pressed="false" data-n="The Old Dairy" data-m="3 bed · sleeps 5 · countryside" data-p="150" data-i="kitchen">Dairy</button></div>
+        <div class="nt"><button type="button" id="nm" aria-label="One night fewer">−</button><span id="nn">3 nights</span><button type="button" id="np" aria-label="One night more">+</button></div>
+        <div class="tot"><span>Total</span><b id="tt">£285</b></div>
+        <div class="go">Ask to book</div><div class="cap">Example only</div>
+      </div></div></div></div>
+  </div>
+</section>
+
+<section id="keep">
+  <div class="calc rv">
+    <div class="k">The fee sums</div>
+    <h2 class="t">What could <em>you</em> keep?</h2>
+    <p>Booking sites take a cut from the guest, the host, or both. Move the sliders to your own numbers. Only the bookings that come direct count, and that's the part nobody can promise.</p>
+    <div class="ctl"><label for="s1">Booked nights a month <b id="v1"></b></label><input id="s1" type="range" min="2" max="28" value="14"></div>
+    <div class="ctl"><label for="s2">Price per night <b id="v2"></b></label><input id="s2" type="range" min="40" max="300" step="5" value="110"></div>
+    <div class="ctl"><label for="s3">Fee the platform takes <b id="v3"></b></label><input id="s3" type="range" min="3" max="20" value="15"></div>
+    <div class="ctl"><label for="s4">Share that book direct <b id="v4"></b></label><input id="s4" type="range" min="5" max="100" step="5" value="25"></div>
+    <div class="out"><div class="o"><span>Platform fees on those nights</span><b id="o1">£0</b></div><div class="o win"><span>Kept a month (card fees about 2% taken off)</span><b id="o2">£0</b></div><div class="o"><span>Over a year</span><b id="o3">£0</b></div></div>
+    <p class="verdict" id="vd"></p>
+    <p class="small" style="margin-top:12px">Example sums only. Real fees depend on the platform and your settings, so check your own statements. I don't promise bookings or savings.</p>
+  </div>
+</section>
+
+<section id="price">
+  <div class="k rv">Prices</div>
+  <h2 class="t rv">Clear prices. <em>No cut of your bookings.</em></h2>
+  <p class="sub rv">One setup fee, then a monthly plan. 12 month minimum on the plans. Guests pay you, never me.</p>
+  <div class="prices">
+    <div class="pr rv"><h3>Setup</h3><div class="big">£295</div><ul><li>Booking website, built around your place</li><li>Google Business Profile set up</li><li>Reviews and enquiry form</li><li>Free draft before you pay</li></ul></div>
+    <div class="pr best rv"><h3>Monthly</h3><div class="big">£45<small> /month</small></div><ul><li>Your site kept live and safe</li><li>Reviews approved by one tap</li><li>Small changes by WhatsApp</li><li>Your own web address, in your name</li></ul></div>
+    <div class="pr rv"><h3>Monthly plus</h3><div class="big">£79<small> /month</small></div><ul><li>Everything in £45</li><li>Guest guide kept up to date</li><li>Google profile posts</li><li>A monthly check-in from me</li></ul></div>
+  </div>
+  <p class="small rv" style="margin-top:16px;color:var(--muted)">Prices as of now. Full terms are on the <a href="/terms/">terms page</a>.</p>
+</section>
+
+<section>
+  <div class="honest rv">
+    <div class="k">Straight talk</div>
+    <h2>What I won't do</h2>
+    <ul><li>I'm not a management company. I don't take over your guests or take a percentage.</li>
+    <li>I can't promise bookings or savings. I set up what makes it easy for people to book you.</li>
+    <li>I don't take payments for you or hold your money.</li>
+    <li>I don't clean or fix things. I introduce you to people who do. If I ever get a small thank-you from one of them, I'll tell you.</li>
+    <li>I don't give legal or tax advice. For insurance, licences or council rules on short lets, check with your own insurer or the council.</li></ul>
+  </div>
+</section>
+
+<section>
+  <div class="story rv">
+    <img src="/img/adalina/home.webp" width="520" height="1125" loading="lazy" alt="The Adalina Cleaning website on a phone">
+    <div><div class="k">Proof I build things that work</div><h2 style="font-size:clamp(28px,6vw,40px);margin-bottom:10px">Adalina Cleaning, Basingstoke</h2><p style="color:var(--muted);margin-bottom:16px">I built a site for two local cleaners, with a quote form, a phone app and business cards. They got a new customer within a week of going live. I can't promise the same, but it's the same care I'd put into yours.</p><a class="btn sm line" href="https://adalinacleaning.co.uk" target="_blank" rel="noopener">Visit their site</a></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="k rv">Questions</div>
+  <h2 class="t rv">Quick answers</h2>
+  <details class="rv"><summary>Will I get more bookings?</summary><p>I can't promise that. I set up the pieces that make it easy for guests to book you direct. Whether they do depends on your place, your photos, your price and how quickly you reply.</p></details>
+  <details class="rv"><summary>Do I have to leave Airbnb or Booking.com?</summary><p>No. Most hosts keep their listings and add their own site next to them.</p></details>
+  <details class="rv"><summary>I've only got one flat. Is it worth it?</summary><p>That's for you to judge with your own numbers. Try the sliders above. If it wouldn't pay for itself, I'll tell you rather than sell it to you.</p></details>
+  <details class="rv"><summary>I'm a landlord, not an Airbnb host. Can you help?</summary><p>Yes. A simple site and Google profile for your lettings works the same way. Message me what you've got.</p></details>
+  <details class="rv"><summary>Who owns the website address?</summary><p>You do. It's registered in your name.</p></details>
+  <details class="rv"><summary>What if I want to stop?</summary><p>The plans have a 12 month minimum. After that you can stop any time, and the address stays yours.</p></details>
+</section>
+
+<section id="talk">
+  <form class="sheet rv" id="f">
+    <div class="k">Free draft</div>
+    <h2>Tell me about your place</h2>
+    <p style="color:var(--muted)">Four quick bits. It opens WhatsApp with your message ready to send, so I get it and you get a real reply from me.</p>
+    <div class="fg">
+      <div><label class="l" for="fn">Your name</label><input id="fn" autocomplete="given-name" placeholder="First name is fine"></div>
+      <div><label class="l" for="ft">What do you have?</label><select id="ft"><option>an Airbnb or short-let</option><option>a holiday let</option><option>a few rental properties</option><option>a lettings business</option><option>something else</option></select></div>
+      <div><label class="l" for="fp">How many places?</label><select id="fp"><option>1</option><option>2 to 3</option><option>4 or more</option></select></div>
+      <div><label class="l" for="fa">Which area?</label><input id="fa" placeholder="e.g. Basingstoke, Fleet"></div>
+    </div>
+    <button class="btn gold" style="width:100%" type="submit">Open WhatsApp</button>
+    <p class="fine" style="text-align:center">Or email <a href="mailto:hello@standagedigital.co.uk?subject=Free%20draft%20for%20my%20short-let">hello@standagedigital.co.uk</a> or call <a href="tel:+447751435993">07751 435993</a>.</p>
+  </form>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="fl"><a href="/">Home</a><a href="/examples/">Examples</a><a href="/website-cost-basingstoke/">What a website costs</a><a href="/google-business-profile-basingstoke/">Google profile help</a><a href="/reviews/">Reviews</a><a href="/terms/">Terms</a></div>
+  <p>Standage Digital · Adrian Standage · Basingstoke, Hampshire · <a href="tel:+447751435993">07751 435993</a> · <a href="mailto:hello@standagedigital.co.uk">hello@standagedigital.co.uk</a></p>
+  <p style="margin-top:10px;opacity:.75">Photos are free-licence examples (Unsplash) standing in for real photos of your place. Fee figures are example sums, not promises.</p>
+</div></footer>
+<div class="bar" id="bar"><a class="btn sm gold" href="#talk">Get my free draft</a></div>
+
+<script>
+const $=id=>document.getElementById(id),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const top_=$('top'),bar=$('bar');
+function onS(){top_.classList.toggle('solid',scrollY>40);bar.classList.toggle('on',scrollY>520)}
+addEventListener('scroll',onS,{passive:true});onS();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)});
+/* parallax */
+const pars=[...document.querySelectorAll('[data-par]')];
+function par(){if(rm)return;const h=innerHeight;pars.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const p=(r.top+r.height/2-h/2)/h;im.style.transform='translateY('+(p*-9).toFixed(2)+'%)'})}
+addEventListener('scroll',par,{passive:true});addEventListener('resize',par);par();
+/* phone demo */
+let price=95,nights=3;const money=n=>'£'+Math.round(n).toLocaleString('en-GB');
+function ph(){$('nn').textContent=nights+' night'+(nights>1?'s':'');$('tt').textContent=money(price*nights)}
+document.querySelectorAll('.pl button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pl button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');price=+b.dataset.p;$('pn').textContent=b.dataset.n;$('pm').textContent=b.dataset.m;document.querySelector('.scr .im').style.backgroundImage='url(img/'+b.dataset.i+'.webp)';ph()});
+$('nm').onclick=()=>{nights=Math.max(1,nights-1);ph()};$('np').onclick=()=>{nights=Math.min(14,nights+1);ph()};ph();
+/* calculator */
+const cur={};function tween(id,to){const el=$(id),from=cur[id]||0;cur[id]=to;if(rm){el.textContent=money(to);return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);el.textContent=money(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+function calc(){const n=+$('s1').value,p=+$('s2').value,f=+$('s3').value,d=+$('s4').value;
+$('v1').textContent=n;$('v2').textContent='£'+p;$('v3').textContent=f+'%';$('v4').textContent=d+'%';
+const dn=n*d/100,fee=dn*p*f/100,card=dn*p*.02,keep=fee-card;
+tween('o1',fee);tween('o2',keep);tween('o3',keep*12);
+$('vd').textContent=keep>=45?"At these numbers, that is more than the £45 monthly plan. Only if that share really books direct, which I can't promise.":"At these numbers, direct bookings wouldn't cover the £45 a month yet. Worth knowing before you decide. Try your own figures." }
+['s1','s2','s3','s4'].forEach(i=>$(i).addEventListener('input',calc));calc();
+/* form */
+$('f').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim()||'there',a=$('fa').value.trim();
+const m='Hi Adrian, it\u2019s '+n+'. I have '+$('ft').value+' ('+$('fp').value+' place'+($('fp').value==='1'?'':'s')+')'+(a?' in '+a:'')+'. I\u2019d like a free draft of a booking website please.';
+location.href='https://wa.me/447751435993?text='+encodeURIComponent(m)});
+</script>
+</body></html>
