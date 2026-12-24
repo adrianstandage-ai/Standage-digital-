@@ -222,7 +222,7 @@ table{border-collapse:collapse;width:100%}td{padding:6px 0;border-bottom:1px sol
 .login .pic img{width:132px;height:132px;border-radius:30px;box-shadow:0 0 0 2px #ffffff2b}
 .login form{background:var(--accent);color:var(--on);padding:56px 22px 40px;clip-path:polygon(0 30px,100% 0,100% 100%,0 100%);margin-top:-32px}
 .login input{background:#fff;color:#0b2a33;border-radius:14px;padding:0 18px;min-height:62px;font-size:21px;margin:20px 0 10px}
-.login .code{font-size:40px;font-weight:800;letter-spacing:.24em;text-align:center}
+.login .code{font-size:34px;font-weight:800;letter-spacing:.14em;text-align:center}
 #toast{position:fixed;z-index:80;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));margin:auto;max-width:460px;background:var(--ink);color:#fff;border-radius:16px;padding:17px 20px;line-height:1.35;box-shadow:0 0 0 2px #ffffff30,0 12px 40px #0007;transform:translateY(40px);opacity:0;visibility:hidden;transition:.3s;pointer-events:none}
 #toast.on{transform:none;opacity:1;visibility:visible}
 #toast.bad{background:#8f1d16}

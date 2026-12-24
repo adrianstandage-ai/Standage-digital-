@@ -38,7 +38,7 @@ window.sdFetch = async (u, o = {}) => {
   const req = { url: url.href, method: o.method || "GET", headers: h, body: o.body ?? null, text: async () => String(o.body ?? "") };
   if (url.pathname === "/api/logout") { sessionStorage.setItem("sd-out", "1"); return Response.json({ ok: true }); }
   if (url.pathname === "/api/login") return Response.json({ ok: true });
-  if (url.pathname === "/api/code") { sessionStorage.removeItem("sd-out"); return Response.json({ ok: true }); }        // any 6 numbers work here
+  if (url.pathname === "/api/code") { sessionStorage.removeItem("sd-out"); return Response.json({ ok: true }); }        // any 8 numbers work here
   const wait = []; const r = await worker.fetch(req, env, { waitUntil: p => wait.push(p) }); await Promise.allSettled(wait); return r;
 };
 document.addEventListener("click", e => { if (e.target.closest("[data-reset]")) reset(); });

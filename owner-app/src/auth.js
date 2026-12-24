@@ -1,11 +1,13 @@
-/* Login without passwords: an email with a 6-digit code and a one-tap link.
+/* Login without passwords: an email with an 8-digit code and a one-tap link.
    Codes belong to one email address, work once, last 15 minutes and stop after 5 wrong tries.
+   One address gets 20 code tries a day from everywhere put together, so slow guessing gets nowhere. The link still works then.
    Codes, links and sessions are stored scrambled, so a copy of the database can't be used to log in. */
 import { json, fail, hex, sha, str, esc, isEmail, body, allow, who } from "./util.js";
 import { mail } from "./notify.js";
 const LIFE = 365 * 86400, now = () => Math.floor(Date.now() / 1000);
 const cookie = (v, age) => `sd_app=${v}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
 const readCookie = r => ((r.headers.get("cookie") || "").match(/(?:^|;\s*)sd_app=([a-f0-9]{64})/) || [])[1];
+const codeHash = (env, email, code) => sha(email + (env.SALT || "") + code);
 
 async function startSession(env, email) {
   const t = hex(32);
@@ -23,11 +25,11 @@ export async function session(request, env) {
 async function login(request, env, url, ctx) {
   const d = await body(request, 500), email = str(d?.email, 254).toLowerCase();
   if (!isEmail(email)) return fail("email");
-  if (!(await allow(env, "login:ip:" + await who(request, env), 10, 900)) || !(await allow(env, "login:to:" + await sha(email), 4, 900))) return fail("slow", 429);
+  if (!(await allow(env, "login:ip:" + await who(request, env), 10, 900)) || !(await allow(env, "login:to:" + await sha(email), 4, 900)) || !(await allow(env, "login:day:" + await sha(email), 20, 86400))) return fail("slow", 429);
   const m = await env.DB.prepare("SELECT s.name FROM members m JOIN sites s ON s.slug=m.site WHERE m.email=? LIMIT 1").bind(email).first();
   if (m) {
-    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0"), link = hex(32);
-    await env.DB.prepare("INSERT INTO logins(email,code_hash,link_hash,tries,expires) VALUES(?,?,?,0,?) ON CONFLICT(email) DO UPDATE SET code_hash=excluded.code_hash,link_hash=excluded.link_hash,tries=0,expires=excluded.expires").bind(email, await sha(email + code), await sha(link), now() + 900).run();
+    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 100000000).padStart(8, "0"), link = hex(32);
+    await env.DB.prepare("INSERT INTO logins(email,code_hash,link_hash,tries,expires) VALUES(?,?,?,0,?) ON CONFLICT(email) DO UPDATE SET code_hash=excluded.code_hash,link_hash=excluded.link_hash,tries=0,expires=excluded.expires").bind(email, await codeHash(env, email, code), await sha(link), now() + 900).run();
     const to = `${url.origin}/api/verify?t=${link}`;
     ctx.waitUntil(mail(env, email, `${code} is your login code`, `Your code for ${m.name}: ${code}\n\nOr open this link: ${to}\n\nIt works once, for 15 minutes. If you didn't ask for it, ignore this email.`,
       `<p>Your code for ${esc(m.name)}:</p><p style="font-size:44px;font-weight:800;letter-spacing:8px;margin:8px 0">${code}</p><p><a href="${to}" style="color:#0b2a33;font-weight:700">Or tap here to log in</a></p><p style="color:#5b6b72;font-size:15px">It works once, for 15 minutes. If you didn't ask for it, ignore this email.</p>`));
@@ -36,10 +38,10 @@ async function login(request, env, url, ctx) {
 }
 async function code(request, env) {
   const d = await body(request, 500), email = str(d?.email, 254).toLowerCase(), c = String(d?.code || "").replace(/\D/g, "");
-  if (!isEmail(email) || c.length !== 6) return fail("code");
-  if (!(await allow(env, "code:ip:" + await who(request, env), 20, 900))) return fail("slow", 429);
+  if (!isEmail(email) || c.length !== 8) return fail("code");
+  if (!(await allow(env, "code:ip:" + await who(request, env), 20, 900)) || !(await allow(env, "code:day:" + await sha(email), 20, 86400))) return fail("slow", 429);
   const r = await env.DB.prepare("UPDATE logins SET tries=tries+1 WHERE email=? AND expires>? AND tries<5 RETURNING code_hash").bind(email, now()).first();
-  if (!r || r.code_hash !== await sha(email + c)) return fail("code");
+  if (!r || r.code_hash !== await codeHash(env, email, c)) return fail("code");
   const used = await env.DB.prepare("DELETE FROM logins WHERE email=? AND code_hash=? RETURNING email").bind(email, r.code_hash).first();
   return used ? json({ ok: true }, 200, await startSession(env, email)) : fail("code");
 }
