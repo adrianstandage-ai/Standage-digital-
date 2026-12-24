@@ -10,7 +10,7 @@ const call = async (path, o = {}) => { const h = { "cf-connecting-ip": o.ip || "
   const r = await worker.fetch(new Request(APP + path, { method: o.method || (o.body !== undefined ? "POST" : "GET"), headers: h, body: o.body === undefined ? undefined : typeof o.body === "string" ? o.body : JSON.stringify(o.body) }), env, ctx); await settle();
   return { status: r.status, headers: r.headers, json: await r.clone().json().catch(() => null), text: await r.text() }; };
 const ask = (site, body, o = {}) => call(`/p/${site}/enquiry`, { body, headers: { origin: SITE }, ...o });
-async function login(email, ip) { mails.length = 0; await call("/api/login", { body: { email }, ip }); const code = mails[0].match(/(\d{6}) is your/)[1]; const r = await call("/api/code", { body: { email, code }, ip }); assert.equal(r.status, 200); return r.headers.get("set-cookie").split(";")[0]; }
+async function login(email, ip) { mails.length = 0; await call("/api/login", { body: { email }, ip }); const code = mails[0].match(/(\d{8}) is your/)[1]; const r = await call("/api/code", { body: { email, code }, ip }); assert.equal(r.status, 200); return r.headers.get("set-cookie").split(";")[0]; }
 let db, ann, bob, ade;
 before(async () => {
   db = new DatabaseSync(":memory:"); db.exec(readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8"));
@@ -22,7 +22,7 @@ before(async () => {
 });
 test("login: strangers get the same answer and no email; wrong, reused and guessed codes fail", async () => {
   mails.length = 0; const a = await call("/api/login", { body: { email: "nobody@x.com" }, ip: "3.1" }); assert.deepEqual(a.json, { ok: true }); assert.equal(mails.length, 0);
-  await call("/api/login", { body: { email: "ann@x.com" }, ip: "3.2" }); const code = mails[0].match(/(\d{6}) is your/)[1], bad = code === "000000" ? "111111" : "000000";
+  await call("/api/login", { body: { email: "ann@x.com" }, ip: "3.2" }); const code = mails[0].match(/(\d{8}) is your/)[1], bad = code === "00000000" ? "11111111" : "00000000";
   assert.equal((await call("/api/code", { body: { email: "bob@x.com", code }, ip: "3.2" })).status, 400);           // someone else's code
   for (let i = 0; i < 5; i++) assert.equal((await call("/api/code", { body: { email: "ann@x.com", code: bad }, ip: "3.2" })).status, 400);
   assert.equal((await call("/api/code", { body: { email: "ann@x.com", code }, ip: "3.2" })).status, 400);          // locked after 5
@@ -30,6 +30,16 @@ test("login: strangers get the same answer and no email; wrong, reused and guess
   assert.equal((await call("/api/verify?t=" + link)).status, 200);                                                   // a scanner opening it doesn't use it up
   const form = () => call("/api/verify", { body: "t=" + link, headers: { "content-type": "application/x-www-form-urlencoded", origin: APP } });
   assert.equal((await form()).status, 303); assert.equal((await form()).status, 200);                                // second time: "used" page, no session
+});
+test("login: patient guessing from many addresses is stopped, the emailed link still works", async () => {
+  db.prepare("INSERT INTO members(email,site,role) VALUES('cat@x.com','other','support')").run();
+  const t = Date.now; let clock = t(); Date.now = () => clock;
+  try {
+    let link, last; for (let i = 0; i < 6; i++) { mails.length = 0; await call("/api/login", { body: { email: "cat@x.com" }, ip: "4." + i }); link = mails[0].match(/verify\?t=([a-f0-9]{64})/)[1]; for (let k = 0; k < 5; k++) last = await call("/api/code", { body: { email: "cat@x.com", code: "00000000" }, ip: `5.${i}.${k}` }); clock += 901e3; }
+    assert.equal(last.status, 429);
+    mails.length = 0; await call("/api/login", { body: { email: "cat@x.com" }, ip: "4.9" }); link = mails[0].match(/verify\?t=([a-f0-9]{64})/)[1];
+    assert.equal((await call("/api/verify", { body: "t=" + link, headers: { "content-type": "application/x-www-form-urlencoded", origin: APP } })).status, 303);
+  } finally { Date.now = t; }
 });
 test("the database holds no usable codes or sessions", () => { const tok = ann.split("=")[1]; for (const t of ["sessions", "logins"]) assert.ok(!JSON.stringify(db.prepare("SELECT * FROM " + t).all()).includes(tok)); });
 test("no login, no data; other sites and other origins are refused", async () => {

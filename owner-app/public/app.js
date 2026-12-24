@@ -271,11 +271,11 @@ function hunt(q) {
 function login(email) {
   let pic = ""; try { pic = localStorage.getItem("sd-pic") || ""; } catch {}
   document.body.style.overflow = "";
-  app.innerHTML = `<div class="login">${/^https?:\/\/[^"'()\s]+$/.test(pic) ? `<div class="pic" style="background-image:url('${pic}')"></div>` : `<div class="pic"><img src="img/icon-512.png" alt=""></div>`}${email ? `<form data-f="code"><h1>Check your email.</h1><p style="margin-top:14px">We sent 6 numbers to ${esc(email)}.</p><input class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" name="code" aria-label="6 numbers" required><button class="btn" style="width:100%">Go in</button><p style="margin-top:10px"><button type="button" class="txt" data-a="relog">Use a different email</button></p></form>` : `<form data-f="email"><h1>Your website, in your hand.</h1><input type="email" autocomplete="email" name="email" placeholder="Your email" aria-label="Your email" required><button class="btn" style="width:100%">Send me a code</button></form>`}</div>`;
+  app.innerHTML = `<div class="login">${/^https?:\/\/[^"'()\s]+$/.test(pic) ? `<div class="pic" style="background-image:url('${pic}')"></div>` : `<div class="pic"><img src="img/icon-512.png" alt=""></div>`}${email ? `<form data-f="code"><h1>Check your email.</h1><p style="margin-top:14px">We sent 8 numbers to ${esc(email)}.</p><input class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" name="code" aria-label="8 numbers" required><button class="btn" style="width:100%">Go in</button><p style="margin-top:10px"><button type="button" class="txt" data-a="relog">Use a different email</button></p></form>` : `<form data-f="email"><h1>Your website, in your hand.</h1><input type="email" autocomplete="email" name="email" placeholder="Your email" aria-label="Your email" required><button class="btn" style="width:100%">Send me a code</button></form>`}</div>`;
   $("form").onsubmit = async e => {
     e.preventDefault(); const b = e.target.querySelector(".btn"), v = new FormData(e.target); b.disabled = true;
     try { if (email) { await api("code", { email, code: v.get("code") }); if (await load()) route(); } else { await api("login", { email: v.get("email") }); login(v.get("email")); $("form input").focus(); } }
-    catch (x) { b.disabled = false; toast(x.code === "code" ? "Those numbers didn't match. Check the newest email." : x.code === "email" ? "That email doesn't look right." : x.message, 1); }
+    catch (x) { b.disabled = false; toast(email && x.code === "slow" ? "Too many tries. Tap the link in the email instead." : x.code === "code" ? "Those numbers didn't match. Check the newest email." : x.code === "email" ? "That email doesn't look right." : x.message, 1); }
   };
 }
 
