@@ -1,0 +1,11 @@
+{
+  // Owner app for every client site. NOT deployed yet: needs Ade's yes. See README.md for the go-live steps.
+  "name": "sd-owner",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/p/*", "/m/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "sd-owner", "database_id": "FILL_IN_AT_GO_LIVE", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "sd-media" }],
+  "triggers": { "crons": ["0 8 * * *"] },
+  "vars": { "APP_URL": "https://sd-owner.adrianstandage.workers.dev", "MAIL_MODE": "log", "MAIL_FROM": "Standage Digital <onboarding@resend.dev>" }
+}
