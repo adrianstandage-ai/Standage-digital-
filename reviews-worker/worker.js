@@ -5,6 +5,7 @@
    Bindings: REVIEWS (KV), MAIL (send_email), optional ASSETS (static site). Secret/var OWNER_EMAIL (verified destination).
    Optional vars: ALLOW_ORIGIN (site that calls this from another domain), HOME_URL. */
 import { EmailMessage } from "cloudflare:email";
+import { WorkerEntrypoint } from "cloudflare:workers";
 import { handleUploads } from "./uploads.js";
 
 const T = {
@@ -149,6 +150,16 @@ async function remove(request, env, url) {
     return html(page(env, `<h1>${L.map(l => esc(T[l].rmdone)).join("<br>")}</h1><a class="b y" href="${esc(env.HOME_URL || "/")}">${esc(tt.home)}</a>`));
   }
   return html(page(env, `<h1>${L.map(l => esc(T[l].rmq)).join("<br>")}</h1><div class="st">${stars(rec.rating)}</div><blockquote><b>${esc(rec.name)}</b>${rec.role ? " (" + esc(rec.role) + ")" : ""}<br>${esc(rec.text).replace(/\n/g, "<br>")}</blockquote><form method="post"><input type="hidden" name="id" value="${id}"><input type="hidden" name="t" value="${esc(t)}"><button class="n" name="a" value="remove">${L.map(l => esc(T[l].rmyes)).join(" / ")}</button></form>`));
+}
+
+/* Lets the owner app (Worker sd-owner) send email through here, so the Resend key lives in one place.
+   Not reachable from the internet, and only ever delivers to the owner of this site. */
+export class Mailer extends WorkerEntrypoint {
+  async send({ to, subject, text, html }) {
+    if (String(to).trim().toLowerCase() !== String(this.env.OWNER_EMAIL).trim().toLowerCase()) return { ok: false, error: "recipient" };
+    await viaResend(this.env, subject, text, html);
+    return { ok: true };
+  }
 }
 
 export default {
