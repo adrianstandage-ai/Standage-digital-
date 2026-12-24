@@ -148,6 +148,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-
 (function(){
 var f=document.getElementById("f"),steps=[].slice.call(document.querySelectorAll(".step")),i=0,
 next=document.getElementById("next"),back=document.getElementById("back"),err=document.getElementById("err");
+// carry over the name and trade typed on the home page
+try{var pq=new URLSearchParams(location.search);[["business","Business"],["trade","Trade"]].forEach(function(k){var v=pq.get(k[0]),el=f.elements[k[1]];if(v&&el&&!el.value)el.value=v.slice(0,60)})}catch(e){}
 function show(n){i=n;steps.forEach(function(s,k){s.classList.toggle("on",k===n)});
 document.getElementById("bar").style.width=((n+1)*25)+"%";document.getElementById("stepLabel").textContent="Step "+(n+1)+" of 4";
 back.style.visibility=n?"visible":"hidden";next.textContent=n===3?"Send it":"Next";window.scrollTo(0,0)}
