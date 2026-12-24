@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#23282d">
+<title>Purlin &amp; Brace, extensions and roofs (demo site)</title>
+<meta name="description" content="Demo website for a building firm, by Standage Digital. Scroll to build the house, drag the plan to price your extension. Made-up business.">
+<meta property="og:title" content="Scroll, and the house gets built">
+<meta property="og:description" content="A demo website for builders, by Standage Digital. Made-up business.">
+<meta property="og:image" content="https://standagedigital.co.uk/showcase/purlin-brace/img/share.jpg">
+<meta property="og:url" content="https://standagedigital.co.uk/showcase/purlin-brace/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="f/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/sketch.webp" as="image">
+<link rel="stylesheet" href="../kit/demo.css">
+<style>
+@font-face{font-family:Archivo;src:url(f/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--paper:#e6eae7;--lead:#23282d;--mid:#565f66;--brick:#b0412a;--tape:#f5c518;--k-bg:#23282d;--k-ac:#f5c518;--k-on:#23282d;--k-r:3px}
+body{font:400 19px/1.5 Archivo,system-ui,sans-serif;color:var(--lead);background:var(--paper);overflow-x:clip}
+h1,h2,h3{font-weight:830;font-stretch:125%;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(37px,9.6vw,86px)}
+.in{max-width:1160px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 26px;background:var(--brick);color:#fff;font-weight:700;font-stretch:112%;font-size:19px;letter-spacing:-.01em;text-decoration:none;border-radius:3px}
+.eg{font-size:16px;color:var(--mid)}
+
+/* the house gets built */
+.build{height:290svh;position:relative}
+.stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--paper)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage .t{position:absolute;left:0;right:0;top:0;padding-top:20px}
+.name{font-weight:800;font-stretch:125%;letter-spacing:-.03em;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.name a{font-size:17px;font-weight:600;font-stretch:100%;letter-spacing:0;padding:12px 0;text-underline-offset:4px}
+h1{font-size:clamp(45px,12.6vw,112px);margin-top:14px}
+h1 span{display:block}
+.fill{position:relative;width:max-content;max-width:100%;color:transparent;-webkit-text-stroke:1.6px var(--lead)}
+.fill:after{content:attr(data-t);position:absolute;inset:0;color:var(--brick);-webkit-text-stroke:0;clip-path:inset(calc((1 - var(--p,0))*100%) -10px -10% -10px)}
+.stage .go{position:absolute;left:20px;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;gap:18px;align-items:center;justify-content:space-between}
+.stage .go p{font-weight:700;font-size:18px;line-height:1.25;max-width:11em;color:#fff;text-shadow:0 1px 10px #0009,0 0 3px #0007}
+#pc{font-variant-numeric:tabular-nums}
+
+/* plan */
+.plan{background:var(--lead);color:#eef1ef;padding:84px 0 0}
+.pg{display:grid;gap:10px;margin-top:14px}
+.plan svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;font-family:Archivo}
+#grip{cursor:nwse-resize;touch-action:none}
+#grip:focus-visible{outline:none}#grip:focus-visible circle{stroke:#fff;stroke-width:5}
+.fur{transition:opacity .4s}
+.sum{font-weight:830;font-stretch:125%;letter-spacing:-.055em;line-height:.9;font-size:clamp(54px,15.4vw,128px);font-variant-numeric:tabular-nums}
+.sum small{display:block;font-size:20px;font-weight:500;font-stretch:100%;letter-spacing:0;line-height:1.35;margin-bottom:12px;color:#c3cbc8}
+.opt{display:grid;margin:26px 0 0;border-top:1px solid #ffffff3b}
+.opt button{display:flex;align-items:center;gap:14px;min-height:62px;border-bottom:1px solid #ffffff3b;text-align:left;font-size:20px;font-weight:600}
+.opt i{flex:none;width:30px;height:30px;border:2px solid #ffffff8c;border-radius:3px;position:relative}
+.opt [aria-pressed=true] i{background:var(--tape);border-color:var(--tape)}
+.opt [aria-pressed=true] i:after{content:"";position:absolute;left:9px;top:2px;width:7px;height:15px;border:solid var(--lead);border-width:0 3.4px 3.4px 0;transform:rotate(42deg)}
+.opt span{margin-left:auto;font-weight:400;font-size:18px;color:#c3cbc8}
+.facts{margin-top:20px;font-size:19px;color:#dbe1de}
+.sec{margin-top:54px}
+.sec h3{font-size:clamp(29px,7.6vw,52px);padding-bottom:22px}
+.lay{display:block;width:100%;text-align:left;position:relative;transition:min-height .45s cubic-bezier(.2,.8,.2,1);padding:15px 0;color:var(--c,#1c2024);background:var(--b);background-size:var(--bs,auto)}
+.lay .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;width:100%;font-size:20px;font-weight:700;letter-spacing:-.015em}
+.lay b{font-variant-numeric:tabular-nums;font-stretch:112%}
+.lay p{flex-basis:100%;font-weight:450;font-size:18px;line-height:1.42;letter-spacing:0;max-width:34em;display:none;padding-top:4px}
+.lay[aria-expanded=true] p{display:block}
+.send{background:var(--paper);color:var(--lead);padding:44px 0 88px}
+.msg{font-size:clamp(24px,6.1vw,38px);line-height:1.3;font-weight:560;letter-spacing:-.02em;max-width:24em}
+.msg u{text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:5px}
+.send .btn{margin:26px 0 14px}
+
+/* week by week */
+.weeks{height:560svh;position:relative}
+.wk{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;background:#111;color:#fff}
+.wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk:after{content:"";position:absolute;inset:0;background:linear-gradient(#0d101399,#0d101300 30%,#0d101300 46%,#0d1013e6 88%);pointer-events:none}
+#tape{position:absolute;z-index:2;left:0;top:0;bottom:0;width:58px;height:100%}
+.wk .tx{position:absolute;z-index:2;left:78px;right:20px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:620px}
+.wk h2{font-size:clamp(40px,11vw,92px)}
+.wk p{font-size:21px;line-height:1.4;margin-top:12px;max-width:24em}
+.wk .hd{position:absolute;z-index:2;left:78px;top:26px;font-weight:700;font-size:19px}
+
+/* roof */
+.roof{position:relative;min-height:92svh;display:flex;align-items:flex-start;color:#fff;overflow:hidden}
+.roof img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.roof:after{content:"";position:absolute;inset:0;background:linear-gradient(#0a3a74d9,#0a3a7400 58%)}
+.roof .in{position:relative;z-index:1;width:100%;padding-top:70px}
+.roof p{font-size:21px;max-width:22em;margin:14px 0 24px}
+
+/* awkward questions */
+.ask{padding:84px 0 76px}
+.ask details{border-top:2px solid var(--lead)}.ask details:last-of-type{border-bottom:2px solid var(--lead)}
+.ask summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;font-size:clamp(23px,5.8vw,34px);line-height:1.14;font-weight:750;letter-spacing:-.025em;font-stretch:108%;position:relative}
+.ask summary::-webkit-details-marker{display:none}
+.ask summary:after{content:"+";position:absolute;right:4px;top:13px;font-size:36px;font-weight:400;color:var(--brick);transition:transform .25s}
+.ask [open] summary:after{transform:rotate(45deg)}
+.ask details p{padding:0 0 26px;max-width:32em;font-size:20px}
+.ask h2{margin-bottom:34px}
+.end{background:var(--brick);color:#fff;padding:84px 0 78px}
+.end .btn{background:#fff;color:var(--lead);margin-top:28px}
+footer{background:var(--lead);color:#c3cbc8;padding:38px 0 130px;font-size:17px}footer p{max-width:38em}footer p+p{margin-top:14px}
+.bar{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s;pointer-events:none}
+.bar.on{transform:none}.bar .btn{width:100%;max-width:520px;margin:auto;display:flex;pointer-events:auto;box-shadow:0 10px 30px #0007}
+@media(min-width:860px){
+.demo{padding:0 32px}.in{padding:0 40px}.stage .t{padding-top:26px}.stage .go{left:max(40px,calc(50vw - 540px));right:40px}
+h1 span{display:inline-block;margin-right:.2em}
+.pg{grid-template-columns:1.15fr 1fr;gap:60px;align-items:center}.sec{margin-top:90px}.send{padding:80px 0 120px}
+.wk .tx{left:130px;bottom:90px}.wk .hd{left:130px}#tape{width:84px}.plan{padding-top:120px}.ask{padding:120px 0}
+.bar{left:auto;width:360px}
+}
+</style>
+</head>
+<body>
+<div class="demo"><span>Demo site. Made-up business.</span><button id="notes" aria-pressed="false">Run a building firm?</button></div>
+
+<header class="build" id="build"><div class="stage" id="stage">
+<canvas id="cv" role="img" aria-label="A pencil drawing of a house with a new kitchen extension, turning into a photo of the finished build, brick by brick, as you scroll"></canvas>
+<div class="t"><div class="in">
+<div class="name">Purlin &amp; Brace<a href="#plan">Price yours</a></div>
+<h1><span>You draw it.</span><span class="fill" data-t="We build it.">We build it.</span></h1>
+<div class="why"><b>Why it opens like this</b>Anyone choosing a builder is trying to picture their own house finished. This does it with one finger. On yours, it would be one of your own jobs.</div>
+</div></div>
+<div class="go"><p id="pc">Keep scrolling. You're laying the bricks.</p></div>
+</div></header>
+
+<main>
+<section class="plan" id="plan">
+<div class="in">
+<h2>Pull the corner. That's your kitchen.</h2>
+<div class="why"><b>Why it's here</b>It answers "roughly how much?" before anyone rings, so the calls you get are from people who already know the number.</div>
+<div class="pg">
+<svg id="svg" viewBox="0 0 380 372" role="group" aria-label="Floor plan. Drag the yellow corner to change the size of the extension."></svg>
+<div>
+<div class="sum"><small id="size"></small><span id="sum" aria-live="polite"></span></div>
+<p class="facts" id="facts"></p>
+<div class="opt" id="opt"></div>
+</div>
+</div>
+</div>
+<div class="sec"><div class="in"><h3>Where every pound goes</h3></div><div id="lays"></div></div>
+</section>
+
+<section class="send"><div class="in">
+<p class="msg" id="msg"></p>
+<button class="btn" data-wa>Send that on WhatsApp</button>
+<p class="eg">Example prices for the demo. A real firm sets its own, and you'd still get a site visit and a written quote.</p>
+<div class="why"><b>Why it's here</b>You get the size, the extras and the budget in the first message, straight to your own phone. No lead site in the middle charging you for it.</div>
+</div></section>
+
+<section class="weeks" id="weeks"><div class="wk">
+<div id="pics"></div><canvas id="tape" aria-hidden="true"></canvas>
+<div class="hd">Week 1 of 12</div><div class="tx" id="wt" aria-live="polite"></div>
+</div></section>
+
+<section class="roof"><img src="img/roof.webp" alt="A roofer in a harness laying slates on a steep roof under a blue sky" loading="lazy" width="1376" height="768"><div class="in">
+<h2>Just the roof?</h2><p>That's fine. Slipped slates, leaking valleys, full strip and re-lay.</p><button class="btn" data-wa>Send us a photo of it</button>
+<div class="why"><b>Why it's here</b>Small jobs lead to big ones. This gives a £200 repair a way in without making the site look like a repair firm.</div>
+</div></section>
+
+<section class="ask"><div class="in"><h2>Ask us the awkward ones</h2>
+<details><summary>What if you find something nasty in the ground?</summary><p>We stop, show you, and price it in writing before anyone carries on. You decide what happens next.</p></details>
+<details><summary>Can we live here while you do it?</summary><p>Usually, yes. We leave the wall between the old house and the new part until late on, so the dust stays our side. Expect about two weeks with a makeshift kitchen.</p></details>
+<details><summary>Do we need planning permission?</summary><p>Plenty of single-storey extensions in England don't, but it depends on the size, the house and the street. We'll tell you which way yours looks, and the council has the final say.</p></details>
+<details><summary>When do we pay?</summary><p>In stages, after each one is finished and you've walked round it. The stages are listed in the quote.</p></details>
+<div class="why"><b>Why it's here</b>These are the questions people are too polite to ask, so they just go quiet. Your own honest answers go here.</div>
+</div></section>
+
+<section class="end"><div class="in"><h2>Got a sketch on the back of an envelope?</h2><button class="btn" data-wa>Send us the envelope</button>
+<div class="why"><b>Want one like this?</b>Your jobs, your prices, your name on your own web address. Insurance and trade body logos only go on once we've seen the paperwork. You see a free draft before you pay. <a href="/start/">Get my free draft</a></div>
+</div></section>
+</main>
+<footer><div class="in"><p style="font-size:20px"><a href="/start/" style="color:var(--tape);font-weight:700;display:inline-block;padding:9px 0">Want a site like this? Get a free draft</a></p>
+<p>Purlin &amp; Brace is a made-up firm. This is a demo by Standage Digital, and nothing you tap or type is sent anywhere.</p>
+<p>The house, roof, kitchen and street are AI-generated pictures. Building photos from Unsplash: Gowtham AGM, Troy Mortier, Sasun Bughdaryan.</p></div></footer>
+<div class="bar" id="bar"><a class="btn" href="#plan">Price yours</a></div>
+<div id="toast" role="status"></div>
+<script src="../kit/demo.js"></script>
+<script>
+/* 1. the house, laid brick by brick over its own pencil drawing */
+(()=>{const c=$('#cv'),x=c.getContext('2d'),sec=$('#build'),fill=$('.fill'),pc=$('#pc');const load=s=>{const i=new Image;i.src=s;return i.decode().then(()=>i,()=>i)};
+let W,H,d,sk,ph,bricks,intro=0,cur=-1,A,B,box;
+function cover(img,w,h,fx,fy){const k=document.createElement('canvas');k.width=w*d;k.height=h*d;const q=k.getContext('2d'),r=Math.max(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*r,ih=img.naturalHeight*r;q.scale(d,d);q.imageSmoothingQuality='high';q.drawImage(img,(w-iw)*fx,(h-ih)*fy,iw,ih);return k}
+function size(){const r=c.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;d=Math.min(devicePixelRatio||1,2);c.width=W*d;c.height=H*d;
+ const wide=W>860,top=wide?H*.12:Math.min(H*.3,230);box={y:top,h:H-top};sk=cover(A,W,box.h,wide?.5:.4,1);ph=cover(B,W,box.h,wide?.5:.4,1);
+ const bh=wide?26:17,bw=wide?74:47,rows=Math.ceil(box.h/bh);bricks=[];let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ for(let j=0;j<rows;j++)for(let i=-1;i<W/bw+1;i++)bricks.push({x:i*bw+(j%2?bw/2:0),y:box.h-(j+1)*bh,w:bw,h:bh,at:(j+rnd()*2.6+Math.abs(i*bw-W*.45)/W*3)/(rows+6)});cur=-1;draw()}
+const paper=[230,234,231],sky=[222,201,193];
+function draw(){if(!sk)return;$('.go').style.transform=`translateY(${-Math.max(0,sec.getBoundingClientRect().top)}px)`;const p=clamp(Math.max(through(sec)/.86,intro));if(Math.abs(p-cur)<.0004)return;cur=p;const m=clamp((p-.72)/.24);
+ x.setTransform(d,0,0,d,0,0);x.fillStyle=`rgb(${paper.map((v,i)=>v+(sky[i]-v)*m|0)})`;x.fillRect(0,0,W,H);
+ if(p<.995)x.drawImage(sk,0,box.y,W,box.h);
+ const front=p*1.06,gap=1.1*(1-clamp((p-.86)/.12));
+ if(p>.985){x.globalAlpha=1;x.drawImage(ph,0,box.y,W,box.h)}else for(const b of bricks){const t=(front-b.at)/.055;if(t<=0)continue;const q=clamp(t),e=ease(q),dy=(1-e)*-46;x.globalAlpha=clamp(q*2.4);
+  const sx=Math.max(0,b.x),sw=Math.min(W,b.x+b.w)-sx,sy=Math.max(0,b.y),sh=b.y+b.h-sy;if(sw<=gap||sh<=gap)continue;x.drawImage(ph,sx*d,sy*d,(sw-gap)*d,(sh-gap)*d,sx,box.y+sy+dy,sw-gap,sh-gap)}
+ x.globalAlpha=1;
+ // melt the hard top edge of the picture into the page
+ const g=x.createLinearGradient(0,box.y,0,box.y+70),k=paper.map((v,i)=>v+(sky[i]-v)*m|0);g.addColorStop(0,`rgb(${k})`);g.addColorStop(1,`rgba(${k},0)`);x.fillStyle=g;x.fillRect(0,box.y-1,W,71);
+ const s=x.createLinearGradient(0,H-150,0,H);s.addColorStop(0,'#15191c00');s.addColorStop(1,'#15191cb8');x.fillStyle=s;x.fillRect(0,H-150,W,150);
+ fill.style.setProperty('--p',clamp((p-.1)/.8).toFixed(3));pc.textContent=p>.97?'Extensions, kitchens and roofs around Basingstoke.':p>.24?`${Math.round(p*100)}% built. Keep going.`:"Keep scrolling. You're laying the bricks."}
+Promise.all([load('img/sketch.webp'),load('img/house.webp')]).then(([a,b])=>{A=a;B=b;size();if(calm)return;const t0=performance.now()+500;(function f(t){intro=.17*ease(clamp((t-t0)/1700));draw();if(t-t0<1750)requestAnimationFrame(f)})(performance.now())});
+let q=false;addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;draw()})}},{passive:true});let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0||Math.abs(innerHeight-H)>130){w0=innerWidth;A&&size()}})})();
+
+/* 2. drag-the-corner floor plan */
+const M=34,X0=52,Y0=112,S={w:5.4,d:3.6},opts={doors:['Folding doors',4800,true],light:['Glass roof light',2400,false],kit:['Kitchen, fitted',14500,false]};
+const NS='http://www.w3.org/2000/svg';
+$('#svg').innerHTML=`<defs><pattern id="ha" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#8b979c" stroke-width="1.4"/></pattern><pattern id="gr" width="${M}" height="${M}" x="${X0}" y="${Y0}" patternUnits="userSpaceOnUse"><path d="M${M} 0H0V${M}" fill="none" stroke="#ffffff17"/></pattern></defs>
+<rect width="380" height="372" fill="url(#gr)"/><rect x="${X0-20}" y="26" width="${8*M+40}" height="${Y0-26}" fill="url(#ha)" stroke="#dfe5e2" stroke-width="3"/><rect x="${X0+70}" y="50" width="132" height="36" fill="#23282d"/><text x="${X0+136}" y="75" fill="#eef1ef" font-size="19" font-weight="700" text-anchor="middle">Your house</text>
+<g id="room"><rect id="fl" fill="#e6eae7"/><g id="fu" fill="none" stroke="#23282d" stroke-width="2"></g><path id="wl" fill="none" stroke="#c9553c" stroke-width="9" stroke-linejoin="miter"/><path id="dr" stroke="#7fd0f0" stroke-width="5"/></g>
+<g fill="#eef1ef" font-size="18" font-weight="700"><text id="tw" text-anchor="middle"></text><text id="td"></text></g>
+<g id="grip" tabindex="0" role="slider" aria-label="Extension size" aria-valuemin="5" aria-valuemax="44"><circle r="34" fill="transparent"/><circle r="19" fill="#f5c518" stroke="#23282d" stroke-width="3"/><path d="M-6 -6L7 7M7 -1V7H-1M-6 1V-6H1" stroke="#23282d" stroke-width="2.6" fill="none"/></g>`;
+$('#opt').innerHTML=Object.entries(opts).map(([k,o])=>`<button data-o="${k}" aria-pressed="${o[2]}"><i></i>${o[0]}<span>+${gbp(o[1])}</span></button>`).join('');
+const L=[['fin','Plaster, floors, paint',.17,'#f3f1ea','','Skimmed walls, a level floor, two coats on everything. We paint it, so you don\'t get handed a bare box.'],
+['ele','Wiring and plumbing',.13,'#cfe3ea','','Sockets, lights, heating and hot water, tested and signed off. You keep the certificates.'],
+['win','Windows and doors',.12,'#9fc7d6','','Measured once the walls are up, not off the drawing, so they fit.'],
+['roof','Roof',.17,'repeating-linear-gradient(90deg,#d9a866 0 62px,#b98747 62px 66px)','','Timbers, insulation and a covering that suits the rest of the house.'],
+['wall','Walls and steel',.24,'linear-gradient(#0000 calc(100% - 3px),#c56a55 0) 0 0/100% 24px,repeating-linear-gradient(90deg,#b0412a 0 68px,#c56a55 68px 71px)','#fff','Brick outside, block inside, insulation between, and the steel that holds up the back of your house.'],
+['dig','Digging and foundations',.17,'radial-gradient(#8a6f52 14%,#0000 16%) 0 0/19px 17px,radial-gradient(#4b3a29 12%,#0000 14%) 7px 9px/23px 21px,#64503a','#fff','The bit nobody sees. Building control checks the trench before any concrete goes in.']];
+$('#lays').innerHTML=L.map(l=>`<button class="lay" data-l="${l[0]}" aria-expanded="false" style="--b:${l[3]};${l[4]?'--c:'+l[4]+';text-shadow:0 1px 5px #0009,0 0 2px #0009':''}"><span class="in">${l[1]}<b></b><p>${l[5]}</p></span></button>`).join('');
+$$('.lay').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+function plan(){const w=S.w*M,h=S.d*M,x=X0,y=Y0,area=S.w*S.d;const set=(i,o)=>{const e=$(i);for(const k in o)e.setAttribute(k,o[k])};
+ set('#fl',{x,y,width:w,height:h});set('#wl',{d:`M${x} ${y}V${y+h}H${x+w}V${y}`});const dw=Math.min(w-40,4.4*M);set('#dr',{d:opts.doors[2]?`M${x+w/2-dw/2} ${y+h}H${x+w/2+dw/2}`:`M${x+w/2-26} ${y+h}H${x+w/2+26}`});
+ set('#tw',{x:x+w/2,y:y+h+31});$('#tw').textContent=S.w.toFixed(1)+' m';set('#td',{x:x-9,y:y+h/2+6,'text-anchor':'end'});$('#td').textContent=S.d.toFixed(1);set('#grip',{transform:`translate(${x+w},${y+h})`,'aria-valuenow':Math.round(area),'aria-valuetext':`${S.w.toFixed(1)} by ${S.d.toFixed(1)} metres`});
+ const a=[];const t=.62*M;a.push(`<path d="M${x+9} ${y+8}h${t}V${y+h-9}h-${t}z"/><circle cx="${x+9+t/2}" cy="${y+h*.32}" r="4"/><circle cx="${x+9+t/2}" cy="${y+h*.32+12}" r="4"/>`);
+ if(S.w>=3.6&&S.d>=2.8)a.push(`<rect x="${x+2.0*M}" y="${y+h*.24}" width="${.85*M}" height="${Math.min(2.2*M,h*.52)}" rx="2"/>`);
+ if(S.w>=5&&S.d>=2.6){const cx=x+Math.min(w-1.1*M,4.25*M),cy=y+(S.d>=4.6?h*.34:h*.5);a.push(`<rect x="${cx-15}" y="${cy-30}" width="30" height="60" rx="3"/>`+[-19,0,19].map(o=>`<circle cx="${cx-25}" cy="${cy+o}" r="6"/><circle cx="${cx+25}" cy="${cy+o}" r="6"/>`).join(''))}
+ if(S.w>=6.9)a.push(`<path d="M${x+w-12} ${y+16}v74h-26v-74zM${x+w-24} ${y+16}v74"/>`);else if(S.d>=4.6&&S.w>=3.8)a.push(`<path d="M${x+w*.42} ${y+h-16}h76v-26h-76zM${x+w*.42} ${y+h-28}h76"/>`);
+ if(opts.light[2])a.push(`<rect x="${x+w*.42}" y="${y+10}" width="${Math.min(w*.4,70)}" height="${Math.min(h*.3,34)}" fill="#7fd0f080" stroke="#2f8fb8" stroke-dasharray="6 4"/>`);
+ $('#fu').innerHTML=a.join('');
+ const base=area*2350,xs=Object.values(opts).filter(o=>o[2]),ext=xs.reduce((s,o)=>s+o[1],0),tot=Math.round((base+ext)/500)*500,weeks=Math.round(7+area*.24+(opts.kit[2]?1:0));
+ $('#size').textContent=`${area.toFixed(0)} square metres, about`;countTo($('#sum'),tot);
+ $('#facts').textContent=`Around ${weeks} weeks on site, VAT included.`+(S.d>4?' More than 4 metres out usually means extra council paperwork.':S.d>3?' If you share a wall with next door, over 3 metres out can need extra council paperwork.':'');
+ let used=0;L.forEach((l,i)=>{let v=base*l[2]+(l[0]==='win'&&opts.doors[2]?4800:0)+(l[0]==='roof'&&opts.light[2]?2400:0)+(l[0]==='fin'&&opts.kit[2]?14500:0);v=i<L.length-1?Math.round(v/100)*100:tot-used;used+=v;const b=$(`[data-l=${l[0]}]`);countTo(b.querySelector('b'),v);b.style.minHeight=clamp(38+v/tot*330,62,190)+'px'});
+ $$('#opt button').forEach(b=>b.setAttribute('aria-pressed',opts[b.dataset.o][2]));
+ const xt=xs.map(o=>({'Folding doors':'folding doors','Glass roof light':'a roof light','Kitchen, fitted':'the kitchen fitted'})[o[0]]);
+ $('#msg').innerHTML=`Hi, we're thinking about an extension, <u>${S.w.toFixed(1)} by ${S.d.toFixed(1)} metres</u>${xt.length?', with '+(xt.length>1?xt.slice(0,-1).join(', ')+' and '+xt.at(-1):xt[0]):''}. Your site says about <u>${gbp(tot)}</u>. Could you come and have a look?`}
+(()=>{const g=$('#grip'),s=$('#svg');let on=false,ox=0,oy=0;const pt=e=>{const r=s.getBoundingClientRect(),k=380/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
+g.addEventListener('pointerdown',e=>{on=true;g.setPointerCapture(e.pointerId);const[a,b]=pt(e);ox=X0+S.w*M-a;oy=Y0+S.d*M-b;e.preventDefault()});
+g.addEventListener('pointermove',e=>{if(!on)return;const[a,b]=pt(e);S.w=Math.round(clamp((a+ox-X0)/M,2.4,8)*10)/10;S.d=Math.round(clamp((b+oy-Y0)/M,2,6)*10)/10;plan()});
+['pointerup','pointercancel'].forEach(t=>g.addEventListener(t,()=>on=false));
+g.addEventListener('keydown',e=>{const k={ArrowRight:[.2,0],ArrowLeft:[-.2,0],ArrowDown:[0,.2],ArrowUp:[0,-.2]}[e.key];if(!k)return;e.preventDefault();S.w=Math.round(clamp(S.w+k[0],2.4,8)*10)/10;S.d=Math.round(clamp(S.d+k[1],2,6)*10)/10;plan()});
+$('#opt').onclick=e=>{const b=e.target.closest('button');if(b){opts[b.dataset.o][2]=!opts[b.dataset.o][2];plan()}};
+if(!calm)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();const t0=performance.now();(function f(t){if(on)return;const p=clamp((t-t0)/1500);S.d=3.6+Math.sin(p*Math.PI)*.9;S.w=5.4+Math.sin(p*Math.PI)*.8;if(p===1){S.d=3.6;S.w=5.4}S.d=Math.round(S.d*10)/10;S.w=Math.round(S.w*10)/10;plan();if(p<1)requestAnimationFrame(f)})(t0)}},{threshold:.7}).observe(s)})();
+plan();
+
+/* 3. week by week, measured on a tape */
+const WK=[[1,'semi','50% 50%','A dark van parked outside a brick house with scaffolding up','Van outside','Fence up, skip in, and we\'ve said hello to next door.'],[3,'trowel','50% 60%','A bricklayer\'s trowel spreading mortar along a brick wall','Walls up','You can stand in it now. Most people do, with a cup of tea.'],[6,'frame','50% 50%','A timber roof frame against a clear blue sky','Roof on','Once it\'s watertight, rain stops mattering.'],[8,'plaster','60% 50%','Hands smoothing plaster onto a wall with trowels','Smooth','Wires and pipes are in and checked before they disappear.'],[10,'kitchen','40% 50%','A finished green kitchen with oak worktops in warm light','Kitchen in','Now we knock through. One loud day.'],[12,'house','43% 50%','The finished extension at dusk with its folding doors open','Yours','We sweep up, walk round it with you, and fix the snags before we go.']];
+$('#pics').innerHTML=WK.map((w,i)=>`<img src="img/${w[1]}.webp" alt="${w[3]}" style="object-position:${w[2]};${i?'clip-path:inset(100% 0 0 0)':''}" loading="lazy">`).join('');
+(()=>{const sec=$('#weeks'),im=$$('#pics img'),tp=$('#tape'),x=tp.getContext('2d');let idx=-1,W,H,d;
+function size(){const r=tp.getBoundingClientRect();W=r.width;H=r.height;d=Math.min(devicePixelRatio||1,2);tp.width=W*d;tp.height=H*d;idx=-1;draw()}
+function draw(){const r=sec.getBoundingClientRect();if(r.top>innerHeight*1.5||r.bottom<-200)return;const n=WK.length-1,p=through(sec)*n,i=Math.min(n,Math.floor(p+.35));
+ im.forEach((e,k)=>{if(k)e.style.clipPath=`inset(${(1-ease(clamp((p-k+.6)/.5)))*100}% 0 0 0)`});
+ if(i!==idx){idx=i;$('.wk .hd').textContent=`Week ${WK[i][0]} of 12`;$('#wt').innerHTML=`<h2>${WK[i][4]}</h2><p>${WK[i][5]}</p>`}
+ const a=Math.min(n-1,Math.floor(p)),week=WK[a][0]+(WK[a+1][0]-WK[a][0])*clamp(p-a),u=H/4.2;x.setTransform(d,0,0,d,0,0);x.fillStyle='#f5c518';x.fillRect(0,0,W,H);x.fillStyle='#23282d';
+ for(let k=-4;k<150;k++){const y=H*.5+(k/7-week)*u;if(y<-60||y>H+60)continue;const big=k%7===0;x.fillRect(W-(big?W*.62:W*.26),y-(big?1.5:.75),W,big?3:1.5);if(big&&k>0){x.font=`830 ${W*.48}px Archivo`;x.textAlign='left';x.fillText(k/7,W*.12,y+W*.48)}}
+ x.fillStyle='#b0412a';x.beginPath();x.moveTo(W,H*.5-15);x.lineTo(W-26,H*.5);x.lineTo(W,H*.5+15);x.fill();}
+document.fonts.ready.then(size);addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});addEventListener('resize',size)})();
+
+/* 4. the button that follows you, hidden while the plan is on screen */
+(()=>{const b=$('#bar'),f=()=>{const p=$('#plan').getBoundingClientRect(),s=$('.send').getBoundingClientRect(),e=$('.end').getBoundingClientRect();b.classList.toggle('on',s.bottom<innerHeight*.5&&e.top>innerHeight*.7)};addEventListener('scroll',f,{passive:true});f()})();
+</script>
+</body>
+</html>
