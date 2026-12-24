@@ -44,6 +44,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap">
 
+<script>/* Christmas deal: £99 until the end of 31 December 2026, then the normal £149 shows by itself */if(Date.now()<Date.UTC(2027,0,1))document.documentElement.classList.add('deal99')</script>
 <style>
 /* Standage Digital site v3. Tokens first, then layout. Wording lives in the html pages, not here. */
 *{box-sizing:border-box}
@@ -813,6 +814,9 @@ footer nav a{color:var(--band-fg);font-weight:600;text-decoration:none}
 .ms-beauty .ms-pic img{object-position:50% 100%}
 @media (max-width:345px){.top .brand{font-size:.9rem;gap:5px}.top .brand svg{width:25px;height:25px}.top .mini{padding:10px 10px;font-size:.84rem}.top .wrap{gap:0 3px;padding-inline:10px}.nh-menu summary{padding:0 5px;font-size:.95rem}}
 @media (max-width:345px){.nh-ph::after{width:58px;margin-left:-29px}}
+.dl{display:none!important}.deal99 .dl{display:revert!important}.deal99 b.nh-149.dl{display:block!important}.deal99 .nodl{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nh-was{font:800 1.7rem/1.12 var(--display);letter-spacing:-.025em;margin-top:26px;max-width:14ch}.nh-was s{text-decoration-thickness:3px}
 /*NHEND*/
 </style>
 </head>
@@ -898,9 +902,9 @@ footer nav a{color:var(--band-fg);font-weight:600;text-decoration:none}
   </ol>
 </div></section>
 
-<section class="nh-pr" id="prices" aria-labelledby="nh-prh"><div class="nh-w">
+<section class="nh-pr" id="prices" data-sd-area="prices" aria-labelledby="nh-prh"><div class="nh-w">
   <h2 id="nh-prh">One website. One price.</h2>
-  <div class="cols"><div><span class="nh-149">£149</span>
+  <div class="cols"><div><b class="nh-149 dl" aria-hidden="true">£99</b><p class="dl nh-was"><span class="vh">£99</span> until 31 December. Normally <s>£149</s>.</p><span class="nh-149 nodl" data-sd-price="starter">£149</span>
   <p class="one">Paid once, when it's live.</p></div>
   <div><ul>
     <li>Everything on one page: what you do, prices, photos and contact</li>
@@ -908,9 +912,9 @@ footer nav a{color:var(--band-fg);font-weight:600;text-decoration:none}
     <li>Customer reviews you approve, and photos you add yourself</li>
     <li>Your own web address, in your name</li>
   </ul>
-  <div class="nh-35"><div><b>£35</b> <em>a month keeps it live</em></div><p>Hosting, web address, security, backups and 2 small changes. Cancel any month.</p></div>
+  <div class="nh-35"><div><b data-sd-price="live">£35</b> <em>a month keeps it live</em></div><p>Hosting, web address, security, backups and 2 small changes. Cancel any month.</p></div>
   <a class="btn" href="/start/">Get my free draft</a></div></div>
-  <p class="ot">Need more pages, like a menu or a gallery? That's £295. Want me to run it all for you? That's £129 a month. <a href="/terms/">Terms and 30-day money back</a></p>
+  <p class="ot">Need more pages, like a menu or a gallery? That's <span data-sd-price="full">£295</span>. Want me to run it all for you? That's <span data-sd-price="run">£129</span> a month. <a href="/terms/">Terms and 30-day money back</a></p>
 </div></section>
 
 <section class="nh-fq faq" aria-labelledby="nh-fqh"><div class="nh-w">
@@ -999,7 +1003,7 @@ fetch('https://sd-reviews.adrianstandage.workers.dev/api/reviews').then(function
       <li>You approve every post before it goes out. Nothing is posted without your OK.</li>
       <li>I need to be added as a manager on your accounts. I never need your passwords.</li>
       <li>Instagram and Facebook only. Instagram posts need an Instagram Business or Creator account linked to a Facebook Page. Other networks on request once tested.</li>
-      <li>No paid ads or ad spend. Need a new website? A starter website is £149 and a full website £295.</li>
+      <li>No paid ads or ad spend. Need a new website? A starter website is £149<span class="dl"> (£99 until 31 December)</span> and a full website £295.</li>
       <li>Photos show your real business, and people only with their say-so.</li>
       <li>Photo visits are within about 10 miles of Basingstoke; further by agreement.</li>
       <li>If your site platform won't let me edit titles or text, I tell you what to change.</li>
