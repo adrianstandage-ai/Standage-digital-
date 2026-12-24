@@ -23,4 +23,10 @@ export async function allow(env, key, max, seconds) {
   return r.n <= max;
 }
 /* The visitor's address is only ever kept scrambled, with a word that changes daily. */
-export const who = async (request, env) => (await sha(londonDay() + (env.SALT || "sd") + (request.headers.get("cf-connecting-ip") || "x"))).slice(0, 24);
+/* One home connection has billions of IPv6 addresses, so only its first four groups count. */
+export const network = ip => {
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const [a, b] = ip.toLowerCase().split("::"), l = a ? a.split(":") : [], r = b ? b.split(":") : [];
+  return (b === undefined ? l : [...l, ...Array(Math.max(0, 8 - l.length - r.length)).fill("0"), ...r]).slice(0, 4).map(g => parseInt(g, 16).toString(16)).join(":");
+};
+export const who = async (request, env) => (await sha(londonDay() + (env.SALT || "") + network(request.headers.get("cf-connecting-ip") || "x"))).slice(0, 24);
