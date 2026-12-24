@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const { clock, money, state, on: hoursOn, days: DAYS } = window.SD;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, one = (n, a, b) => n === 1 ? a : b;
-const I = { home: "M4 11.5 12 5l8 6.5V20h-5.5v-5.5h-5V20H4z", chat: "M4 5h16v11H10l-4.5 4v-4H4z", site: "M4 5h16v14H4zM4 9.5h16M7 7.2h.01M10 7.2h.01", chart: "M5 20v-7M12 20V5M19 20v-10", back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", down: "M6 9l6 6 6-6", plus: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6 6 18", phone: "M6.5 4h3l1.5 4.5-2 1.5a11 11 0 0 0 5 5l1.5-2L20 14.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z", mail: "M4 6h16v12H4zM4 7l8 6 8-6" };
+const I = { home: "M4 11.5 12 5l8 6.5V20h-5.5v-5.5h-5V20H4z", chat: "M4 5h16v11H10l-4.5 4v-4H4z", site: "M4 5h16v14H4zM4 9.5h16M7 7.2h.01M10 7.2h.01", chart: "M5 20v-7M12 20V5M19 20v-10", back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", find: "M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM16 16l4.5 4.5", down: "M6 9l6 6 6-6", plus: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6 6 18", phone: "M6.5 4h3l1.5 4.5-2 1.5a11 11 0 0 0 5 5l1.5-2L20 14.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z", mail: "M4 6h16v12H4zM4 7l8 6 8-6" };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 let S = null, site = "", draft = null, timer;
 try { site = localStorage.getItem("sd-site") || ""; } catch {}
@@ -61,12 +61,12 @@ function nextOff() {              // the next bank holiday within three weeks th
 }
 function home() {
   const w = [...waiting()].reverse(), st = state(S.content.hours), off = nextOff(), n = w.length, t = S.site.theme;
-  app.innerHTML = tabs("") + `<header class="hero">${t.photo ? `<img src="${esc(t.photo)}" alt="" style="object-position:${esc(t.focus || "50% 50%")}">` : ""}<div class="top"><div class="nm">${esc(S.site.name)}${st ? `<span class="st${st.open ? " on" : ""}">${st.text}</span>` : ""}</div><button class="me" data-a="account" aria-label="Your account">${esc((S.person || S.site.name)[0])}</button></div>
+  app.innerHTML = tabs("") + `<header class="hero">${t.photo ? `<img src="${esc(t.photo)}" alt="" style="object-position:${esc(t.focus || "50% 50%")}">` : ""}<div class="top"><div class="nm">${esc(S.site.name)}${st ? `<span class="st${st.open ? " on" : ""}">${st.text}</span>` : ""}</div><span class="tops"><button class="me" data-a="find" aria-label="Find anything">${ic("find")}</button><button class="me" data-a="account" aria-label="Your account">${esc((S.person || S.site.name)[0])}</button></span></div>
   <div class="slab">${n ? `<h1>${count(n)} ${one(n, "person is", "people are")} waiting for you.</h1><a class="btn" href="#enquiries/${w[0].id}">Answer ${esc(first(w[0].name))}</a>` : `<h1>You're all caught up.</h1><p>Nobody is waiting for an answer.</p>`}</div></header>
   ${n ? `<div class="in"><ul class="people">${w.slice(0, 4).map(person).join("")}</ul></div>` : ""}
   ${off ? `<section class="ask"><div class="in"><h2>${esc(off[1])} is ${daysBetween(S.today, off[0]) === 0 ? "today" : daysBetween(S.today, off[0]) === 1 ? "tomorrow" : daysBetween(S.today, off[0]) < 7 ? wd(off[0]) : "on " + dm(off[0], { day: "numeric", month: "long" })}. Are you closed?</h2><div class="two"><button class="btn" data-a="shut" data-d="${off[0]}" data-l="${esc(off[1])}">Yes, closed</button><button class="btn o" data-a="openday" data-d="${off[0]}">No, open</button></div></div></section>` : ""}
   <a class="sofar" href="#report" style="margin-top:${off || !n ? 0 : 34}px" id="sofar"><div class="in"><p>Visits to your website in the last 30 days</p><div class="n" id="sv">&nbsp;</div></div><div id="sg" style="height:142px"></div><div class="in trio" id="st" style="min-height:130px"></div></a>
-  <section class="ade"><div class="in"><div class="hd"><img src="img/adrian.webp" alt="Adrian"><h2>${S.work.length ? "What Adrian's done for you" : "Need something changed?"}</h2></div>${S.work.length ? `<ul class="done">${S.work.slice(0, 4).map(x => `<li><time>${dm(x.day)}</time><span>${esc(x.text)}</span></li>`).join("")}</ul>` : `<p style="margin:18px 0 24px">Send Adrian a message and he'll sort it.</p>`}<button class="btn o" data-a="adrian" style="width:100%">Ask Adrian for a change</button></div></section>`;
+  ${intl(S.site.phone) === ADRIAN ? "" : `<section class="ade"><div class="in"><div class="hd"><img src="img/adrian.webp" alt="Adrian"><h2>${S.work.length ? "What Adrian's done for you" : "Need something changed?"}</h2></div>${S.work.length ? `<ul class="done">${S.work.slice(0, 4).map(x => `<li><time>${dm(x.day)}</time><span>${esc(x.text)}</span></li>`).join("")}</ul>` : `<p style="margin:18px 0 24px">Send Adrian a message and he'll sort it.</p>`}<button class="btn o" data-a="adrian" style="width:100%">Ask Adrian for a change</button></div></section>`}`;
   sofar();
 }
 const reps = {};
@@ -89,7 +89,7 @@ function countUp(el, to) {
 
 function enquiries() {
   const g = [["Waiting for you", waiting().reverse(), ""], ["Replied, no answer yet", S.enquiries.filter(e => e.status === "replied"), ""], ["Jobs won", S.enquiries.filter(e => e.status === "won"), "won"], ["Didn't happen", S.enquiries.filter(e => e.status === "lost"), ""]].filter(x => x[1].length), n = waiting().length;
-  app.innerHTML = tabs("enquiries") + `<main class="in pg"><h1>${S.enquiries.length ? n ? `${n} waiting.` : "All answered." : "No enquiries yet."}</h1>${S.enquiries.length ? "" : `<p style="font-size:21px">When someone fills in the form on your website, they show up here. Your phone can buzz too: <button class="txt" data-a="account">turn on alerts</button></p>`}
+  app.innerHTML = tabs("enquiries") + `<main class="in pg"><h1>${S.enquiries.length ? n ? `${n} waiting.` : "All answered." : "No enquiries yet."}</h1>${S.enquiries.length > 3 ? `<button class="look" data-a="find">${ic("find")}Find a person or number</button>` : ""}${S.enquiries.length ? "" : `<p style="font-size:21px">When someone fills in the form on your website, they show up here. Your phone can buzz too: <button class="txt" data-a="account">turn on alerts</button></p>`}
   ${g.map(([t, l, k]) => `<div class="grp"><h2>${t}</h2><span>${k ? money(l.reduce((a, e) => a + (e.value || 0), 0)) : l.length}</span></div><ul class="people">${l.slice(0, 60).map(person).join("")}</ul>`).join("")}</main>`;
 }
 
@@ -254,7 +254,19 @@ async function account() {
   ${app1 || S.demo ? "" : `<div class="grp"><h2>Keep it on your phone</h2></div><p style="margin-top:14px">Open your browser's menu and tap “Add to Home screen”. It then opens like any other app.</p>`}
   ${S.sites.length > 1 ? `<div class="grp"><h2>Your websites</h2></div>${S.sites.map(s => `<button class="row" data-a="site" data-s="${esc(s.slug)}"><strong>${esc(s.name)}</strong><em>${s.slug === S.site.slug ? "Open now" : ""}</em></button>`).join("")}` : ""}
   ${S.role === "support" ? `<div class="grp"><h2>Log what you did</h2></div><div class="fld" style="padding-top:12px"><textarea id="wl" rows="2" maxlength="300" placeholder="Changed the Christmas hours" aria-label="What you did"></textarea><button class="btn" style="width:100%;margin-top:14px" data-a="log">Add it to their report</button></div>` : ""}
+  <div class="grp"><h2>Your records</h2></div><p style="margin:14px 0 16px">Everyone who got in touch, as a file that opens in Excel or Google Sheets. Kept here for two years.</p><button class="btn o" style="width:100%" data-a="csv">Download my enquiries</button>
   <p style="margin-top:44px"><button class="txt" data-a="logout">Log out</button></p>`);
+}
+/* one box that finds people, prices and settings, whatever word the owner thinks of */
+const PLACES = [["Change a price", "Website, Prices", "website/prices", "price cost charge rate add remove"], ["Opening hours", "Website, Opening hours", "website/hours", "hours open close times week"], ["Take a day off", "Website, Opening hours", "website/hours", "holiday bank christmas easter closed shut day off away"], ["Put up a notice", "Website, Notice", "website/notice", "notice offer message banner news sale"], ["Add a photo or video", "Website, Photos", "website/photos", "photo picture image video gallery upload job"], ["Read and approve reviews", "Website, Reviews", "website/reviews", "review stars rating feedback approve"], ["Ask for a review", "Website, Reviews", "website/reviews", "review google ask link"],
+  ["This month's report", "Report", "report", "report visits visitors numbers stats traffic google money won"], ["Everyone who got in touch", "Enquiries", "enquiries", "enquiries messages customers leads people quotes contact"], ["Turn on phone alerts", "Your account", "@account", "alerts notifications buzz phone sound"], ["Download my enquiries", "Your account", "@csv", "download export excel spreadsheet backup data"], ["Log out", "Your account", "@account", "log out sign password email account"]];
+function hunt(q) {
+  const w = q.toLowerCase().split(/\s+/).filter(Boolean), digits = q.replace(/\D/g, ""), has = t => w.every(x => t.includes(x));
+  const go1 = PLACES.filter(p => !w.length || has((p[0] + " " + p[3]).toLowerCase())).map(p => `<button class="row" data-a="goto" data-g="${p[2]}"><strong>${p[0]}</strong><em>${ic("next")}</em><p>${p[1]}</p></button>`);
+  if (!w.length) return go1.slice(0, 8).join("");
+  const who = S.enquiries.filter(e => has([e.name, e.email, e.message, e.service, e.note, e.phone].join(" ").toLowerCase()) || (digits.length > 3 && intl(e.phone).includes(digits.replace(/^0/, "")))).slice(0, 30).map(e => `<button class="row" data-a="goto" data-g="enquiries/${e.id}"><strong>${esc(e.name)}</strong><em>${{ new: "Waiting", replied: "Replied", won: money(e.value), lost: "Didn't happen" }[e.status]}</em><p>${esc(e.message || e.phone || e.email)}</p></button>`);
+  const pr1 = S.content.prices.items.filter(i => has((i.name + " " + i.note).toLowerCase())).map(i => `<button class="row" data-a="goto" data-g="website/prices"><strong>${esc(i.name)}</strong><em>${money(i.amount)}</em><p>Your price${i.unit ? ", " + esc(i.unit) : ""}</p></button>`);
+  return [...who, ...pr1, ...go1].join("") || `<p style="font-size:22px;margin:26px 0">Nothing found for “${esc(q)}”. Try fewer letters.</p>${intl(S.site.phone) === ADRIAN ? "" : `<button class="btn o" style="width:100%" data-a="adrian">Ask Adrian</button>`}`;
 }
 function login(email) {
   let pic = ""; try { pic = localStorage.getItem("sd-pic") || ""; } catch {}
@@ -277,6 +289,13 @@ function open(kind, e) {
   if (kind === "wa") window.open(u, "_blank", "noopener"); else location.href = u;
 }
 const ACT = {
+  find() { sheet(`<label for="fq"><h2>Find anything</h2></label><input id="fq" type="search" autocomplete="off" placeholder="A name, a number, a price..."><div id="fr">${hunt("")}</div>`); const i = $("#fq"); i.oninput = () => $("#fr").innerHTML = hunt(i.value.trim()); i.focus({ preventScroll: true }); },
+  goto(b) { const g = b.dataset.g; closeSheet(); if (g[0] === "@") ACT[g.slice(1)](); else go(g); },
+  csv() {
+    const cell = v => { v = String(v ?? "").replace(/\r?\n/g, " "); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };      // the ' stops a spreadsheet running it as a sum
+    const rows = [["Date", "Name", "Phone", "Email", "Asked for", "Message", "Price seen", "Result", "Worth", "Notes"], ...S.enquiries.map(e => [e.day, e.name, e.phone, e.email, e.service, e.message, e.quoted, { new: "Waiting", replied: "Replied", won: "Won", lost: "Didn't happen" }[e.status], e.value, e.note])];
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" })); a.download = `${S.site.slug}-enquiries-${S.today}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast(`${S.enquiries.length} ${one(S.enquiries.length, "enquiry", "enquiries")} saved to your downloads`);
+  },
   again: () => boot(), account, close: closeSheet, relog: () => login(), print: () => print(), adrian() { const u = `https://wa.me/${ADRIAN}?text=${encodeURIComponent(`Hi Adrian, could you change something on the ${S.site.name} website? `)}`; S.demo ? toast("Practice copy. The real one opens a WhatsApp to Adrian.") : window.open(u, "_blank", "noopener"); },
   async shut(b) { await special(b.dataset.d, b.dataset.l, false); route(true); toast("Done. Your website says you're closed that day."); },
   openday(b) { const k = "sd-off-" + S.site.slug; try { localStorage.setItem(k, JSON.stringify([...(JSON.parse(localStorage.getItem(k)) || []), b.dataset.d])); } catch {} route(true); toast("Right. Your hours stay as they are."); },

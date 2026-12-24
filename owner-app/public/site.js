@@ -11,6 +11,7 @@
      <form data-sd="enquiry">  fields: name, phone, email, message, service, quoted
      <form data-sd="review">   fields: name, stars, text
      data-sd-area="prices|hours|notice|photos|reviews"   what the app scrolls to while the owner edits
+   SD.send({name, phone, email, service, message}) sends an enquiry from a form with its own script; gives back {ok}.
    Fires "sd:content" on document with the details, for pages that work prices out themselves. No cookies. */
 (function () {
   "use strict";
@@ -93,6 +94,7 @@
     var hit = known.filter(function (k) { return s === k || h.indexOf(k + ".") > -1; })[0] || (/(^|\.)fb\./.test(h) ? "facebook" : "");
     return hit || (h ? "other" : "direct");
   }
+  window.SD.send = function (d) { return preview ? Promise.resolve({ ok: false }) : post("enquiry", Object.assign({ source: src }, d)); };
   var src = "direct";
   try { src = sessionStorage.getItem("sd-src") || ""; } catch (e) {}
   if (!src) { src = source(); try { sessionStorage.setItem("sd-src", src); } catch (e) {} if (!preview) post("hit", { visit: 1, source: src }).catch(function () {}); }

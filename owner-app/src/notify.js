@@ -1,10 +1,12 @@
 /* Emails and phone alerts. A failed email or alert never loses the enquiry: it is saved first. */
 import { parse, esc } from "./util.js";
+const wrap = html => `<div style="font:19px/1.5 system-ui,Arial,sans-serif;color:#0b2a33;max-width:540px">${html}</div>`;
 export async function mail(env, to, subject, text, html) {
-  if (env.MAIL_MODE !== "resend") { console.log(`MAIL to ${to}: ${subject}\n${text}`); return; }
+  if (env.MAIL_MODE === "log") { console.log(`MAIL to ${to}: ${subject}\n${text}`); return; }
+  if (env.MAIL_MODE === "service") { const r = await env.MAILER.send({ to, subject, text, html: wrap(html) }); if (!r.ok) console.error("mail not sent:", r.error); return; }
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + env.RESEND_API_KEY },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, text, html: `<div style="font:19px/1.5 system-ui,Arial,sans-serif;color:#0b2a33;max-width:540px">${html}</div>` })
+    body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, text, html: wrap(html) })
   });
   if (!r.ok) console.error("mail failed", r.status, (await r.text().catch(() => "")).slice(0, 200));
 }

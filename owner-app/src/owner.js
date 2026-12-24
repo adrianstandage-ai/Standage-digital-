@@ -16,7 +16,7 @@ export async function handleOwner(request, env, url, me) {
   if (p === "/api/me" && get) {
     const s = await db.prepare("SELECT * FROM sites WHERE slug=?").bind(site).first(), { content, at: when } = await loadContent(env, site);
     const [enq, rev, med, log] = (await db.batch([
-      db.prepare("SELECT id,name,phone,email,message,service,quoted,source,status,value,note,day,created_at,read_at,replied_at FROM enquiries WHERE site=? ORDER BY created_at DESC LIMIT 400").bind(site),
+      db.prepare("SELECT id,name,phone,email,message,service,quoted,source,status,value,note,day,created_at,read_at,replied_at FROM enquiries WHERE site=? ORDER BY created_at DESC LIMIT 1000").bind(site),
       db.prepare("SELECT id,name,role,stars,text,status,day FROM reviews WHERE site=? ORDER BY created_at DESC LIMIT 200").bind(site),
       db.prepare("SELECT * FROM media WHERE site=? ORDER BY created_at DESC LIMIT 300").bind(site),
       db.prepare("SELECT id,day,text FROM worklog WHERE site=? ORDER BY day DESC LIMIT 5").bind(site)])).map(r => r.results);

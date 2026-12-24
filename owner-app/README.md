@@ -2,7 +2,7 @@
 
 One private app for every client website: see who got in touch and answer them, change prices, opening hours and notices, add photos, approve reviews, and read a monthly report. The client's own colours and photo dress it. One Worker and one database serve every client, and each only ever sees their own.
 
-**Status: built and tested, not live.** Nothing is deployed. Ade's own site goes first, then clients.
+**Status: live for Ade's own site (standagedigital.co.uk) only.** Clients come after Ade has used it.
 
 ## How it fits together
 - `public/` the app (plain html, css, js). `public/site.js` goes on the client's website and fills in prices, hours, notice, photos and reviews, sends the form, counts visits. The words already in the page stay if our server can't be reached. How to mark a page up is at the top of that file.
@@ -15,13 +15,13 @@ One private app for every client website: see who got in touch and answer them, 
 - `node demo/build.mjs <out> <sql.js dist folder>`, serve `<out>`, then `node test/walkthrough.mjs <address>` uses it like an owner and a customer on three phone sizes.
 - Not yet checked: real Safari, a real phone, phone alerts, a sent email.
 
-## Go live (after Ade says yes)
-1. Create the D1 database `sd-owner`, put its id in `wrangler.jsonc`, then `npx wrangler d1 migrations apply sd-owner --remote`.
-2. Set the `RESEND_API_KEY` and `SALT` (any long random text) secrets, change `MAIL_MODE` to `resend`, and `npx wrangler deploy`.
-3. Load `demo/standage-digital.sql` with his email filled in (never commit it: this repo is public).
-4. Add `site.js` and the `data-sd` marks to his site, and check the prices in the SQL against the page first.
+## How it goes live
+- Cloudflare builds this folder and deploys Worker `sd-owner` when it changes on `main`.
+- Database: D1 `sd-owner`. After adding a file to `migrations/`, run it on the real database before merging: `npx wrangler d1 migrations apply sd-owner --remote`.
+- Emails go through the private `Mailer` in `reviews-worker/worker.js`, where the Resend key lives. It only ever sends to the owner of standagedigital.co.uk and refuses anyone else. `SALT` is a secret on `sd-owner`.
+- `demo/standage-digital.sql` is what Ade's site started with. The app is now in charge of those prices and hours, so don't run it again.
 
-**Before the first client:** Resend's shared address only delivers to the account owner, so login codes would not reach anyone else. Verify standagedigital.co.uk in Resend (free) and set `MAIL_FROM` to it. The privacy notice also needs a line saying enquiries are kept for up to two years.
+**Before the first client:** verify standagedigital.co.uk in Resend (free), give `sd-owner` its own `RESEND_API_KEY` secret, and set `MAIL_MODE` to `resend` and `MAIL_FROM` to that domain, or login codes can't reach them. The privacy notice also needs a line saying enquiries are kept for up to two years.
 
 ## Adding a client
 A row in `sites` (their web addresses in `origins`, colours and photo in `theme`), a row in `members` for them, and one for Adrian with role `support`, which lets him switch between sites and log work for their report.

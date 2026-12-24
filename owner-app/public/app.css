@@ -74,6 +74,9 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .done li{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:13px 0;border-bottom:2px solid var(--line)}
 .done time{color:var(--soft)}
 
+.tops{display:flex;gap:8px}
+.look{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;border-radius:14px;background:var(--tint);padding:0 18px;margin-top:22px;font-weight:600;text-align:left;line-height:1.2}
+#fq{border:3px solid var(--ink);border-radius:14px;min-height:64px;padding:0 18px;font-size:21px;margin:18px 0 8px;background:#fff;-webkit-appearance:none}
 /* lists of enquiries */
 .pg{padding-top:36px;padding-bottom:70px}
 .pg>h1+p{margin-top:12px}

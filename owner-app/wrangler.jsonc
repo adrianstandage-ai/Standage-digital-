@@ -1,11 +1,13 @@
 {
-  // Owner app for every client site. NOT deployed yet: needs Ade's yes. See README.md for the go-live steps.
+  // Owner app for every client site. Cloudflare deploys this folder on every merge to main.
   "name": "sd-owner",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/p/*", "/m/*"] },
-  "d1_databases": [{ "binding": "DB", "database_name": "sd-owner", "database_id": "FILL_IN_AT_GO_LIVE", "migrations_dir": "migrations" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "sd-owner", "database_id": "736d4c78-f7cc-40d5-9289-41080e1de7b7", "migrations_dir": "migrations" }],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "sd-media" }],
+  "services": [{ "binding": "MAILER", "service": "sd-reviews", "entrypoint": "Mailer" }],
+  "workers_dev": true,
   "triggers": { "crons": ["0 8 * * *"] },
-  "vars": { "APP_URL": "https://sd-owner.adrianstandage.workers.dev", "MAIL_MODE": "log", "MAIL_FROM": "Standage Digital <onboarding@resend.dev>" }
+  "vars": { "APP_URL": "https://sd-owner.adrianstandage.workers.dev", "MAIL_MODE": "service", "MAIL_FROM": "Standage Digital <onboarding@resend.dev>" }
 }
