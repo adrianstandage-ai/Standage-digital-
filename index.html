@@ -37,12 +37,12 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Do I need to know anything about websites?","acceptedAnswer":{"@type":"Answer","text":"No. If you can send a WhatsApp, you can run your site with me."}},
 {"@type":"Question","name":"What if I already have Facebook or Booksy?","acceptedAnswer":{"@type":"Answer","text":"Keep them. Your site links to them and adds what they can't: your prices, your work and a page that's yours."}},
-{"@type":"Question","name":"Whose photos do you use?","acceptedAnswer":{"@type":"Answer","text":"Yours. Real photos of your work look better and are honest. If you need some, there's the photo day."}},
+{"@type":"Question","name":"Whose photos do you use?","acceptedAnswer":{"@type":"Answer","text":"Yours. Real photos of your work look better and are honest."}},
 {"@type":"Question","name":"Who owns the website address?","acceptedAnswer":{"@type":"Answer","text":"You do. It's registered in your name."}}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap">
 
 <style>
 /* Standage Digital site v3. Tokens first, then layout. Wording lives in the html pages, not here. */
@@ -127,31 +127,6 @@ a{color:inherit}
 @keyframes typ{0%{opacity:0;transform:translateY(10px)}12%,88%{opacity:1;transform:none}100%{opacity:0;height:0;padding:0}}
 @keyframes pop{to{opacity:1;transform:none}}
 
-/* Adalina story */
-.story{background:var(--bg)}
-.story .wrap{padding-block:60px 56px;max-width:760px}
-.story h2{font-size:clamp(2rem,8.5vw,3rem)}
-.story .big{font-size:1.25rem;line-height:1.45;font-weight:500}
-.story .eyebrow{color:var(--green)}
-.tl{list-style:none;margin:6px 0 0;padding:0 0 0 26px;display:grid;gap:22px;position:relative}
-.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--accent)}
-.tl li{position:relative;display:grid;gap:2px}
-.tl li::before{content:"";position:absolute;left:-26px;top:7px;width:17px;height:17px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
-.tl b{font-family:var(--display);font-size:1.4rem;line-height:1.15}
-.tl span{font-size:1.12rem;color:var(--muted)}
-.aphones{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 4px}
-.aphones figure{margin:0;display:grid;gap:10px;justify-items:center}
-.aphones figcaption{font-size:.95rem;color:var(--muted);font-weight:600}
-.apho{width:100%;max-width:230px;border-radius:26px;padding:6px;background:#0c1820;box-shadow:0 26px 50px -20px #12212bbb}
-.apho img{width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:21px}
-.story .sh{font-size:1.6rem;margin-top:14px}
-.built{list-style:none;margin:0;padding:0;display:grid}
-.built li{padding:15px 0 15px 40px;border-bottom:1px solid var(--line);font-size:1.1rem;line-height:1.45;position:relative}
-.built li:first-child{border-top:1px solid var(--line)}
-.built li::before{content:"\2713";position:absolute;left:0;top:15px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
-.built b{font-family:var(--display)}
-.story .honest{font-size:1.08rem;color:var(--muted);border-left:4px solid var(--accent);padding-left:14px}
-@media (min-width:820px){.aphones{gap:30px}.apho{max-width:260px}}
 .first5{font-size:.92rem;color:var(--band-muted)}
 .first5 b{color:var(--accent)}
 
@@ -609,8 +584,7 @@ footer nav a{color:var(--band-fg);font-weight:600;text-decoration:none}
 .t-ios{border-radius:20px}.t-ios span{background:#fff;color:#1b6ef2}
 .t-home .ico.me{width:40px;animation:drop 4s infinite}
 
-/* canvas fx + ripple + split headings */
-canvas.fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.7;pointer-events:none}
+/* ripple + split headings */
 .rip{position:absolute;border-radius:50%;background:#ffffff55;transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
 @keyframes ripple{to{transform:scale(4);opacity:0}}
 .js h2.rv .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
@@ -620,7 +594,6 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.7
 .cc.main{position:relative;overflow:hidden}
 .cc.main::before{content:"";position:absolute;right:22px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--accent-ink);box-shadow:0 0 0 0 #12212B88;animation:ring 2s infinite}
 @keyframes ring{to{box-shadow:0 0 0 26px #12212B00}}
-.reduce canvas.fx{display:none}
 @media (min-width:700px){.tiers{grid-template-columns:repeat(3,1fr)}.tier{grid-template-columns:1fr;grid-template-areas:"v" "n" "p2" "t";justify-items:start}}
 
 /* say it once */
@@ -666,207 +639,290 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.7
 .js .hero h1 em .w>span{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + 150ms)}
 
 
-/* v4 home: phones, proof, price cards */
-.hero.home .wrap{max-width:980px;padding-block:26px 40px;gap:18px}
-.hero.home h1{font-size:clamp(2.2rem,9.4vw,3.9rem);max-width:15ch}
-.hero.home .lead{font-size:1.12rem;max-width:34ch}
-.hchips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.hchips li{padding:7px 13px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff14;backdrop-filter:blur(6px);font-size:.9rem;font-weight:600}
-.hchips li::before{content:"\2713\00a0";color:var(--accent)}
-.hmeta{display:flex;align-items:center;gap:12px;font-size:.95rem;color:var(--band-muted)}
-.hmeta img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
-.hmeta b{color:var(--band-fg);display:block}
-.fan{position:relative;height:min(470px,118vw);margin:6px auto 0;width:min(100%,520px)}
-.fan::before{content:"";position:absolute;inset:6% 8% 2%;border-radius:50%;background:radial-gradient(#DDB44A66,transparent 66%);filter:blur(18px);animation:pulse 5s ease-in-out infinite}
-.fp{position:absolute;bottom:0;width:41%;border-radius:26px;padding:5px;background:#0c1820;box-shadow:0 34px 60px -22px #000d,0 0 0 1px #ffffff1f inset;animation:fl 7s ease-in-out infinite}
-.fp img{width:100%;height:auto;aspect-ratio:480/1038;object-fit:cover;border-radius:21px}
-.fp .tag{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.72rem;padding:4px 11px;border-radius:999px;box-shadow:0 8px 18px -8px #000a}
-.fp.l{left:2%;transform:rotate(-7deg) translateY(-6%);z-index:1;animation-delay:-2s}
-.fp.m{left:29.5%;width:44%;z-index:3;transform:translateY(-14%);animation-delay:0s}
-.fp.r{right:2%;transform:rotate(7deg) translateY(-6%);z-index:1;animation-delay:-4s}
-@keyframes fl{50%{translate:0 -10px}}
-.fan.rv{opacity:1}
-/* proof */
-.proof{background:linear-gradient(180deg,#0A1F44 0%,#10294f 100%);color:var(--band-fg);position:relative;overflow:hidden}
-.proof::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#2a8fdb55;filter:blur(80px);right:-160px;top:-120px}
-.proof .wrap{max-width:980px;padding-block:56px 52px;display:grid;gap:20px;position:relative}
-.proof .eyebrow{color:var(--accent)}
-.proof h2{font-size:clamp(2rem,8.4vw,3.2rem)}
-.proof .big{font-size:1.15rem;color:var(--band-muted);max-width:40ch}
-.pduo{display:flex;justify-content:center;gap:0;margin:8px 0 2px;position:relative}
-.pduo .apho{width:46%;max-width:240px;background:#06101c;box-shadow:0 40px 60px -26px #000e}
-.pduo .apho:first-child{transform:rotate(-4deg) translateX(8%)}
-.pduo .apho:last-child{transform:rotate(4deg) translate(-8%,5%)}
-.pduo figcaption{display:none}
-.pstats{display:grid;gap:10px;list-style:none;margin:0;padding:0}
-.pstats li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px 16px;border-radius:20px;background:#ffffff12;border:1px solid #ffffff22;backdrop-filter:blur(6px)}
-.pstats i{font-style:normal;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#F6DA85,var(--accent));color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:1.1rem}
-.pstats b{display:block;font-family:var(--display);font-size:1.1rem}
-.pstats span{color:var(--band-muted);font-size:.95rem}
-.proof .honest{color:var(--band-muted);font-size:1rem;border-left:4px solid var(--accent);padding-left:14px}
-@media (min-width:820px){
-  .hero.home .wrap{grid-template-columns:1.05fr 1fr;align-items:center;column-gap:30px}
-  .hero.home .wrap>.fan{grid-column:2;grid-row:1/8}
-  .hero.home .wrap>:not(.fan){grid-column:1}
-  .proof .wrap{grid-template-columns:1fr 1fr;align-items:center;column-gap:40px}
-  .proof .pduo{grid-column:2;grid-row:1/8}
-  .proof .wrap>:not(.pduo){grid-column:1}
-}
-/* price cards */
-.pricing{background:var(--band);color:var(--band-fg);position:relative;overflow:hidden}
-.pricing .wrap{max-width:760px;padding-block:58px 56px;display:grid;gap:18px}
-.pricing .eyebrow{color:var(--accent)}
-.pc{position:relative;border-radius:28px;padding:24px 22px;background:#ffffff0f;border:1px solid #ffffff26}
-.pc.feat{background:linear-gradient(160deg,#16356a,#0d2650);border:2px solid var(--accent);box-shadow:0 30px 60px -30px #DDB44A88}
-.pc .rib{position:absolute;top:-13px;left:22px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.78rem;padding:5px 13px;border-radius:999px;letter-spacing:.03em}
-.pc h3{font-size:1.3rem}
-.pc .big{font-family:var(--display);font-weight:800;font-size:3.6rem;line-height:1;margin:10px 0 2px;letter-spacing:-.03em;color:var(--accent)}
-.pc .big small{font-size:1.1rem;color:var(--band-muted);font-weight:600}
-.pc .sub{color:var(--band-muted);font-size:.98rem;margin-bottom:14px}
-.pc ul{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:11px}
-.pc li{padding-left:34px;position:relative;font-size:1.04rem;line-height:1.4}
-.pc li::before{content:"\2713";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
-.pricing .more{color:var(--band-muted);font-size:.98rem}
-.pricing .more a{color:var(--accent)}
-.pricing .small{color:var(--band-muted)}
-@media (prefers-reduced-motion:reduce){.fp,.fan::before{animation:none}}
+/*NHCSS*/
+/* ===== Home, Dec 2026. Everything here is prefixed nh- ===== */
+.top .wrap{flex-wrap:nowrap;min-height:58px;padding-block:7px;max-width:1080px}
+.top .brand{margin-right:auto;white-space:nowrap;font-size:1.06rem}.top .mini{white-space:nowrap;padding:10px 16px;min-height:42px}
+.nh-menu{position:relative}
+.nh-menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 12px;font-weight:600;font-size:1rem;border-radius:999px}
+.nh-menu summary::-webkit-details-marker{display:none}
+.nh-menu nav{position:absolute;right:0;top:52px;width:220px;background:#fff;color:#0A1F44;border-radius:20px;padding:8px;box-shadow:0 24px 60px -16px #000a;display:grid}
+.nh-menu nav a{padding:13px 16px;border-radius:13px;text-decoration:none;font-weight:600;font-size:1.08rem}
+.nh-menu nav a:active,.nh-menu nav a:hover{background:#F1ECDD}
+.top .tabs{display:none}
+@media (min-width:820px){.top .tabs{display:flex}.nh-menu{display:none}}
+@media (max-width:359px){.top .brand span{font-size:.95rem}}
 
-@media (max-width:819px){
-  .hero.home .wrap{padding-block:18px 30px;gap:12px}
-  .hero.home .lead{font-size:1rem}
-  .hero.home .fan{order:5;height:min(380px,98vw);margin-top:4px}
-  .hero.home .hchips{order:6}.hero.home .hmeta{order:7}
-  .hero.home .hmeta{margin-top:4px}
+.nh{font-size:1.125rem}
+.nh h1,.nh h2{letter-spacing:-.035em;line-height:1}
+.nh-w{max-width:1080px;margin:0 auto;padding-inline:20px}
+.nh section[id]{scroll-margin-top:56px}
+.nh .btn{min-height:54px;font-size:1.1rem}
+
+/* hero: the visitor's own site */
+.nh-hero{position:relative;background:#0A1F44;color:#fff;overflow:hidden;isolation:isolate}
+.nh-amb{position:absolute;inset:-12%;z-index:-2}
+.nh-amb i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.1s}
+.nh-amb i.on{opacity:1}
+.nh-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0A1F44 0%,#0A1F44ed 34%,#0A1F4499 62%,#0A1F44cc 100%)}
+.nh-hero .nh-w{padding-block:20px 48px;display:grid;gap:12px;justify-items:center;text-align:center}
+.nh-hero h1{text-wrap:balance;font-size:clamp(2.45rem,11.4vw,4.9rem);max-width:11ch}
+.nh-hero h1 em{font-style:normal;color:#F3CE6B}
+.nh-sub{font-size:1.14rem;line-height:1.4;color:#D5DEEC;max-width:30ch}
+.nh-try{width:100%;max-width:440px;display:grid;gap:12px;margin-top:4px}
+.nh-field{position:relative;display:block}
+.nh-field span{position:absolute;left:20px;top:9px;font-size:.86rem;font-weight:600;color:#5b6675;pointer-events:none}
+.nh-field input{width:100%;height:68px;border:0;border-radius:20px;background:#fff;color:#0A1F44;font:700 1.3rem/1 var(--display);padding:26px 20px 6px;box-shadow:0 18px 40px -18px #000c;-webkit-appearance:none;appearance:none}
+.nh-field input::placeholder{color:#8e98a5;font-weight:600}
+.nh-field input:focus{outline:4px solid #F3CE6B;outline-offset:0}
+.nh-tr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:2px 20px 4px;scroll-snap-type:x proximity}
+.nh-tr::-webkit-scrollbar{display:none}
+.nh-tr button{flex:none;scroll-snap-align:center;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #ffffff59;background:#0A1F4480;color:#fff;font:600 1.02rem/1 var(--body);cursor:pointer;transition:background .3s,color .3s}
+.nh-tr button[aria-pressed=true]{background:#fff;color:#0A1F44;border-color:#fff}
+.nh-ph{position:relative;width:min(306px,79vw);border-radius:48px;padding:9px;background:linear-gradient(145deg,#4b5668,#10151f 22%,#0b0f17 78%,#3b4557);box-shadow:0 60px 90px -36px #000,0 0 0 1px #ffffff2b;margin-top:8px}
+.nh-scr{position:relative;border-radius:40px;overflow:hidden;aspect-ratio:9/18.2;background:#fff;isolation:isolate}
+.nh-ph::after{content:"";position:absolute;top:18px;left:50%;width:82px;height:22px;margin-left:-41px;border-radius:20px;background:#05070b;z-index:5}
+/* the little site inside */
+.ms{position:absolute;inset:0;display:flex;flex-direction:column;text-align:left;background:var(--mb);color:var(--mi);font-family:var(--mf);opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.ms.on{opacity:1;visibility:visible;transition:opacity .6s}
+.ms-pic{position:absolute;inset:0;overflow:hidden}
+.ms-pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 6s cubic-bezier(.2,.6,.2,1)}
+.ms.on .ms-pic img{transform:scale(1.12)}
+.ms-pic::after{content:"";position:absolute;inset:0;background:var(--mg)}
+.ms-bar{position:relative;display:flex;justify-content:space-between;align-items:center;padding:15px 20px 0;font:600 .74rem/1 var(--body);color:var(--mt)}
+.ms-bar i{width:20px;height:9px;border-block:2px solid currentColor}
+.ms-main{position:relative;padding:26px 20px 14px;display:grid;gap:9px;color:var(--mt)}
+.ms-name{font-weight:var(--mw,700);line-height:.98;letter-spacing:var(--ml,-.02em);overflow-wrap:anywhere;text-transform:var(--mu,none);font-size:2.3rem}
+.ms-line{font:500 .98rem/1.3 var(--body);opacity:.95}
+.ms-btn{justify-self:start;background:var(--ma);color:var(--mai);border-radius:var(--mr,999px);padding:12px 18px;font:700 .95rem/1 var(--body)}
+.ms-low{position:relative;margin-top:auto;background:var(--mb);padding:14px 16px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ms-low b{display:grid;place-items:center;text-align:center;min-height:52px;border-radius:min(var(--mr,14px),14px);border:1.5px solid var(--mo);font:600 .76rem/1.15 var(--body);padding:4px;color:var(--mi)}
+.ms-food{--mb:#17100c;--mi:#f6e7d4;--mt:#fff6ea;--ma:#E2552D;--mai:#fff;--mr:6px;--mo:#6d4b36;--mf:"Fraunces",Georgia,serif;--mg:linear-gradient(180deg,#17100cf2 0%,#17100cd9 28%,#17100c1a 54%,#17100c00 70%)}
+.ms-beauty{--mb:#F8EFE9;--mi:#4d2d2b;--mt:#4d2d2b;--ma:#8C4A45;--mai:#fff;--mo:#dcc0b4;--mf:"Fraunces",Georgia,serif;--mw:500;--mg:linear-gradient(180deg,#F8EFE9 0%,#F8EFE9e6 26%,#F8EFE900 50%)}
+.ms-build{--mb:#14251d;--mi:#eef4ea;--mt:#fff;--ma:#F2B632;--mai:#14251d;--mr:4px;--mo:#48634f;--mf:"Bricolage Grotesque",sans-serif;--mw:800;--mu:uppercase;--ml:-.035em;--mg:linear-gradient(180deg,#14251df2 0%,#14251dcc 28%,#14251d1a 54%,#14251d00 70%)}
+.ms-clean{--mb:#fff;--mi:#10405a;--mt:#10405a;--ma:#0E8FA8;--mai:#fff;--mo:#bfe0e6;--mf:"Figtree",sans-serif;--mw:700;--ml:-.035em;--mg:linear-gradient(180deg,#fff 0%,#ffffffeb 28%,#fff0 52%)}
+.ms-let{--mb:#F4EFE3;--mi:#34402f;--mt:#fff;--ma:#fff;--mai:#34402f;--mo:#c9c4ab;--mf:"Fraunces",Georgia,serif;--mw:500;--mg:linear-gradient(180deg,#20291cf2 0%,#20291ccc 28%,#20291c1a 54%,#20291c00 70%)}
+.ms-beauty .ms-pic img{object-position:60% 100%}
+.nh-go{display:grid;gap:10px;justify-items:center;width:100%;max-width:440px;margin-top:10px}
+.nh-go .btn{width:100%;min-height:62px;font-size:1.16rem;line-height:1.15;white-space:normal}
+.nh-note{font-size:.95rem;line-height:1.4;color:#c4cfdf;max-width:36ch}
+
+/* the Adalina story: your scroll drives their phone */
+.nh-ad{position:relative;background:#0F4A5C;color:#fff;isolation:isolate}
+.nh-ad-in{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));overflow:hidden}
+.nh-track{height:460vh;margin-top:-1px}
+.nh-ad-bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0F4A5C 0%,#0F4A5Cd9 40%,#0c3b4ae6 100%),url(/img/home/clean1-b.webp) center/cover}
+.nh-ad-head{padding-block:64px 26px;position:relative;z-index:1;background:#0F4A5C}
+.nh-ad-head h2{font-size:clamp(2.35rem,10.6vw,4.4rem);max-width:13ch}
+.nh-ad-head p{margin-top:16px;font-size:1.2rem;line-height:1.45;color:#CDE8EC;max-width:34ch}
+.nh-ad-grid{height:100%;display:grid;grid-template-rows:auto 1fr;justify-items:center;padding-top:20px;gap:18px}
+.nh-caps{position:relative;width:100%;min-height:128px}
+.nh-cap{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .45s}
+.nh-cap.on{opacity:1;transform:none}
+.nh-cap b{display:block;font:800 clamp(1.7rem,7.4vw,2.9rem)/1.04 var(--display);letter-spacing:-.03em}
+.nh-cap span{display:block;margin-top:9px;font-size:1.1rem;line-height:1.38;color:#CDE8EC}
+.nh-aph{position:relative;align-self:start;width:min(300px,76vw,calc((100svh - var(--hh) - 170px)*.54));border-radius:46px;padding:9px;background:linear-gradient(145deg,#4d6d76,#0a161a 22%,#081114 78%,#3c5a62);box-shadow:0 50px 80px -30px #001016}
+.nh-aph .nh-scr{border-radius:38px;aspect-ratio:390/844;background:#0d3b4b}
+.nh-shot{position:absolute;inset:0;transition:transform .55s cubic-bezier(.3,.8,.3,1),opacity .4s;transform:translateX(102%)}
+.nh-shot img{width:100%;height:auto;display:block}
+.nh-shot.was{transform:translateX(-30%)}.nh-shot.on{transform:none}
+.nh-tap{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;background:#15627a26;border:3px solid #15627a;box-shadow:0 0 0 0 #15627a99;animation:nhtap 1.5s infinite;pointer-events:none}
+@keyframes nhtap{70%,100%{box-shadow:0 0 0 26px #15627a00}}
+.nh-bar{position:absolute;right:9px;top:50%;translate:0 -50%;display:grid;gap:8px}
+.nh-bar i{width:5px;height:26px;border-radius:5px;background:#ffffff3d;transition:background .3s}.nh-bar i.on{background:#fff}
+.nh-ad-end{background:#0c3b4a;position:relative;z-index:1;padding-block:44px 60px}
+.nh-ad-end .nh-w{display:grid;gap:20px}
+.nh-ad-end p{font-size:1.16rem;line-height:1.5;color:#CDE8EC;max-width:42ch}
+.nh-ad-end p.b{font:700 1.5rem/1.22 var(--display);color:#fff;letter-spacing:-.015em}
+.nh .btn.lt{background:#fff;color:#0c3b4a;justify-self:start}
+
+/* demos on paper */
+.nh-de{background:#F6F2E8;color:#16233A;padding-block:68px 62px;overflow:hidden}
+.nh-de h2,.nh-st h2,.nh-fq h2{font-size:clamp(2.3rem,10vw,4rem);max-width:12ch}
+.nh-de .in{margin-top:14px;font-size:1.16rem;line-height:1.45;color:#4b5667;max-width:36ch}
+.nh-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:28px 20px 8px;max-width:1080px;margin:0 auto}
+.nh-rail::-webkit-scrollbar{display:none}
+.nh-dc{flex:0 0 min(82vw,330px);scroll-snap-align:center;border-radius:34px;background:var(--c);color:var(--ci);padding:26px 22px 0;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.nh-dc h3{font-size:1.7rem;letter-spacing:-.025em}
+.nh-dc p{margin-top:7px;font-size:1.06rem;line-height:1.38;opacity:.9;min-height:2.8em}
+.nh-dc .btn{align-self:start;margin:16px 0 22px;background:var(--ci);color:var(--c)}
+.nh .nh-dc .dphone{margin:0 auto -56px;width:220px;animation:none}
+.nh-all{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;font-weight:700;font-size:1.12rem;text-underline-offset:5px}
+@media (min-width:1080px){.nh-dc{flex:1 1 0}}
+
+/* Adrian */
+.nh-me{background:#DEDEDE;color:#14181f;overflow:hidden}
+.nh-me .nh-w{display:grid;padding-top:62px;position:relative}
+.nh-me h2{font-size:clamp(2.9rem,13.6vw,5.6rem);max-width:9ch;position:relative;z-index:1}
+.nh-me .tx{margin-top:18px;font-size:1.2rem;line-height:1.48;max-width:34ch}
+.nh-me .btn{justify-self:start;margin-top:22px;background:#14181f;color:#fff}
+.nh-me img{width:calc(100% + 40px);max-width:none;margin:14px -20px 0;mix-blend-mode:multiply;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}
+@media (min-width:820px){.nh-me .nh-w{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:40px}.nh-me img{grid-column:2;grid-row:1/4;width:100%;margin:0;align-self:end}}
+
+/* steps */
+.nh-st{background:#fff;color:#16233A;padding-block:68px 30px}
+.nh-st ol{list-style:none;margin:34px 0 0;padding:0;display:grid}
+.nh-st li{display:grid;grid-template-columns:74px 1fr;padding-block:22px;border-top:2px solid #16233A}
+.nh-st li>i{font:800 3.5rem/.85 var(--display);font-style:normal;color:#B98519;letter-spacing:-.05em}
+.nh-st h3{font-size:1.5rem;letter-spacing:-.02em}
+.nh-st p{margin-top:7px;font-size:1.12rem;line-height:1.45;color:#4b5667}
+@media (min-width:820px){.nh-st ol{grid-template-columns:repeat(3,1fr);gap:28px}.nh-st li{grid-template-columns:1fr;gap:20px}}
+
+/* one price */
+.nh-pr{background:#F0C24F;color:#0A1F44;padding-block:70px 64px;overflow:hidden}
+.nh-pr h2{font-size:clamp(2.1rem,9.2vw,3.6rem);max-width:12ch}
+.nh-149{font:800 clamp(8rem,43vw,21rem)/.8 var(--display);letter-spacing:-.06em;margin:26px 0 0 -.045em;display:block}
+.nh-pr .one{font:700 1.45rem/1.2 var(--display);margin-top:22px;letter-spacing:-.015em}
+.nh-pr ul{list-style:none;padding:0;margin:26px 0 0;display:grid}
+.nh-pr li{padding:15px 0;border-top:2px solid #0A1F4433;font-size:1.16rem;line-height:1.38;font-weight:500}
+.nh-35{border-top:4px solid #0A1F44;padding-top:20px;margin-top:10px;display:grid;gap:12px}
+.nh-35 em{font:700 1.35rem/1 var(--display);letter-spacing:-.01em}
+.nh-35 b{font:800 4.1rem/.85 var(--display);letter-spacing:-.06em}
+.nh-35 p{font-size:1.08rem;line-height:1.38;font-weight:500}
+.nh .nh-pr .btn{background:#0A1F44;color:#fff;width:100%;max-width:440px;min-height:62px;margin-top:30px}
+.nh-pr .ot{margin-top:24px;font-size:1.04rem;line-height:1.5;max-width:44ch}
+@media (min-width:820px){.nh-pr .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}}
+
+.nh-fq{background:#fff;color:#16233A;padding-block:66px 60px}
+.nh-fq .q{margin-top:26px;border-top:2px solid #16233A}
+.nh-fq details{border-bottom:1.5px solid #cfd4db}
+.nh-fq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font:700 1.22rem/1.25 var(--display);position:relative}
+.nh-fq summary::-webkit-details-marker{display:none}
+.nh-fq summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;margin-top:-9px;border:solid #B98519;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .25s}
+.nh-fq details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.nh-fq details p{padding:0 0 22px;font-size:1.12rem;line-height:1.5;color:#4b5667;max-width:52ch}
+.nh-rv{background:#fff;color:#16233A;padding-bottom:60px}
+.nh-rv h2{font-size:clamp(2.1rem,9vw,3.4rem)}
+.nh-end{background:#0A1F44;color:#fff;padding-block:76px 84px}
+.nh-end h2{font-size:clamp(2.7rem,12.6vw,5.4rem);max-width:10ch}
+.nh-end p{margin-top:18px;font-size:1.18rem;line-height:1.45;color:#D5DEEC;max-width:32ch}
+.nh-end .cta-row{margin-top:26px}
+
+@media (min-width:900px){
+ .nh-hero .nh-w{grid-template-columns:1fr 340px;column-gap:80px;text-align:left;justify-items:start;align-content:center;padding-block:56px 70px}
+ .nh-hero .nh-w>*{grid-column:1}.nh-hero .nh-ph{grid-column:2;grid-row:1/6;margin:0;width:330px}
+ .nh-tr{flex-wrap:wrap;margin:0;padding:0;overflow:visible}
+ .nh-ad-grid{grid-template-columns:1fr auto;grid-template-rows:1fr;align-items:center;padding:0 20px;gap:60px}.nh-aph{align-self:center;width:min(330px,calc((100svh - var(--hh) - 60px)*.44))}.nh-caps{min-height:190px}
 }
-.fp{opacity:0;animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards,fl 7s 1s ease-in-out infinite}
-.fp.l{animation-delay:.35s,1s}.fp.r{animation-delay:.5s,1s}.fp.m{animation-delay:.1s,1s}
-@keyframes rise{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
-.pstats{grid-template-columns:1fr 1fr;gap:10px}
-.pstats li{grid-template-columns:1fr;gap:8px;padding:14px}
-.pstats b{font-size:1rem;line-height:1.2}.pstats span{font-size:.88rem;line-height:1.35}
-@media (prefers-reduced-motion:reduce){.fp{opacity:1;animation:none}}
+@media (prefers-reduced-motion:reduce){.nh *{animation:none!important;transition:none!important}}
+.top .mini{flex:none}.nh-35 em{margin-left:6px}.nh-me .btn{align-self:start}.nh-caps{min-height:112px}
+@media (max-width:389px){.top .wrap{gap:0 6px;padding-inline:12px}.top .brand{font-size:.98rem;gap:7px}.top .brand svg{width:29px;height:29px}.nh-menu summary{padding:0 7px}.top .mini{padding:10px 13px}}
+.nh{--bg:#F6F2E8;--surface:#F6F2E8;--ink:#16233A;--muted:#4b5667;--line:#cfd4db;--accent:#DDB44A}
+@media (max-width:819px){.nh-menu nav{right:-96px}}
+.nh .dscreen{overflow:hidden!important;touch-action:pan-x pan-y}
+.ms-beauty .ms-pic img{object-position:50% 100%}
+/*NHEND*/
 </style>
 </head>
 <body>
 <div class="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#home" aria-label="Standage Digital home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2C10 2 2 9.4 2 18.6c0 5 2.4 9.4 6.2 12.4L6.5 38l8.3-3.9c1.6.4 3.4.6 5.2.6 10 0 18-7.4 18-16.6S30 2 20 2z" fill="#C9A24A"/><text x="20" y="26.5" text-anchor="middle" font-family="Bricolage Grotesque, Trebuchet MS, sans-serif" font-weight="800" font-size="21" fill="#12212B">S</text></svg><span>Standage Digital</span></a>
+  <nav class="tabs" aria-label="Main"><a href="#home" data-tab="home">Home</a><a href="/examples/">Examples</a><a href="#prices">Prices</a><a href="#contact" data-tab="contact">Contact</a></nav>
+  <details class="nh-menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#home">Home</a><a href="/examples/">Examples</a><a href="#prices">Prices</a><a href="#contact">Contact</a></nav></details>
   <a class="btn primary mini" href="/start/">Free draft</a>
-  <nav class="tabs" aria-label="Main"><a href="#home" data-tab="home">Websites</a><a href="/examples/">Examples</a><a href="#contact" data-tab="contact">Contact</a></nav>
 </div></header>
-<main id="p-home" data-page="home">
-<header class="hero home"><i class="aur a"></i><i class="aur b"></i><i class="aur c"></i><div class="wrap">
-  <span class="eyebrow" style="color:var(--accent)">Websites for Basingstoke businesses</span>
-  <h1 data-split>A website you can <em>see before you pay.</em></h1>
-  <p class="lead">I'm Adrian. I build your site, you try a free draft on your phone, and you only pay once it's live.</p>
-  <div class="cta-row"><a class="btn primary" href="/start/">Get my free draft</a><a class="btn ghost" href="#story">See a real one</a></div>
-  <ul class="hchips"><li>Free draft first</li><li>Your own web address</li><li>Changes by WhatsApp</li></ul>
-  <div class="hmeta"><img src="img/adrian.jpg" width="46" height="46" alt="Adrian Standage"><span><b>Adrian Standage</b>Local to Basingstoke. You deal with me, not a call centre.</span></div>
-  <div class="fan" aria-hidden="true">
-    <div class="fp l"><img src="img/examples/aurelia-m.webp" width="480" height="1038" alt="" fetchpriority="high"><span class="tag">Demo</span></div>
-    <div class="fp r"><img src="img/examples/izakaya-m.webp" width="480" height="1038" alt=""><span class="tag">Demo</span></div>
-    <div class="fp m"><img src="img/adalina/home.webp" width="520" height="1125" alt="" fetchpriority="high"><span class="tag">A real client</span></div>
+<main id="p-home" data-page="home" class="nh">
+<section class="nh-hero hero" id="try" aria-labelledby="nh-h1">
+  <div class="nh-amb" aria-hidden="true"></div>
+  <div class="nh-w">
+    <h1 id="nh-h1">See your website <em>before you pay.</em></h1>
+    <p class="nh-sub">I'm Adrian, your website designer in Basingstoke.</p>
+    <div class="nh-try">
+      <label class="nh-field"><span>Type your business name and watch</span><input id="nh-name" type="text" maxlength="40" autocomplete="organization" autocapitalize="words" enterkeyhint="done" placeholder="Your business"></label>
+      <div class="nh-tr" role="group" aria-label="What do you do?"></div>
+    </div>
+    <div class="nh-ph"><div class="nh-scr" id="nh-scr" role="img" aria-label="A quick taste of your website on a phone"></div></div>
+    <div class="nh-go"><a class="btn primary" id="nh-go" href="/start/">Get my free draft</a>
+    <p class="nh-note">This is a two-second taste with sample pictures. I design your real draft around your business.</p></div>
   </div>
-</div></header>
+</section>
 
-<section class="proof" id="story" aria-labelledby="storyh"><div class="wrap">
-  <span class="eyebrow rv">A real Basingstoke client</span>
-  <h2 class="rv" style="--d:1" id="storyh">Built for Adalina Cleaning. Live on their own address.</h2>
-  <p class="big rv" style="--d:2">Adina and Alina are two local cleaners. I built their website, a phone app for them and their business cards, all in one go.</p>
-  <div class="aphones pduo rv">
-    <figure class="apho"><img src="/img/adalina/home.webp" width="520" height="1125" loading="lazy" alt="The home page of the Adalina Cleaning website on a phone"><figcaption>Their home page</figcaption></figure>
-    <figure class="apho"><img src="/img/adalina/quote.webp" width="520" height="1125" loading="lazy" alt="The quote form on the Adalina Cleaning website on a phone"><figcaption>Their quote form</figcaption></figure>
+<section class="nh-ad" id="story" aria-labelledby="nh-adh">
+  <div class="nh-ad-head"><div class="nh-w">
+    <h2 id="nh-adh">One week live. One new customer.</h2>
+    <p>Alina and Adina run Adalina Cleaning in Basingstoke. I built their website, app and digital cards. Here's what happened.</p>
+  </div></div>
+  <div class="nh-track" id="nh-track"><div class="nh-ad-in"><div class="nh-ad-bg" aria-hidden="true"></div>
+    <div class="nh-w nh-ad-grid">
+      <div class="nh-caps">
+        <div class="nh-cap on"><b>They share their link.</b><span>In a local Facebook group. They each have a digital card like this too.</span></div>
+        <div class="nh-cap"><b>Someone taps it.</b><span>Real faces, real reviews, real before and afters.</span></div>
+        <div class="nh-cap"><b>They ask for a quote.</b><span>A few taps. No long form, no phone call needed.</span></div>
+        <div class="nh-cap"><b>They ring back. Booked.</b><span>Requests land in their app and their email. They rang back the same day.</span></div>
+      </div>
+      <div class="nh-aph"><div class="nh-scr">
+        <div class="nh-shot on"><img src="/img/home/ad-card.webp" width="560" height="1212" alt="Alina's digital business card" loading="lazy"></div>
+        <div class="nh-shot"><img id="nh-long" src="/img/home/ad-site.webp" width="560" height="3087" alt="The Adalina Cleaning website scrolling on a phone" loading="lazy"></div>
+        <div class="nh-shot"><img src="/img/home/ad-q1.webp" width="560" height="1212" alt="The quote form, asking what needs cleaning" loading="lazy"><i class="nh-tap" style="left:70%;top:48%"></i></div>
+        <div class="nh-shot"><img src="/img/home/ad-app.webp" width="560" height="1212" alt="A sample quote request inside the owners' app" loading="lazy"></div>
+      </div></div>
+    </div>
+    <div class="nh-bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div></div>
+  <div class="nh-ad-end"><div class="nh-w">
+    <p class="b">Good cleaning and a quick call back won the job. The website made it easy to ask.</p>
+    <p>I can't promise you the same result. I can promise you a site that makes asking easy.</p>
+    <a class="btn lt" href="https://adalinacleaning.co.uk" target="_blank" rel="noopener">Visit their website</a>
+    <p style="font-size:1rem">Shared with Adina and Alina's OK. The request in the app is a sample, not a real customer.</p>
+  </div></div>
+</section>
+
+<section class="nh-de" id="demos" aria-labelledby="nh-deh">
+  <div class="nh-w"><h2 id="nh-deh">Have a play with these.</h2>
+  <p class="in">Three full demo sites for made-up businesses. No two look the same, and yours won't look like any of them.</p></div>
+  <div class="nh-rail">
+    <article class="nh-dc" style="--c:#F1DED6;--ci:#4d2d2b"><h3>Aurelia, a beauty studio</h3><p>Treatments, gallery and booking requests.</p><a class="btn" href="showcase/aurelia-studio/index.html" target="_blank" rel="noopener">Open the demo</a><div class="dphone" style="--dur:90s" role="button" tabindex="0" data-demo="showcase/aurelia-studio/index.html" data-name="Aurelia Aesthetic Studio" aria-label="Open the Aurelia Aesthetic Studio demo inside a phone"><div class="dscreen"><img src="showcase/aurelia-scroll.webp" width="480" height="12437" loading="lazy" decoding="async" alt="Scrolling preview of the Aurelia Aesthetic Studio demo website, a made-up beauty studio"></div></div></article>
+    <article class="nh-dc" style="--c:#20130d;--ci:#F6E3CB"><h3>Izakaya Sakura, a restaurant</h3><p>Menu, ordering, booking and a tour.</p><a class="btn" href="showcase/izakaya/index.html" target="_blank" rel="noopener">Open the demo</a><div class="dphone" style="--dur:75s" role="button" tabindex="0" data-demo="showcase/izakaya/index.html" data-name="Izakaya Sakura" aria-label="Open the Izakaya Sakura demo inside a phone"><div class="dscreen"><img src="showcase/izakaya-scroll.webp" width="480" height="10049" loading="lazy" decoding="async" alt="Scrolling preview of the Izakaya Sakura demo website, a made-up Japanese restaurant"></div></div></article>
+    <article class="nh-dc" style="--c:#D8EBD6;--ci:#17452f"><h3>Willow &amp; Wren, a cleaner</h3><p>Prices and a waiting list you can join.</p><a class="btn" href="showcase/willow-wren/index.html" target="_blank" rel="noopener">Open the demo</a><div class="dphone" style="--dur:40s" role="button" tabindex="0" data-demo="showcase/willow-wren/index.html" data-name="Willow &amp; Wren Cleaning" aria-label="Open the Willow and Wren Cleaning demo inside a phone"><div class="dscreen"><img src="showcase/cleaning-scroll.webp" width="480" height="4676" loading="lazy" decoding="async" alt="Scrolling preview of the Willow and Wren Cleaning demo website, a made-up cleaning business"></div></div></article>
   </div>
-  <ul class="pstats rv">
-    <li><i>1</i><span><b>Live on day one</b>On their own web address, in their name.</span></li>
-    <li><i>2</i><span><b>A new customer within a week</b>Of the site going live.</span></li>
-    <li><i>3</i><span><b>Quote form that asks "how did you find us?"</b>So they know what's working.</span></li>
-    <li><i>4</i><span><b>Reviews they approve</b>And a page for their own photos.</span></li>
-  </ul>
-  <p class="honest rv">I can't promise you the same. Their result came from good cleaning, hard work and quick replies. My part is making it easy to ask.</p>
-  <div class="cta-row rv"><a class="btn primary" href="/start/">Get my free draft</a><a class="btn ghost" href="https://adalinacleaning.co.uk" target="_blank" rel="noopener">Visit their site</a></div>
-  <p class="small rv" style="color:var(--band-muted)">Shared with Adina and Alina's OK.</p>
+  <div class="nh-w"><a class="nh-all" href="/examples/">See every example</a>
+  <p class="small" style="font-size:1rem;color:#4b5667">Demo pictures are AI-made. Yours would be your own photos.</p></div>
+</section>
+
+<section class="nh-me" aria-labelledby="nh-meh"><div class="nh-w">
+  <h2 id="nh-meh">You message me. I do it.</h2>
+  <p class="tx">I'm Adrian. I live in Basingstoke and spent 20 years in IT sales. New price? Closed on Monday? Send me a WhatsApp and I'll change it for you.</p>
+  <a class="btn" href="https://wa.me/447751435993?text=Hi%20Adrian%2C%20I%27d%20like%20a%20free%20draft%20of%20my%20website">Message me on WhatsApp</a>
+  <img src="/img/adrian.jpg" width="520" height="520" loading="lazy" alt="Adrian Standage">
 </div></section>
 
-<section class="demos" id="demos" aria-labelledby="demosh"><div class="wrap">
-  <span class="eyebrow rv">See what I can build</span>
-  <h2 class="rv" style="--d:1" id="demosh">Three full websites. Tap one and try it.</h2>
-  <p class="lead rv" style="--d:2">Every site is designed around the individual business, never a template with your name dropped in. These are made-up businesses, built the same way as yours. Real pages you can scroll, tap and try. Swipe a phone to scroll it, or tap the button to open the full site.</p>
-  <div class="dgrid">
-    <article class="dcard rv" style="--d:2;--glow:#c9a24a">
-      <div class="dphone" style="--dur:90s" role="button" tabindex="0" data-demo="showcase/aurelia-studio/index.html" data-name="Aurelia Aesthetic Studio" aria-label="Open the Aurelia Aesthetic Studio demo inside a phone"><div class="dscreen"><img src="showcase/aurelia-scroll.webp" width="480" height="12437" loading="lazy" decoding="async" alt="Scrolling preview of the Aurelia Aesthetic Studio demo website, a made-up beauty studio"></div></div>
-      <span class="dtag">Demo · beauty and aesthetics style</span>
-      <h3>Aurelia Aesthetic Studio</h3>
-      <p>A calm, premium look for a beauty studio: treatments, a gallery and a booking requests page. Swipe between pages on your phone.</p>
-      <a class="btn primary" href="showcase/aurelia-studio/index.html" target="_blank" rel="noopener">Open the live demo</a>
-    </article>
-    <article class="dcard rv" style="--d:3;--glow:#c0562b">
-      <div class="dphone" style="--dur:75s" role="button" tabindex="0" data-demo="showcase/izakaya/index.html" data-name="Izakaya Sakura" aria-label="Open the Izakaya Sakura demo inside a phone"><div class="dscreen"><img src="showcase/izakaya-scroll.webp" width="480" height="10049" loading="lazy" decoding="async" alt="Scrolling preview of the Izakaya Sakura demo website, a made-up Japanese restaurant"></div></div>
-      <span class="dtag">Demo · restaurant and takeaway style</span>
-      <h3>Izakaya Sakura</h3>
-      <p>Menu, ordering, booking and a guided tour. Built for a restaurant, and the same ideas work for a takeaway or café.</p>
-      <a class="btn primary" href="showcase/izakaya/index.html" target="_blank" rel="noopener">Open the live demo</a>
-    </article>
-    <article class="dcard rv" style="--d:4;--glow:#2a8fdb">
-      <div class="dphone" style="--dur:40s" role="button" tabindex="0" data-demo="showcase/willow-wren/index.html" data-name="Willow &amp; Wren Cleaning" aria-label="Open the Willow and Wren Cleaning demo inside a phone"><div class="dscreen"><img src="showcase/cleaning-scroll.webp" width="480" height="4676" loading="lazy" decoding="async" alt="Scrolling preview of the Willow and Wren Cleaning demo website, a made-up cleaning business"></div></div>
-      <span class="dtag">Demo · fictional cleaner</span>
-      <h3>Willow &amp; Wren Cleaning</h3>
-      <p>A waiting-list page for a busy one-person service: prices, a simple join form and a friendly feel.</p>
-      <a class="btn primary" href="showcase/willow-wren/index.html" target="_blank" rel="noopener">Open the live demo</a>
-    </article>
-  </div>
-  <p class="dfoot rv">All three are made-up businesses with AI-generated images, shown to demonstrate the work. Yours would use your name, your prices and your own photos.</p><p class="dfoot rv"><b>Free and private.</b> Send me your business name and I'll make a free mock-up just for you. Nobody else sees it, and there's no obligation.</p>
-  <a class="exlink rv" href="/examples/"><img src="/img/examples/board-restaurant.webp" alt="Preview of the examples gallery: restaurant, beauty and builder websites" loading="lazy" width="1800" height="1081"><span><b>Browse all the examples and styles</b><i>Builders, beauty, food, home services. Each with its own look.</i></span><em aria-hidden="true">→</em></a>
-</div></section>
-
-<section class="meet" aria-labelledby="meeth"><div class="wrap">
-  <div class="meetcard rv">
-    <img src="img/adrian.jpg" width="104" height="104" loading="lazy" decoding="async" alt="Adrian Standage, who builds and looks after your website">
-    <div><h2 id="meeth">Hi, I'm Adrian</h2>
-    <p>I live in Basingstoke, and I build and look after your website myself. You message me, I do it.</p>
-    <a class="btn primary" href="https://wa.me/447751435993?text=Hi%20Adrian%2C%20I%27d%20like%20a%20free%20draft%20of%20my%20website">Message me on WhatsApp</a></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <span class="eyebrow rv">How it works</span>
-  <h2 class="rv" style="--d:1">You see your site before you pay a penny</h2>
-  <ol class="steps">
-    <li class="rv"><span class="n">1</span><div><h3>Message me</h3><p>Tell me what you do. A Facebook or Instagram page is usually enough to start.</p></div></li>
-    <li class="rv"><span class="n">2</span><div><h3>I build your free draft</h3><p>Your services, prices, hours and a WhatsApp button, on a link you open on your phone.</p></div></li>
-    <li class="rv"><span class="n">3</span><div><h3>Like it? It goes live</h3><p>On your own web address. You pay when it's live. Don't like it? You owe nothing.</p></div></li>
+<section class="nh-st" id="how" aria-labelledby="nh-sth"><div class="nh-w">
+  <h2 id="nh-sth">Three steps to live.</h2>
+  <ol>
+    <li><i>1</i><div><h3>Tell me what you do</h3><p>Your Facebook or Instagram page is usually enough to start.</p></div></li>
+    <li><i>2</i><div><h3>Try your free draft</h3><p>I send a private link. Open it on your phone and tell me what to change.</p></div></li>
+    <li><i>3</i><div><h3>Love it? Then you pay</h3><p>It goes live on your own web address. If you don't like it, you owe nothing.</p></div></li>
   </ol>
 </div></section>
-<section class="pricing" id="prices"><i class="aur b"></i><div class="wrap">
-  <span class="eyebrow rv">Prices</span>
-  <h2 class="rv" style="--d:1">One website. One straight price.</h2>
-  <div class="pc feat rv"><span class="rib">FREE DRAFT FIRST</span>
-    <h3>Starter website</h3>
-    <div class="big">£149</div><p class="sub">One-off. You pay when it's live.</p>
-    <ul><li>One scrolling page: what you do, prices, photos and contact</li><li>WhatsApp button and a quote form that emails you</li><li>Customer reviews you approve, and your own photo upload</li><li>Your own web address, in your name</li></ul>
-    <div class="cta-row" style="margin-top:18px"><a class="btn primary" href="/start/">Get my free draft</a></div></div>
-  <div class="pc rv">
-    <h3>Keep it live</h3>
-    <div class="big" style="font-size:2.6rem">£35<small> a month</small></div>
-    <p class="sub">Cancel any month.</p>
-    <ul><li>Hosting, web address, security and backups</li><li>Up to 2 small changes a month</li></ul></div>
-  <p class="more rv">Need several pages, such as services, menu and gallery? That's a full website at £295. Want me to run it for you by WhatsApp? Ask about the £129 a month plan.</p>
-  <p class="small rv">I only list what works today. Editing your own prices and opening hours isn't built yet: for now you message me and I do it. <a href="/terms/" style="color:var(--accent)">Terms, including the 30-day money back</a></p>
+
+<section class="nh-pr" id="prices" aria-labelledby="nh-prh"><div class="nh-w">
+  <h2 id="nh-prh">One website. One price.</h2>
+  <div class="cols"><div><span class="nh-149">£149</span>
+  <p class="one">Paid once, when it's live.</p></div>
+  <div><ul>
+    <li>Everything on one page: what you do, prices, photos and contact</li>
+    <li>WhatsApp button, and a quote form that emails you</li>
+    <li>Customer reviews you approve, and photos you add yourself</li>
+    <li>Your own web address, in your name</li>
+  </ul>
+  <div class="nh-35"><div><b>£35</b> <em>a month keeps it live</em></div><p>Hosting, web address, security, backups and 2 small changes. Cancel any month.</p></div>
+  <a class="btn" href="/start/">Get my free draft</a></div></div>
+  <p class="ot">Need more pages, like a menu or a gallery? That's £295. Want me to run it all for you? That's £129 a month. <a href="/terms/">Terms and 30-day money back</a></p>
 </div></section>
-<section class="faq"><div class="wrap">
-  <span class="eyebrow rv">Questions</span>
-  <h2 class="rv" style="--d:1">Things people ask</h2>
-  <div class="rv">
+
+<section class="nh-fq faq" aria-labelledby="nh-fqh"><div class="nh-w">
+  <h2 id="nh-fqh">People ask me</h2>
+  <div class="q">
     <details><summary>Do I need to know anything about websites?</summary><p>No. If you can send a WhatsApp, you can run your site with me.</p></details>
     <details><summary>What if I already have Facebook or Booksy?</summary><p>Keep them. Your site links to them and adds what they can't: your prices, your work and a page that's yours.</p></details>
     <details><summary>Whose photos do you use?</summary><p>Yours. Real photos of your work look better and are honest.</p></details>
     <details><summary>Who owns the website address?</summary><p>You do. It's registered in your name.</p></details>
+    <details><summary>Can I change prices and hours myself?</summary><p>Not yet. You can add photos and approve reviews yourself. For prices and hours, message me and I'll do it.</p></details>
   </div>
 </div></section>
-</div>
 
-
-<section class="clients" id="clients" aria-labelledby="clientsh"><div class="wrap">
+<section class="clients nh-rv" id="clients" aria-labelledby="clientsh" hidden><div class="nh-w">
   <span class="eyebrow">Reviews</span><h2 id="clientsh" style="margin-top:8px">Worked with me?</h2>
   <p id="cl-note" class="small" style="margin-top:10px">A few honest words really help. I read every review before it goes on the site.</p>
   <div class="cl-list" id="cl-list"></div>
@@ -882,12 +938,12 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 fetch('https://sd-reviews.adrianstandage.workers.dev/api/reviews').then(function(r){return r.json()}).then(function(a){
  if(!a||!a.length)return;
  a.slice(0,3).forEach(function(r){var n=Math.max(1,Math.min(5,r.rating|0)),c=el('article','cl-q');c.appendChild(el('div','st',new Array(n+1).join('\u2605')));c.appendChild(el('blockquote',null,r.text));var ci=el('cite',null,r.name);if(r.role)ci.appendChild(el('small',null,r.role));c.appendChild(ci);l.appendChild(c)});
- document.getElementById('clientsh').textContent='What clients say';document.getElementById('cl-note').hidden=true;document.getElementById('cl-leave').textContent='Read all reviews or leave one'}).catch(function(){})})();
+ s.hidden=false;document.getElementById('clientsh').textContent='What clients say';document.getElementById('cl-note').hidden=true;document.getElementById('cl-leave').textContent='Read all reviews or leave one'}).catch(function(){})})();
 </script>
-<section class="band" id="end"><i class="aur a"></i><div class="wrap">
-  <h2 class="rv">Fancy a free draft?</h2>
-  <p class="rv">Tell me what your business does and what you'd like to improve. I'll come back to you with some ideas. No pressure and no obligation.</p>
-  <div class="cta-row rv"><a class="btn primary" href="/start/">Get my free draft</a><a class="btn ghost" href="#contact">Other ways to reach me</a></div>
+<section class="nh-end" id="end"><div class="nh-w">
+  <h2>Let's see yours.</h2>
+  <p>Tell me about your business and I'll build a free draft. No pressure, and nothing to pay unless you love it.</p>
+  <div class="cta-row"><a class="btn primary" href="/start/">Get my free draft</a><a class="btn ghost" href="https://wa.me/447751435993?text=Hi%20Adrian%2C%20I%27d%20like%20a%20free%20draft%20of%20my%20website">WhatsApp me</a></div>
 </div></section>
 </main>
 <main id="p-digital" data-page="digital" hidden>
@@ -1115,7 +1171,7 @@ fetch('https://sd-reviews.adrianstandage.workers.dev/api/reviews').then(function
     }
     if(wipe&&!reduce){var rw=wipe.getBoundingClientRect();wcm=$(".wcmp",wipe);wcm.style.setProperty("--w",clamp(-rw.top/(rw.height-vh)*1.25))}
     if(steps){var r3=steps.getBoundingClientRect();steps.style.setProperty("--p",clamp((vh*.7-r3.top)/r3.height))}
-    if(sticky&&hero){var hb=hero.getBoundingClientRect().bottom,eb=end?end.getBoundingClientRect().top:1e9;var busy=false;[conv,sc,wipe].forEach(function(e){if(e){var q=e.getBoundingClientRect();if(q.top<vh*.9&&q.bottom>vh*.1)busy=true}});sticky.classList.toggle("show",hb<0&&eb>vh-80&&!busy)}
+    if(sticky&&hero){var hb=hero.getBoundingClientRect().bottom,eb=end?end.getBoundingClientRect().top:1e9;var busy=false;[conv,sc,wipe,$("#nh-track"),$("#prices")].forEach(function(e){if(e){var q=e.getBoundingClientRect();if(q.top<vh*.9&&q.bottom>vh*.1)busy=true}});sticky.classList.toggle("show",hb<0&&eb>vh-80&&!busy)}
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(frame)}}
   addEventListener("scroll",req,{passive:true});addEventListener("resize",req);frame();
@@ -1141,26 +1197,6 @@ fetch('https://sd-reviews.adrianstandage.workers.dev/api/reviews').then(function
       el.innerHTML=orig.replace(/£(\d+)/,"£"+Math.round(target*e2));if(k<1)requestAnimationFrame(step);else el.innerHTML=orig})(t0);
   }
   if("IntersectionObserver" in window&&!reduce){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);io2.unobserve(e.target)}})},{threshold:.6});cu.forEach(function(el){io2.observe(el)})}
-
-  // particle field in hero bands
-  if(!reduce){
-    $$(".hero").forEach(function(h){
-      var cv=d.createElement("canvas");cv.className="fx";h.insertBefore(cv,h.firstChild);
-      var cx=cv.getContext("2d"),W=0,H=0,P=[],on=true,dpr=Math.min(devicePixelRatio||1,1.5);
-      function size(){W=h.clientWidth;H=h.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
-      size();addEventListener("resize",size);
-      var n=Math.min(38,Math.round(W/11));
-      for(var k=0;k<n;k++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1+Math.random()*1.8});
-      function draw(){
-        if(on){cx.clearRect(0,0,W,H);
-          for(var a=0;a<P.length;a++){var p=P[a];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-            cx.fillStyle="rgba(242,183,5,.8)";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill();
-            for(var b=a+1;b<P.length;b++){var q=P[b],dx=p.x-q.x,dy=p.y-q.y,dd=dx*dx+dy*dy;if(dd<7000){cx.strokeStyle="rgba(242,183,5,"+(.28*(1-dd/7000))+")";cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}}
-        }requestAnimationFrame(draw)}
-      if("IntersectionObserver" in window)new IntersectionObserver(function(es){on=es[0].isIntersecting}).observe(h);
-      draw();
-    });
-  }
 
   // app simulations: booking requests arrive, the diary fills (sample, no totals)
   var SV=[["Jake","Skin fade","10:30"],["Mia","Cut and beard","11:00"],["Sam","Kids cut","11:45"],["Leo","Skin fade","12:15"],["Dan","Beard trim","13:00"],["Zoe","Cut and beard","13:30"],["Tom","Skin fade","14:15"],["Ravi","Kids cut","15:00"]];
@@ -1261,7 +1297,7 @@ fetch('https://sd-reviews.adrianstandage.workers.dev/api/reviews').then(function
   // swipe left/right to change page (Websites, Digital help, Apps, Contact)
   (function(){
     var order=["home","digital","apps","contact"],x0,y0,t0,ok=false;
-    var skip=".dgrid,.dscreen,.lphone,iframe,.tabs,.build,.showcase,.conv,input,textarea,select,details[open]";
+    var skip=".nh,.dgrid,.dscreen,.lphone,iframe,.tabs,.build,.showcase,.conv,input,textarea,select,details[open]";
     document.addEventListener("touchstart",function(e){
       if(e.touches.length!==1){ok=false;return}
       var t=e.target;ok=!(t.closest&&t.closest(skip));
@@ -1306,5 +1342,62 @@ fetch('https://sd-reviews.adrianstandage.workers.dev/api/reviews').then(function
 (function(){var r=document.documentElement,b=[].slice.call(document.querySelectorAll(".sw"));if(/[?&]colours/.test(location.search))r.classList.add("showsw");
 b.forEach(function(x){x.addEventListener("click",function(){r.style.setProperty("--accent",x.dataset.a);r.style.setProperty("--accent-ink",x.dataset.i);b.forEach(function(y){y.classList.toggle("on",y===x)})})})})();
 </script>
+<!--NHJS-->
+<script>
+/* Home: type your name and see a site, and the scroll-driven Adalina story */
+(function(){
+  var d=document,scr=d.getElementById("nh-scr"),inp=d.getElementById("nh-name"),go=d.getElementById("nh-go");if(!scr)return;
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var T=[
+    {k:"build",c:"Builder",p:"build1",l:"Extensions and kitchens, built properly.",b:"Get a free quote",s:["Extensions","Kitchens","Our work"]},
+    {k:"food",c:"Food and drink",p:"food1",l:"Fresh, hot and made to order.",b:"Book a table",s:["Menu","Order","Find us"]},
+    {k:"beauty",c:"Beauty",p:"beauty1",l:"A little time, just for you.",b:"Book a treatment",s:["Facials","Brows","Prices"]},
+    {k:"let",c:"Holiday let",p:"let1",l:"Your home from home. Book direct.",b:"Check dates",s:["The house","Nearby","Guest guide"]},
+    {k:"clean",c:"Cleaning",p:"clean1",l:"Come home to a clean house.",b:"Get a free quote",s:["Homes","Offices","Reviews"]}
+  ];
+  var tr=d.querySelector(".nh-tr"),amb=d.querySelector(".nh-amb"),cur=-1,timer=null,touched=false;
+  function mk(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+  T.forEach(function(t,i){
+    var s=mk("div","ms ms-"+t.k),pic=mk("div","ms-pic"),im=mk("img");im.alt="";im.width=640;im.height=760;if(i){im.loading="lazy"}im.src="/img/home/"+t.p+".webp";pic.appendChild(im);
+    var bar=mk("div","ms-bar");bar.appendChild(mk("span","","Basingstoke"));bar.appendChild(mk("i"));
+    var m=mk("div","ms-main");t.n=mk("div","ms-name");m.appendChild(t.n);m.appendChild(mk("div","ms-line",t.l));m.appendChild(mk("div","ms-btn",t.b));
+    var low=mk("div","ms-low");t.s.forEach(function(x){low.appendChild(mk("b","",x))});
+    [pic,bar,m,low].forEach(function(e){s.appendChild(e)});scr.appendChild(s);t.e=s;
+    var a=mk("i");a.style.backgroundImage="url(/img/home/"+t.p+"-b.webp)";amb.appendChild(a);t.a=a;
+    var b=mk("button","",t.c);b.type="button";b.addEventListener("click",function(){stop();pick(i,true)});tr.appendChild(b);t.b=b;
+  });
+  function fit(el){var s=42;el.style.fontSize=s+"px";while(s>19&&(el.scrollHeight>s*3.1||el.scrollWidth>el.clientWidth+1)){s-=1.5;el.style.fontSize=s+"px"}}
+  function names(){
+    var v=inp.value.trim();T.forEach(function(t){t.n.textContent=v||"Your business"});if(cur>=0)fit(T[cur].n);
+    go.textContent=v?"Get a free draft for "+v:"Get my free draft";
+    var q=[];if(v)q.push("business="+encodeURIComponent(v));if(touched)q.push("trade="+encodeURIComponent(T[cur].c));
+    go.href="/start/"+(q.length?"?"+q.join("&"):"");
+  }
+  function pick(i,user){cur=i;T.forEach(function(t,j){var on=j===i;t.e.classList.toggle("on",on);t.a.classList.toggle("on",on);t.b.setAttribute("aria-pressed",on)});
+    if(user)touched=true;var b=T[i].b;tr.scrollTo&&tr.scrollTo({left:b.offsetLeft-(tr.clientWidth-b.offsetWidth)/2,behavior:reduce?"auto":"smooth"});names()}
+  function stop(){clearInterval(timer);timer=null}
+  function play(){if(reduce||touched||inp.value||timer)return;timer=setInterval(function(){pick((cur+1)%T.length)},3200)}
+  inp.addEventListener("focus",function(){stop();
+    /* phones: lift the field up so the site stays in view above the keyboard */
+    if(innerWidth<900)setTimeout(function(){scrollTo({top:inp.getBoundingClientRect().top+scrollY-(d.querySelector(".top").offsetHeight+10),behavior:reduce?"auto":"smooth"})},250)});inp.addEventListener("input",function(){stop();names()});
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){inp.blur();d.querySelector(".nh-ph").scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"})}});
+  pick(0);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){fit(T[cur].n)});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){e[0].isIntersecting?play():stop()}).observe(scr);else play();
+  addEventListener("resize",function(){if(cur>=0)fit(T[cur].n)});
+
+  var track=d.getElementById("nh-track"),caps=[].slice.call(track.querySelectorAll(".nh-cap")),shots=[].slice.call(track.querySelectorAll(".nh-shot")),bars=[].slice.call(track.querySelectorAll(".nh-bar i")),long=d.getElementById("nh-long"),k0=0,tick=false;
+  /* the site step gets the most scroll, because their whole page runs past */
+  var E=[.2,.55,.77,1.01];
+  function run(){tick=false;var r=track.getBoundingClientRect(),h=r.height-innerHeight;if(!r.height||r.top>innerHeight||r.bottom<0)return;
+    var p=Math.min(1,Math.max(0,-r.top/h)),k=0;while(p>=E[k])k++;
+    if(k!==k0){k0=k;[caps,bars].forEach(function(l){l.forEach(function(e,j){e.classList.toggle("on",j===k)})});shots.forEach(function(e,j){e.classList.toggle("on",j===k);e.classList.toggle("was",j<k)})}
+    var q=Math.min(1,Math.max(0,(p-E[0]-.03)/(E[1]-E[0]-.06))),max=long.offsetHeight-long.parentNode.offsetHeight;
+    long.style.transform="translate3d(0,"+(-q*Math.max(0,max))+"px,0)"}
+  addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});addEventListener("resize",run);run();
+
+  var mn=d.querySelector(".nh-menu");if(mn)d.addEventListener("click",function(e){if(mn.open&&(!mn.contains(e.target)||e.target.closest("nav a")))mn.open=false});
+})();
+</script>
+<!--/NHJS-->
 </body>
 </html>
