@@ -5,7 +5,7 @@
 body{margin:0;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
 .w{max-width:1000px;margin:auto;padding:0 18px}
 .demo{background:var(--gold);color:var(--navy);text-align:center;font-size:12.5px;font-weight:700;padding:6px 10px}
-nav{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid #e3eef6}
+nav{position:sticky;top:0;z-index:20;background:#ffffffee;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #e3eef6}
 nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
 nav img{height:48px}nav a.b{font-size:14px}
 .btn{display:inline-block;background:linear-gradient(135deg,#35a7ea,#1c6fb8);color:#fff;padding:14px 26px;border-radius:40px;text-decoration:none;font-weight:800;border:0;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px #1c6fb855;transition:transform .2s}
