@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b2a33">
+<title>Larkin &amp; Lather, home cleaning (demo site)</title>
+<meta name="description" content="Demo website for a cleaning team, by Standage Digital. Wipe the window clean, get a price, see a before and after. Made-up business.">
+<meta property="og:title" content="Go on, wipe the window clean">
+<meta property="og:description" content="A demo website for cleaning teams, by Standage Digital. Made-up business.">
+<meta property="og:image" content="https://standagedigital.co.uk/showcase/larkin-lather/img/share.jpg">
+<meta property="og:url" content="https://standagedigital.co.uk/showcase/larkin-lather/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="f/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/grace.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/room.webp" as="image">
+<style>
+@font-face{font-family:Bricolage;src:url(f/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Grace;src:url(f/grace.woff2) format("woff2");font-display:swap}
+:root{--ink:#0b2a33;--soft:#47626a;--glove:#ffd21f;--sky:#e4f1f4;--white:#fbfefe;--green:#128c5a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 19px/1.5 Bricolage,system-ui,sans-serif;color:var(--ink);background:var(--white);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #1b6fd0;outline-offset:3px}
+h1,h2,h3{font-weight:800;font-stretch:84%;letter-spacing:-.035em;line-height:.94;text-wrap:balance}
+h2{font-size:clamp(46px,13vw,104px)}
+.in{max-width:1120px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 26px;border-radius:14px;background:var(--glove);font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+.btn.g{background:var(--green);color:#fff}
+
+/* demo bar and owner notes */
+.demo{background:var(--ink);color:#fff;font-size:15px;line-height:1.3;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:6px 14px 6px 22px;height:56px}
+.demo button{min-height:44px;padding:0 14px;border-radius:10px;background:#ffffff1f;font-weight:600;white-space:nowrap}
+.demo button[aria-pressed=true]{background:var(--glove);color:var(--ink)}
+.why{display:none;font-size:17px;line-height:1.4;background:#1b6fd0;color:#fff;padding:14px 18px;border-radius:4px 16px 16px 16px;margin:18px 0 0;max-width:520px}
+.why b{display:block}
+.notes .why{display:block}
+
+/* hero */
+.hero{position:relative;height:calc(100svh - 56px - 76px);min-height:470px;max-height:980px;overflow:hidden;background:#cfd6d3;color:var(--ink)}
+.hero>img{position:absolute;inset:0;object-position:47% 50%}
+#glass{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:none}
+#sq{position:absolute;left:0;top:0;width:22px;height:124px;margin:-62px 0 0 -11px;border-radius:5px;background:linear-gradient(90deg,#0b2a33 0 7px,#ffd21f 7px);box-shadow:0 10px 22px #0005;pointer-events:none;opacity:0;transition:opacity .25s}
+.brand{position:absolute;left:22px;top:18px;font-weight:800;font-stretch:80%;font-size:25px;letter-spacing:-.03em;pointer-events:none}
+.pitch{position:absolute;left:0;right:0;bottom:0;pointer-events:none;background:var(--glove);padding:20px 22px 22px;clip-path:polygon(0 26px,100% 0,100% 100%,0 100%)}
+.pitch h1{font-size:clamp(47px,14.4vw,112px);padding-top:20px}
+.pitch p{margin-top:10px;max-width:30em}
+#done{position:absolute;left:22px;top:62px;font-family:Grace;font-size:44px;line-height:1;background:#fbfefee6;padding:12px 18px 8px;border-radius:12px;opacity:0;transform:translateY(8px);transition:.5s;pointer-events:none}
+#done.on{opacity:1;transform:none}
+
+/* price */
+.price{padding:74px 0 80px}
+.pg{display:grid;gap:34px;margin-top:30px}
+.kind{display:grid;gap:0;border-top:2px solid var(--ink)}
+.kind button{display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;min-height:64px;border-bottom:2px solid var(--ink);font-size:24px;font-weight:700;letter-spacing:-.02em;transition:padding .25s,background .25s}
+.kind button{flex-wrap:wrap;gap:0 14px;padding-block:9px!important;line-height:1.2}.kind small{font-weight:400;font-size:17px;letter-spacing:0;color:var(--soft);text-align:right}
+.kind button[aria-pressed=true]{background:var(--glove);padding:0 16px}
+.kind button[aria-pressed=true] small{color:var(--ink)}
+.step{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:22px;font-weight:600}
+.step div{display:flex;align-items:center;gap:4px}
+.step button{width:52px;height:52px;border-radius:50%;background:var(--sky);font-size:30px;line-height:1;font-weight:500}
+.step output{min-width:48px;text-align:center;font-size:34px;font-weight:800;font-stretch:80%}
+.ex{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ex button{min-height:50px;padding:0 18px;border-radius:25px;box-shadow:inset 0 0 0 2px var(--ink);font-weight:600}
+.ex button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tot{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+#sum{font-size:clamp(108px,34vw,210px);font-weight:800;font-stretch:78%;letter-spacing:-.06em;line-height:.78;font-variant-numeric:tabular-nums}
+.tot p{font-size:20px;line-height:1.3}
+.wa{background:#dfeee2;border-radius:22px;padding:18px 16px 16px;margin-top:26px}
+.bub{background:#fff;border-radius:16px 16px 4px 16px;margin-left:auto;padding:14px 16px;max-width:400px;font-size:18px;line-height:1.4;min-height:104px}
+.wa .btn{width:100%;margin-top:14px}
+.eg{color:var(--soft);font-size:16px;margin-top:14px}
+
+/* before and after */
+.ba{background:var(--ink);color:#fff;padding:74px 0 0}
+.ba p{margin-top:16px;max-width:32em;color:#cfe0e4}
+.cmp{position:relative;aspect-ratio:1/1.08;max-height:84svh;width:100%;margin-top:34px;overflow:hidden;--x:62%}
+.cmp img{position:absolute;inset:0;pointer-events:none}
+.cmp .b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp i{position:absolute;left:var(--x);top:0;bottom:0;width:16px;margin-left:-8px;background:linear-gradient(90deg,#0b2a33 0 5px,#ffd21f 5px);pointer-events:none}
+.cmp i:after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--glove) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2a33' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:0 6px 20px #0006}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:pan-y;cursor:ew-resize}
+.cmp input:focus-visible~i:after{outline:4px solid #fff}
+.cmp span{position:absolute;bottom:18px;font-weight:700;background:var(--ink);color:#fff;padding:5px 13px;border-radius:9px;pointer-events:none}
+.cmp .l{left:18px}.cmp .r{right:18px;background:var(--glove);color:var(--ink)}
+.ba .eg{color:#a9c1c7;padding:12px 0 26px;margin:0}
+
+/* rooms */
+.room{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;color:#fff;background:var(--ink)}
+.room>img{position:absolute;inset:0}
+.room:after{content:"";position:absolute;inset:0;background:linear-gradient(#0b2a3300 22%,#0b2a33d9 66%,#0b2a33)}
+.room .in{position:absolute;z-index:1;left:0;right:0;bottom:104px}
+.room ul{list-style:none;padding:0;margin-top:18px}
+.room li{display:flex;gap:14px;align-items:center;font-size:21px;font-weight:500;padding:5px 0;opacity:.45;transition:opacity .4s}
+.room svg{flex:none;width:28px;height:28px;border-radius:8px;background:#ffffff2b;transition:background .3s}
+.room path{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .35s .1s}
+.room li.on{opacity:1}.room li.on svg{background:var(--glove)}.room li.on path{stroke-dashoffset:0}
+
+/* changeover */
+.co{position:relative;height:330svh;background:var(--sky);z-index:2}
+.co .st{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden}
+.co .st>img{position:absolute;inset:0;object-position:50% 70%}
+.co .st:after{content:"";position:absolute;inset:0;background:linear-gradient(#0b2a33e6,#0b2a3370 44%,#0b2a3300 62%,#0b2a33d9)}
+#made{opacity:0}
+.co .t{position:absolute;z-index:1;top:34px;left:0;right:0;color:#fff}
+.co h2{font-size:clamp(38px,10.4vw,80px)}
+#clock{font-size:clamp(92px,29vw,220px);font-weight:800;font-stretch:78%;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums;color:var(--glove);margin-top:12px}
+#job{position:absolute;z-index:1;left:0;right:0;bottom:104px;color:#fff;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+#job span{display:block;font-size:19px;font-weight:400;letter-spacing:0;line-height:1.4;margin-top:6px}
+
+/* reviews */
+.rev{position:relative;z-index:2;background:var(--sky);padding:78px 0 84px}
+.rev .lead{margin-top:16px;max-width:32em}
+.rg{display:grid;gap:28px;margin-top:30px}
+.rev label{display:block;font-weight:600;margin-bottom:14px}
+.rev input,.rev textarea{display:block;width:100%;margin-top:6px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:13px 15px;min-height:54px;font-weight:400}
+.stars{display:flex;gap:2px;margin:0 0 12px -8px}
+.stars button{width:50px;height:50px;font-size:38px;line-height:1;color:#9fb6bd}
+.stars button.on{color:#e0a800}
+.ph{background:#071c22;border-radius:38px;padding:14px;max-width:360px;width:100%;margin:0 auto}
+.scr{border-radius:26px;min-height:330px;background:linear-gradient(#24606e,#0f3b47);color:#fff;padding:20px 14px;display:flex;flex-direction:column}
+.scr time{display:block;text-align:center;font-size:58px;font-weight:700;font-stretch:80%;line-height:1;letter-spacing:-.04em}
+.scr em{font-style:normal;text-align:center;font-size:16px;opacity:.85;margin:4px 0 18px}
+.nt{background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;font-size:17px;line-height:1.35;animation:drop .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes drop{from{transform:translateY(-26px);opacity:0}}
+.nt .btn{width:100%;min-height:50px;margin-top:12px;font-size:18px}
+#pub blockquote{font-size:clamp(28px,7.6vw,48px);font-weight:700;font-stretch:88%;line-height:1.08;letter-spacing:-.025em;overflow-wrap:anywhere}
+#pub cite{font-style:normal;display:block;margin-top:12px}
+#pub .s{color:#b98900;font-size:28px;letter-spacing:2px}
+
+/* end */
+.end{position:relative;z-index:2;background:var(--glove);padding:84px 0 70px}
+.end h2{font-size:clamp(62px,18.5vw,170px)}
+.end .btn{background:var(--ink);color:#fff;margin-top:30px}
+footer{position:relative;z-index:2;background:var(--ink);color:#cfe0e4;padding:34px 0;font-size:16px}
+footer p+p{margin-top:12px}
+.bar{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:var(--white);box-shadow:0 -1px 0 #0b2a3322}
+.bar .btn{min-height:58px;padding:0 10px}
+#toast{position:fixed;z-index:10;left:14px;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));margin:auto;max-width:460px;background:var(--ink);color:#fff;border-radius:16px;padding:16px 20px;font-size:18px;line-height:1.35;box-shadow:0 10px 34px #0005;transform:translateY(40px);opacity:0;visibility:hidden;transition:.3s;pointer-events:none}
+#toast.on{transform:none;opacity:1;visibility:visible}
+
+@media(min-width:860px){
+.pitch{right:auto;width:min(620px,54%);clip-path:polygon(0 0,100% 34px,94% 100%,0 100%);padding:26px 70px 34px max(22px,calc(50vw - 538px))}
+.pitch h1{font-size:92px;padding-top:0}.hero>img{object-position:50% 60%}
+.brand{left:max(22px,calc(50vw - 538px));font-size:30px}
+.pg,.rg{grid-template-columns:1fr 1fr;gap:70px}
+.cmp{aspect-ratio:auto;height:74svh;max-width:1120px;margin-inline:auto}
+.room:after{background:linear-gradient(90deg,#0b2a33f2,#0b2a3399 42%,#0b2a3300 74%)}
+.co .st:after{background:linear-gradient(90deg,#0b2a33e6,#0b2a3380 50%,#0b2a3300)}
+.co .st>img{object-position:50% 62%}
+.bar{left:auto;right:20px;bottom:16px;width:400px;border-radius:20px;box-shadow:0 8px 30px #0003}
+body{padding-bottom:0}footer{padding-bottom:110px}.hero{height:calc(100svh - 56px)}
+}
+@media(max-height:680px) and (max-width:859px){.pitch h1{font-size:43px}.pitch{padding-bottom:16px}.pitch p{font-size:18px;margin-top:6px}.room .in,#job{bottom:92px}.room li{font-size:19px;padding:3px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Demo site. Made-up business.</span><button id="notes" aria-pressed="false">Run a cleaning team?</button></div>
+
+<header class="hero">
+<img src="img/room.webp" alt="A bright, tidy living room with a pale sofa and tall window" width="1600" height="1172" fetchpriority="high">
+<canvas id="glass" aria-hidden="true"></canvas>
+<div id="sq"></div>
+<div class="brand">Larkin &amp; Lather</div>
+<div id="done" aria-live="polite"></div>
+<div class="pitch"><h1>Come home to clean.</h1><p>Homes and holiday lets, cleaned by the same team each time.</p></div>
+</header>
+
+<main>
+<section class="price" id="price"><div class="in">
+<h2>Your price, right now.</h2>
+<div class="why"><b>Why it's here</b>Price is the first thing people want to know. Show it and they don't have to ask, wait, or try someone else.</div>
+<div class="pg">
+<div>
+<div class="kind" id="kind"></div>
+<div style="margin-top:20px">
+<div class="step"><span>Bedrooms</span><div><button data-s="bed" data-d="-1" aria-label="Fewer bedrooms">&minus;</button><output id="bed">3</output><button data-s="bed" data-d="1" aria-label="More bedrooms">+</button></div></div>
+<div class="step"><span>Bathrooms</span><div><button data-s="bath" data-d="-1" aria-label="Fewer bathrooms">&minus;</button><output id="bath">1</output><button data-s="bath" data-d="1" aria-label="More bathrooms">+</button></div></div>
+</div>
+<div class="ex" id="ex"></div>
+</div>
+<div>
+<div class="tot"><div id="sum" aria-live="polite"></div><p id="hrs"></p></div>
+<div class="wa"><div class="bub" id="msg"></div><button class="btn g" data-wa>Send on WhatsApp</button></div>
+<p class="eg">Example prices for the demo. Each team sets its own.</p>
+<div class="why"><b>Why it's here</b>The message writes itself, so you get the rooms, the extras and the price they've seen, all in one go. It lands on your own phone. Nobody sells it on to other cleaners.</div>
+</div>
+</div>
+</div></section>
+
+<section class="ba"><div class="in"><h2>Same shower. One visit.</h2><p>Drag the squeegee across.</p>
+<div class="why"><b>Why it's here</b>Your own before and after photos show what you can do better than any wording. You'd add them from your phone.</div></div>
+<div class="cmp" id="cmp"><img src="img/after.webp" alt="The shower gleaming after a clean" loading="lazy"><img class="b" src="img/before.webp" alt="The same shower covered in limescale and soap marks" loading="lazy"><input type="range" min="0" max="100" value="62" aria-label="Compare before and after"><i></i><span class="l">Before</span><span class="r">After</span></div>
+<div class="in"><p class="eg">For this demo the dirt was added by computer. A real site shows the team's own jobs.</p></div>
+</section>
+
+<div id="rooms"></div>
+
+<section class="co" id="co"><div class="st">
+<img src="img/messy.webp" alt="An unmade bed in morning light" loading="lazy"><img id="made" src="img/made.webp" alt="The bed freshly made with crisp white linen" loading="lazy">
+<div class="t"><div class="in"><h2>Got a holiday let?</h2><div id="clock">10:00</div></div></div>
+<div id="job"><div class="in" id="jobt"></div></div>
+</div></section>
+
+<section class="rev" id="rev"><div class="in">
+<h2>Tell us how we did.</h2>
+<p class="lead">There are no reviews here yet, because this is a demo and we won't make them up. Write one and watch what happens.</p>
+<div class="why"><b>Why it's here</b>Customers can review you on your own site. Nothing goes public until you tap Approve.</div>
+<div class="rg">
+<form id="rf" novalidate>
+<div class="stars" id="stars" role="group" aria-label="Star rating"></div>
+<label>Your first name<input id="rn" maxlength="24" autocomplete="off"></label>
+<label>What changed after the clean?<textarea id="rt" rows="3" maxlength="160"></textarea></label>
+<button class="btn" type="submit">Send review</button>
+<p id="re" role="alert" style="margin-top:12px;font-weight:600"></p>
+</form>
+<div>
+<div class="ph" id="phone"><div class="scr"><time>14:05</time><em>The owner's phone</em><div id="nt" aria-live="polite"></div></div></div>
+<div id="pub" hidden></div>
+</div>
+</div>
+</div></section>
+
+<section class="end"><div class="in"><h2>Put the mop down.</h2><a class="btn" href="#price">See your price</a>
+<div class="why"><b>Want one like this?</b>Your name, your photos, your prices, on your own web address. Insurance and background checks only go on once we've seen the paperwork. You see a free draft before you pay. <a href="/start/" style="font-weight:700">Get my free draft</a></div></div></section>
+</main>
+<footer><div class="in"><p style="font-size:19px"><a href="/start/" style="display:inline-block;padding:9px 0;color:#ffd21f;font-weight:700">Want a site like this? Get a free draft</a></p><p>Larkin &amp; Lather is a made-up business. This is a demo by Standage Digital, and nothing you type is sent anywhere.</p><p>Photos are stock pictures from Unsplash. The people and homes shown have no link to this demo.</p></div></footer>
+<nav class="bar" aria-label="Quick actions"><a class="btn" href="#price" id="barp">See prices</a><button class="btn g" data-wa>WhatsApp</button></nav>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),4200)};
+
+/* the dirty window */
+(()=>{const c=$('#glass'),x=c.getContext('2d'),sq=$('#sq'),im=$('.hero>img');let W,H,tl=0,last,wiped=0,over=false,ran=0,cells,touched=false;
+const R=(s=>()=>(s=(s*16807)%2147483647)/2147483647);
+function dirt(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),rnd=R(77);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);x.globalCompositeOperation='source-over';
+ // a soft, out-of-focus copy of the room behind dusty glass
+ const s=document.createElement('canvas'),k=26;s.width=Math.ceil(W/k);s.height=Math.ceil(H/k);const y=s.getContext('2d');const ir=im.naturalWidth/im.naturalHeight,cr=W/H,op=getComputedStyle(im).objectPosition.split(' ').map(v=>parseFloat(v)/100);let sw,sh;if(ir>cr){sh=im.naturalHeight;sw=sh*cr}else{sw=im.naturalWidth;sh=sw/cr}
+ y.drawImage(im,(im.naturalWidth-sw)*op[0],(im.naturalHeight-sh)*op[1],sw,sh,0,0,s.width,s.height);x.imageSmoothingQuality='high';x.drawImage(s,0,0,W,H);
+ x.fillStyle='rgba(176,174,158,.74)';x.fillRect(0,0,W,H);
+ for(let i=0;i<34;i++){const a=rnd()*W,b=rnd()*H,q=50+rnd()*170,g=x.createRadialGradient(a,b,0,a,b,q);g.addColorStop(0,rnd()<.5?'rgba(226,224,208,.24)':'rgba(116,108,84,.17)');g.addColorStop(1,'rgba(150,140,110,0)');x.fillStyle=g;x.fillRect(a-q,b-q,q*2,q*2)}
+ for(let i=0;i<46;i++){const a=rnd()*W,b=rnd()*H*.8,l=40+rnd()*220,w=1+rnd()*5,g=x.createLinearGradient(0,b,0,b+l);g.addColorStop(0,'rgba(98,90,66,0)');g.addColorStop(.85,'rgba(98,90,66,.2)');g.addColorStop(1,'rgba(98,90,66,.32)');x.fillStyle=g;x.beginPath();x.roundRect?x.roundRect(a,b,w,l,w/2):x.rect(a,b,w,l);x.fill()}
+ for(let i=0;i<W*H/420;i++){x.fillStyle=rnd()<.6?'rgba(82,74,54,.2)':'rgba(240,238,225,.28)';x.fillRect(rnd()*W,rnd()*H,.7+rnd()*1.7,.7+rnd()*1.7)}
+ // the finger-written message
+ const p=$('.pitch').getBoundingClientRect(),mid=(70+(innerWidth<860?p.top-r.top:H))/2,f=Math.min(W*(innerWidth<860?.3:.115),170,mid*.95);
+ x.globalCompositeOperation='destination-out';x.save();x.translate(innerWidth<860?W/2:W*.74,mid);x.rotate(-.07);x.font=f+'px Grace';x.textAlign='center';x.textBaseline='middle';x.lineWidth=f*.035;x.lineJoin='round';x.fillStyle=x.strokeStyle='#000';if('wordSpacing' in x)x.wordSpacing=-f*.16+'px';x.strokeText('clean me',0,0);x.fillText('clean me',0,0);x.restore();
+ cells=new Set;wiped=0;over=false;c.style.opacity=1;c.style.transition='';$('#done').classList.remove('on')}
+function wipe(a,b){sq.style.opacity=1;const an=last?Math.atan2(b-last[1],a-last[0]):0;if(last){const dx=a-last[0],dy=b-last[1],l=Math.hypot(dx,dy);if(l<2)return;const tilt=Math.max(-.5,Math.min(.5,dx?dy/Math.abs(dx)*.6*Math.sign(dx):0)),ang=Math.abs(dx)>Math.abs(dy)*.6?(tl+=(tilt-tl)*.25):Math.PI/2*Math.sign(dy||1);x.globalCompositeOperation='destination-out';x.fillStyle='#000';
+  const n=Math.ceil(l/7);for(let i=0;i<=n;i++){const px=last[0]+dx*i/n,py=last[1]+dy*i/n;x.save();x.translate(px,py);x.rotate(ang);x.fillRect(-7,-60,14,120);x.restore();for(let u=-2;u<3;u++){const vt=Math.abs(ang)>1,cx=vt?px+u*24:px,cy=vt?py:py+u*24;if(cx>=0&&cy>=0&&cx<W&&cy<H)cells.add((cx/24|0)+'_'+(cy/24|0))}}
+  sq.style.transform=`translate(${a}px,${b}px) rotate(${ang}rad)`}else sq.style.transform=`translate(${a}px,${b}px)`;
+ last=[a,b];const area=(W/24)*((innerWidth<860?H-$('.pitch').offsetHeight:H)/24);if(!over&&touched&&cells.size>area*.55){over=true;c.style.transition='opacity .7s';c.style.opacity=0;sq.style.opacity=0;const e=$('#done');e.textContent='Spotless.';e.classList.add('on')}}
+const at=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};let down=false;
+c.addEventListener('pointerdown',e=>{touched=true;ran++;down=true;last=null;if(e.pointerType==='mouse')c.setPointerCapture(e.pointerId);wipe(...at(e))});
+c.addEventListener('pointermove',e=>{if(over)return;if(e.pointerType==='mouse'&&!down){last=null;sq.style.opacity=1;sq.style.transform=`translate(${at(e)[0]}px,${at(e)[1]}px)`;return}if(down)(e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]).forEach(q=>wipe(...at(q)))});
+['pointerup','pointercancel','pointerleave'].forEach(t=>c.addEventListener(t,()=>{down=false;last=null;sq.style.opacity=0}));
+function show(){if(calm||touched)return;const me=++ran,t0=performance.now(),y=Math.max(100,H*.16);last=null;(function f(t){if(me!==ran)return;const p=Math.min(1,(t-t0)/1100),e=p<.5?2*p*p:1-(2-2*p)**2/2;wipe(-20+e*(W*.62),y+Math.sin(e*2.6)*-26+e*30);p<1?requestAnimationFrame(f):setTimeout(()=>{if(me===ran){sq.style.opacity=0;last=null}},500)})(t0)}
+Promise.all([im.decode().catch(()=>{}),document.fonts.load('60px Grace'),document.fonts.ready]).then(()=>{dirt();setTimeout(show,900)});
+let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;dirt()}})})();
+
+/* price */
+const K=[['Regular clean','weekly or fortnightly',19,1,'a regular clean'],['One-off deep clean','top to bottom',23,1.7,'a one-off deep clean'],['Holiday-let changeover','between guests',21,1.1,'a holiday-let changeover']],X=[['Inside the oven',25],['Inside the fridge',12],['Inside windows',20],['Ironing',15]];
+let kind=0;const n={bed:3,bath:1},ex=new Set;
+$('#kind').innerHTML=K.map((k,i)=>`<button data-k="${i}">${k[0]}<small>${k[1]}</small></button>`).join('');$('#ex').innerHTML=X.map((e,i)=>`<button data-x="${i}">${e[0]} +£${e[1]}</button>`).join('');
+let shown=0,raf;function price(){const k=K[kind],h=Math.max(2,Math.round((.75+n.bed*.5+n.bath*.5)*k[3]*2)/2),t=Math.round(h*k[2]+[...ex].reduce((s,i)=>s+X[i][1],0));
+$$('#kind button').forEach((b,i)=>b.setAttribute('aria-pressed',i===kind));$$('#ex button').forEach((b,i)=>b.setAttribute('aria-pressed',ex.has(i)));$('#bed').textContent=n.bed;$('#bath').textContent=n.bath;
+$('#hrs').textContent=`per visit. About ${h} hour${h===1?'':'s'}.`;const pl=(q,w)=>`${q} ${w}${q>1?'s':''}`,xs=[...ex].sort().map(i=>X[i][0].toLowerCase());
+$('#msg').textContent=`Hi! I'd like ${k[4]} please. ${pl(n.bed,'bedroom')}, ${pl(n.bath,'bathroom')}${xs.length?', plus '+xs.join(', '):''}. Your site says £${t}. When could you come?`;$('#barp').textContent=`£${t} a visit`;
+cancelAnimationFrame(raf);const a=shown,t0=performance.now();if(calm||!a){shown=t;$('#sum').textContent='£'+t;return}(function f(q){const p=Math.min(1,Math.max(0,(q-t0)/350));shown=Math.round(a+(t-a)*(1-(1-p)**3));$('#sum').textContent='£'+shown;if(p<1)raf=requestAnimationFrame(f)})(t0)}
+$('#price').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)kind=+b.dataset.k;else if(b.dataset.x){const i=+b.dataset.x;ex.has(i)?ex.delete(i):ex.add(i)}else if(b.dataset.s){const s=b.dataset.s;n[s]=Math.min(s==='bed'?6:4,Math.max(1,n[s]+ +b.dataset.d))}else return;price()});price();$('#barp').textContent='See prices';
+$$('[data-wa]').forEach(b=>b.onclick=()=>toast('Demo only. On a real site this opens WhatsApp with the message ready to send to the team.'));
+
+/* slider */
+$('#cmp input').oninput=e=>$('#cmp').style.setProperty('--x',e.target.value+'%');
+
+/* rooms */
+$('#rooms').innerHTML=[['Kitchen','kitchen','50% 50%','A sunny kitchen with an orange worktop',['Hob, sink and taps','Worktops and tiles','Cupboard fronts','Floor vacuumed and mopped']],['Bathroom','bath','74% 50%','A bright bathroom with a glass shower',['Shower and screen','Limescale off the taps','Toilet, top to base','Mirrors with no smears']],['Everywhere else','mop','36% 50%','A person mopping a bright white living room',['Skirting and light switches','Under the bed and sofa','Beds made with fresh sheets','Bins out, bags replaced']]].map(r=>`<section class="room"><img src="img/${r[1]}.webp" style="object-position:${r[2]}" alt="${r[3]}" loading="lazy"><div class="in"><h2>${r[0]}</h2><ul>${r[4].map(l=>`<li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 14.5l5 5L21 9"/></svg>${l}</li>`).join('')}</ul></div></section>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);[...e.target.querySelectorAll('li')].forEach((l,i)=>setTimeout(()=>l.classList.add('on'),calm?0:200+i*320))}}),{threshold:.6});$$('.room').forEach(r=>io.observe(r));
+
+/* changeover clock */
+const J=[[0,'Guests leave','You don\'t need to be there.'],[.2,'Beds stripped, windows open','Washing goes on straight away.'],[.42,'Kitchen and bathroom done','Then every surface in between.'],[.64,'Beds made, towels out','Tea, coffee and loo roll topped up.'],[.86,'Photos sent to you','Ready for the next guests at 4.']];let ji=-1;
+function co(){const s=$('#co'),r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),m=Math.round((600+p*300)/5)*5;$('#clock').textContent=(m/60|0)+':'+String(m%60).padStart(2,'0');$('#made').style.opacity=Math.min(1,Math.max(0,(p-.5)/.14));let i=0;J.forEach((j,q)=>{if(p>=j[0])i=q});if(i!==ji){ji=i;$('#jobt').innerHTML=J[i][1]+'<span>'+J[i][2]+'</span>'}}
+addEventListener('scroll',co,{passive:true});co();
+
+/* reviews */
+let st=5;$('#stars').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" aria-label="${i} star${i>1?'s':''}">★</button>`).join('');const ps=()=>$$('#stars button').forEach((b,i)=>{b.classList.toggle('on',i<st);b.setAttribute('aria-pressed',i+1===st)});$$('#stars button').forEach((b,i)=>b.onclick=()=>{st=i+1;ps()});ps();
+$('#rf').onsubmit=e=>{e.preventDefault();const a=$('#rn').value.trim(),t=$('#rt').value.trim();if(!a||!t){$('#re').textContent=a?'Add a few words first.':'Add your first name first.';(a?$('#rt'):$('#rn')).focus();return}$('#re').textContent='';document.activeElement.blur();$('#pub').hidden=true;$('#phone').hidden=false;
+const d=document.createElement('div');d.className='nt';const b=document.createElement('b');b.textContent=`New review from ${a}`;const q=document.createElement('div');q.textContent=`${'★'.repeat(st)} ${t}`;const k=document.createElement('button');k.className='btn';k.textContent='Approve';d.append(b,q,k);$('#nt').replaceChildren(d);const s=st;
+k.onclick=()=>{const P=$('#pub');P.replaceChildren();const z=document.createElement('div');z.className='s';z.textContent='★'.repeat(s);z.setAttribute('aria-label',s+' out of 5');const bq=document.createElement('blockquote');bq.textContent=t;const c=document.createElement('cite');c.textContent=`${a}. Your test review, only on this phone.`;P.append(z,bq,c);$('#phone').hidden=true;P.hidden=false;toast('Approved. It\'s now on the site.')};
+if(innerWidth<860)$('#phone').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})};
+
+/* notes for owners */
+$('#notes').onclick=e=>{const on=document.body.classList.toggle('notes');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Hide the notes':'Run a cleaning team?';toast(on?'Blue notes now explain what each part does for your business.':'Notes hidden.')};
+</script>
+</body>
+</html>
