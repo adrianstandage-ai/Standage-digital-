@@ -1,97 +1,67 @@
 <!doctype html>
 <html lang="en-GB"><head>
-<meta charset="utf-8"><link rel="canonical" href="https://standagedigital.co.uk/reviews/">
-<meta property="og:url" content="https://standagedigital.co.uk/reviews/">
-<meta property="og:title" content="Reviews | Standage Digital">
-<meta property="og:image" content="https://standagedigital.co.uk/img/examples/board-restaurant.webp">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reviews | Standage Digital</title>
 <meta name="description" content="Worked with Standage Digital? Leave a review. Every review is read before it goes on the site.">
+<link rel="canonical" href="https://standagedigital.co.uk/reviews/">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0A1F44">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Standage Digital"><meta property="og:url" content="https://standagedigital.co.uk/reviews/">
+<meta property="og:title" content="Reviews | Standage Digital"><meta property="og:description" content="Worked with Standage Digital? Leave a review. Every review is read before it goes on the site.">
+<meta property="og:image" content="https://standagedigital.co.uk/img/examples/board-restaurant.webp">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<script>/* Christmas deal: £99 until the end of 31 December 2026, then the normal £149 shows by itself */if(Date.now()<Date.UTC(2027,0,1))document.documentElement.classList.add('deal99')</script>
+<link rel="stylesheet" href="/site.css">
 <style>
-*{box-sizing:border-box}
-:root{--bg:#F5F7F6;--surface:#fff;--ink:#12212B;--muted:#55636C;--line:#DCE3E0;--accent:#DDB44A;--accent-ink:#12212B;--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0A1B3A;--surface:#112A52;--ink:#E9EEF0;--muted:#A3B3CC;--line:#223F6E;--accent:#E6BC4E;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);-webkit-text-size-adjust:100%}
-.wrap{max-width:660px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 60px}
-h1,h3{font-family:var(--display);line-height:1.06;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(2rem,9vw,3rem);font-weight:800}
-p{margin:0}.small{font-size:.88rem;color:var(--muted)}
-a{color:inherit}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 22px;border-radius:999px;font:600 1rem var(--body);border:2px solid transparent;cursor:pointer;text-decoration:none;background:linear-gradient(135deg,#F6DA85 0%,var(--accent) 45%,#B98F2C 100%);color:var(--accent-ink)}
-.btn.alt{background:transparent;border-color:var(--line);color:inherit}
-.btn[disabled]{opacity:.6}
-/* reviews block */
-.rvw{display:grid;gap:18px;margin-top:22px}
-.rvw-list{display:grid;gap:14px}.rvw-list:empty{display:none}
-.rvw-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
-.rvw-stars{color:var(--accent);letter-spacing:3px;font-size:1.15rem;line-height:1}
-.rvw-card p{margin:.7em 0 .9em}.rvw-card b{display:block}.rvw-card small{color:var(--muted)}
-.rvw-form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:14px}
-.rvw-form h3{font-size:1.5rem;font-weight:800}
-.rvw-form label{display:grid;gap:6px;font-weight:600}
-.rvw-form input[type=text],.rvw-form textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-height:48px}
-.rvw-form textarea{min-height:130px;resize:vertical}
-.rvw-form input:focus,.rvw-form textarea:focus{outline:3px solid var(--accent);outline-offset:1px}
-.rvw-pick{display:flex;gap:4px}
-.rvw-star{appearance:none;-webkit-appearance:none;background:none;border:0;padding:6px 8px;margin:0;font:inherit;font-size:2.4rem;line-height:1;color:var(--muted);opacity:.45;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-width:48px;min-height:48px}
-.rvw-star.on{color:var(--accent);opacity:1}
-.rvw-star:focus-visible{outline:3px solid var(--accent);border-radius:8px}
-.rvw-ok{display:flex!important;align-items:flex-start;gap:10px;font-weight:400!important;font-size:.95rem}
-.rvw-ok input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--accent)}
-.rvw-hp{position:absolute;left:-9999px}
-.rvw-msg{font-weight:600}.rvw-msg.err{color:#e06a5a}
-.rvw-thanks{text-align:center;padding:18px 6px;display:grid;gap:10px;justify-items:center}.rvw-thanks b{font-size:1.4rem}
-.rvw-google{text-align:center;display:grid;gap:10px;justify-items:center}
-
-/* showcase */
-.hero{padding:6px 0 4px}
-.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.sum{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:600;min-height:34px}
-.sum .st{color:var(--accent);letter-spacing:3px;font-size:1.5rem;line-height:1}
-.shown{display:grid;gap:16px;margin-top:22px}
-.q{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 22px 22px;overflow:hidden;animation:qin .5s both}
-.q::before{content:"\201C";position:absolute;right:16px;top:-14px;font:800 7rem/1 var(--display);color:var(--accent);opacity:.22;pointer-events:none}
-.q .st{color:var(--accent);letter-spacing:3px;font-size:1.2rem;line-height:1}
-.q blockquote{margin:.8em 0 1em;font:700 clamp(1.2rem,5.2vw,1.55rem)/1.3 var(--display);letter-spacing:-.01em;text-wrap:pretty}
-.q cite{font-style:normal;display:block;font-weight:600}.q cite small{display:block;color:var(--muted);font-weight:400}
-.q:first-child{border-color:var(--accent)}
-@keyframes qin{from{opacity:0;transform:translateY(12px)}}
-@media (prefers-reduced-motion:reduce){.q{animation:none}}
-.empty{background:var(--surface);border:1px dashed var(--line);border-radius:22px;padding:26px 22px;text-align:center;display:grid;gap:8px}
-.empty b{font:800 1.4rem var(--display)}
-.cta{margin-top:26px;display:grid;gap:10px;justify-items:start}
-#reviews .rvw-list{display:none}
-#reviews .rvw-form{display:none;margin-top:18px}
-#reviews.rvw-open .rvw-form{display:grid;animation:qin .35s both}
-</style></head><body>
-<div class="wrap"><div class="top"><a href="/" style="text-decoration:none">← Standage Digital</a></div>
-<div class="hero"><span class="eyebrow">Reviews</span>
-<h1 style="margin-top:8px">What clients say</h1>
-<div class="sum" id="sum" aria-live="polite"></div></div>
+.rh{padding-block:64px 72px}.rh h1{max-width:8ch}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:20px;font-weight:700}.sum:empty{display:none}.st{letter-spacing:3px;font-size:1.7rem;line-height:1}
+.shown{display:grid;margin-top:30px}.shown:empty{display:none}.q{border-top:3px solid;padding:26px 0 34px}.q blockquote{font:700 clamp(1.6rem,7vw,2.7rem)/1.16 var(--display);letter-spacing:-.03em;margin:16px 0 18px;max-width:24ch;text-wrap:pretty}.q cite{font-style:normal;font-weight:700}.q small{display:block;font-weight:400;font-size:1rem}
+.rf .w{max-width:660px}.rvw-list{display:none}
+.rvw-form{display:grid;gap:18px}.rvw-form h3{font:800 2.2rem/1 var(--display);letter-spacing:-.035em}.rvw-form label{display:grid;gap:8px;font-weight:700}
+.rvw-form input[type=text],.rvw-form textarea{font-weight:400;background:#fff;border:0;box-shadow:inset 0 0 0 1.5px #0a1f4433;border-radius:16px;padding:14px 16px;width:100%;min-height:58px}.rvw-form textarea{min-height:140px;resize:vertical}
+.rvw-pick{display:flex;gap:2px;margin:-8px 0 0 -8px}.rvw-star{appearance:none;background:none;border:0;padding:4px 8px;font-size:3rem;line-height:1;color:#c9c2b0;cursor:pointer;min-width:52px;min-height:56px;touch-action:manipulation}.rvw-star.on{color:#C08A17}
+.rvw-ok{display:flex!important;align-items:flex-start;gap:12px!important;font-weight:400!important}.rvw-ok input{width:28px;height:28px;margin:0;flex:none;accent-color:#0A1F44}.rvw-hp{position:absolute;left:-9999px}
+.rvw-form .btn{background:var(--navy);color:#fff}.btn.alt{background:#fff}.rvw-msg{font-weight:700}.rvw-msg:empty{display:none}.rvw-msg.err{color:#a82a1c}.rvw-form small{color:var(--mut);font-size:1rem}
+.rvw-thanks{display:grid;gap:12px;justify-items:start}.rvw-thanks b{font:800 2.2rem/1 var(--display)}
+.scr{aspect-ratio:390/844}.pan{animation:pan 26s ease-in-out infinite alternate}@keyframes pan{0%,8%{transform:none}92%,100%{transform:translateY(-60.7%)}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://standagedigital.co.uk/reviews/#page", "url": "https://standagedigital.co.uk/reviews/", "name": "Reviews | Standage Digital", "description": "Worked with Standage Digital? Leave a review. Every review is read before it goes on the site.", "isPartOf": {"@id": "https://standagedigital.co.uk/#website"}, "about": {"@id": "https://standagedigital.co.uk/#business"}, "inLanguage": "en-GB"}</script>
+</head><body>
+<header class="top"><div class="w">
+  <a class="brand" href="/" aria-label="Standage Digital home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2C10 2 2 9.4 2 18.6c0 5 2.4 9.4 6.2 12.4L6.5 38l8.3-3.9c1.6.4 3.4.6 5.2.6 10 0 18-7.4 18-16.6S30 2 20 2z" fill="#C9A24A"/><text x="20" y="26.5" text-anchor="middle" font-family="Bricolage Grotesque, Trebuchet MS, sans-serif" font-weight="800" font-size="21" fill="#12212B">S</text></svg><span>Standage Digital</span></a>
+  <nav class="tabs" aria-label="Main"><a href="/">Home</a><a href="/examples/">Examples</a><a href="/#prices">Prices</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="/">Home</a><a href="/examples/">Examples</a><a href="/#prices">Prices</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a></nav></details>
+  <a class="btn" href="/start/">Free draft</a>
+</div></header>
+<div data-sd="notice" data-sd-area="notice" hidden></div>
+<main>
+<section class="gold rh" data-sd-area="reviews" aria-labelledby="h"><div class="w"><h1 id="h">What clients say</h1><div class="sum" id="sum" aria-live="polite"></div>
 <div class="shown" id="shown"></div>
-<div class="cta"><button class="btn" id="leave" type="button" aria-expanded="false" aria-controls="reviews">Leave a review</button>
-<p class="small">Worked with me? A few honest words really help. I read every review before it goes on the site.</p></div>
-<div id="reviews" data-email="hello@standagedigital.co.uk" data-name="Standage Digital" data-google="" data-api="https://sd-reviews.adrianstandage.workers.dev/api/review" data-list="https://sd-reviews.adrianstandage.workers.dev/api/reviews" data-whatsapp="447751435993" data-approve-text="To put this on the website: paste this email into your Claude project chat and say YES."></div>
-</div>
+<p class="lead" id="em" hidden>Worked with me? Yours could be the first one here. Good or bad, I'd like to hear it.</p>
+<button class="btn dk go" id="leave" type="button" aria-expanded="false" aria-controls="reviews">Leave a review</button></div></section>
+<section class="paper rf" id="rf" hidden><div class="w"><div id="reviews" data-email="hello@standagedigital.co.uk" data-name="Standage Digital" data-google="" data-api="https://sd-reviews.adrianstandage.workers.dev/api/review" data-list="https://sd-reviews.adrianstandage.workers.dev/api/reviews" data-whatsapp="447751435993" data-approve-text="To put this on the website: paste this email into your Claude project chat and say YES."></div></div></section>
+<section class="teal" aria-labelledby="h2"><div class="w two"><div><h2 id="h2">Or judge the work.</h2><p class="lead">This is Adalina Cleaning, a real business here in Basingstoke. Alina and Adina asked for a site that makes it easy to get a quote. Have a look round.</p><a class="btn wh go" href="https://adalinacleaning.co.uk" target="_blank" rel="noopener">Visit their website</a></div>
+<div class="ph shot"><div class="scr"><img class="pan" src="/img/home/ad-site.webp" width="560" height="3087" loading="lazy" alt="The Adalina Cleaning website scrolling on a phone"></div></div></div></section>
+<section class="navy end"><div class="w"><h2>Let's see yours.</h2><p class="lead">Tell me about your business and I'll build a free draft. Nothing to pay unless you love it.</p><a class="btn" href="/start/">Get my free draft</a><a class="btn wh" href="https://wa.me/447751435993?text=Hi%20Adrian%2C%20I%27d%20like%20a%20free%20draft%20of%20my%20website">WhatsApp me</a></div></section>
+</main>
+<footer class="ft"><div class="w">
+  <nav aria-label="Footer"><a href="/">Websites</a><a href="/examples/">Examples</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a><a href="/reviews/">Reviews</a><a href="/website-designer-basingstoke/">Website designer Basingstoke</a><a href="/website-cost-basingstoke/">Website cost</a><a href="/google-business-profile-basingstoke/">Google Business Profile help</a><a href="/terms/">Terms</a></nav>
+  <p>Standage Digital, Adrian Standage, Basingstoke, Hampshire. <a href="tel:+447751435993">07751 435993</a>, <a href="mailto:hello@standagedigital.co.uk">hello@standagedigital.co.uk</a>. Mon to Fri 9am to 5.30pm, Sat 9.30am to 4.30pm. The examples on this site are made-up businesses.</p>
+</div></footer>
 <script src="reviews.js?v=8"></script>
+<script>(function(){var m=document.querySelector('.menu');document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})();</script>
 <script>
-(function(){
-var root=document.getElementById('reviews'),shown=document.getElementById('shown'),sum=document.getElementById('sum'),btn=document.getElementById('leave');
+(function(){var root=document.getElementById('reviews'),box=document.getElementById('rf'),shown=document.getElementById('shown'),sum=document.getElementById('sum'),btn=document.getElementById('leave');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function stars(n){return new Array(Math.max(1,Math.min(5,n|0))+1).join('\u2605')}
-btn.addEventListener('click',function(){var o=root.classList.toggle('rvw-open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'Leave a review';if(o){var f=root.querySelector('.rvw-form');if(f)setTimeout(function(){f.scrollIntoView({behavior:'smooth',block:'start'})},60)}});
-function empty(){var e=el('div','empty');e.appendChild(el('b',null,'No reviews yet'));e.appendChild(el('p','small','Every review is read by me before it appears here. Be the first.'));shown.appendChild(e)}
+btn.addEventListener('click',function(){box.hidden=!box.hidden;btn.setAttribute('aria-expanded',!box.hidden);btn.textContent=box.hidden?'Leave a review':'Close';if(!box.hidden)box.scrollIntoView({behavior:'smooth',block:'start'})});
+function empty(){document.getElementById('em').hidden=false}
 fetch(root.dataset.list,{cache:'no-store'}).then(function(r){return r.json()}).then(function(a){
  if(!a||!a.length){empty();return}
- var t=0;a.forEach(function(r){t+=Math.max(1,Math.min(5,r.rating|0));
-  var c=el('article','q');c.appendChild(el('div','st',stars(r.rating)));c.appendChild(el('blockquote',null,r.text));
-  var ci=el('cite',null,r.name);if(r.role)ci.appendChild(el('small',null,r.role));c.appendChild(ci);shown.appendChild(c)});
- var avg=(t/a.length).toFixed(1).replace(/\.0$/,'');
- sum.appendChild(el('span','st',stars(Math.round(t/a.length))));sum.appendChild(el('span',null,avg+' out of 5 from '+a.length+(a.length==1?' review':' reviews')));
-}).catch(empty);
-})();
+ var t=0;a.forEach(function(r){t+=Math.max(1,Math.min(5,r.rating|0));var c=el('article','q'),s=el('div','st',stars(r.rating));s.setAttribute('role','img');s.setAttribute('aria-label',r.rating+' out of 5 stars');c.appendChild(s);c.appendChild(el('blockquote',null,r.text));var ci=el('cite',null,r.name);if(r.role)ci.appendChild(el('small',null,r.role));c.appendChild(ci);shown.appendChild(c)});
+ if(a.length>1)sum.textContent=(t/a.length).toFixed(1).replace(/\.0$/,'')+' out of 5 from '+a.length+' reviews';
+}).catch(empty)})();
 </script>
+<script src="https://sd-owner.adrianstandage.workers.dev/site.js" data-site="standage-digital" defer></script>
 </body></html>

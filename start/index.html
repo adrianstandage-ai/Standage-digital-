@@ -1,72 +1,83 @@
 <!doctype html>
 <html lang="en-GB"><head>
-<meta charset="utf-8"><link rel="canonical" href="https://standagedigital.co.uk/start/">
-<meta property="og:url" content="https://standagedigital.co.uk/start/">
-<meta property="og:title" content="Start your free draft | Standage Digital">
-<meta property="og:image" content="https://standagedigital.co.uk/img/examples/board-restaurant.webp">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Start your free draft | Standage Digital</title>
 <meta name="description" content="Tell me what you'd like your website to feel like. A few taps, about three minutes.">
+<link rel="canonical" href="https://standagedigital.co.uk/start/">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0A1F44">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Standage Digital"><meta property="og:url" content="https://standagedigital.co.uk/start/">
+<meta property="og:title" content="Start your free draft | Standage Digital"><meta property="og:description" content="Tell me what you'd like your website to feel like. A few taps, about three minutes.">
+<meta property="og:image" content="https://standagedigital.co.uk/img/examples/board-restaurant.webp">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&family=Fraunces:wght@400;600&display=swap" rel="stylesheet">
+<script>/* Christmas deal: £99 until the end of 31 December 2026, then the normal £149 shows by itself */if(Date.now()<Date.UTC(2027,0,1))document.documentElement.classList.add('deal99')</script>
+<link rel="stylesheet" href="/site.css">
 <style>
-*{box-sizing:border-box}
-:root{--bg:#F5F7F6;--surface:#fff;--ink:#12212B;--muted:#55636C;--line:#DCE3E0;--accent:#DDB44A;--accent-ink:#12212B;--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0A1B3A;--surface:#112A52;--ink:#E9EEF0;--muted:#A3B3CC;--line:#223F6E;--accent:#E6BC4E;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);-webkit-text-size-adjust:100%}
-.wrap{max-width:660px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 120px}
-h1,h2{font-family:var(--display);line-height:1.06;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(2rem,9vw,3rem);font-weight:800}h2{font-size:1.7rem;font-weight:800;margin-bottom:6px}
-p{margin:0}.small{font-size:.88rem;color:var(--muted)}
-a{color:inherit}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-weight:600}
-.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
-.bar i{display:block;height:100%;width:25%;background:linear-gradient(90deg,#F6DA85,var(--accent),#B98F2C);transition:width .3s}
-fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:600;padding:0;margin-bottom:10px}
+.fm{min-height:100vh}.fw{max-width:660px;margin:0 auto;padding:14px 20px 130px}
+.fw section{padding:0}.fw h1{font-size:clamp(2.4rem,10.4vw,3.6rem)}.fw .lead{margin-top:12px}
+.fw h1:focus,.fw h2:focus{outline:0}
+.bar{position:sticky;top:58px;z-index:6;height:7px;background:#0a1f4418}.bar i{display:block;height:100%;width:25%;background:#DDB44A;transition:width .3s}
+.pv{position:sticky;top:72px;z-index:5;height:172px;border-radius:22px;overflow:hidden;background:var(--b,#fff);color:var(--i,#16181d);display:grid;grid-template-columns:1.25fr 1fr;box-shadow:0 0 0 1px #0a1f441a,0 0 0 11px #F6F2E8,0 24px 34px -16px #0a1f4466;margin-bottom:26px;transition:background .4s,color .4s}
+.pv img{width:100%;height:100%;object-fit:cover;order:2;min-height:0}.pv>div{padding:16px 8px 14px 18px;display:grid;align-content:center;justify-items:start;gap:7px;min-width:0}
+.pv b{font:700 1.45rem/1.02 var(--body);letter-spacing:-.03em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:2px}.pv p{font-size:.95rem;line-height:1.25;opacity:.85}.pv span{background:var(--a,#0A1F44);color:var(--ai,#fff);font-weight:700;font-size:.92rem;line-height:1;padding:11px 15px;border-radius:99px;transition:background .4s}
+.v-bold b,.t-bold{font-family:var(--display)!important;font-weight:800!important;text-transform:uppercase;letter-spacing:-.04em!important}.v-bold span{border-radius:3px}.v-bold img{clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.v-warm b,.t-warm{font-family:"Fraunces",Georgia,serif!important;font-weight:600!important}.v-warm span{border-radius:14px}.v-warm img{border-radius:80px 0 0 80px}
+.v-posh b,.t-posh{font-family:"Fraunces",Georgia,serif!important;font-weight:400!important;letter-spacing:0!important}.v-posh span{border-radius:0;background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:600}.v-posh img{padding:12px 12px 12px 0}
+.v-fun b,.t-fun{font-family:var(--display)!important;font-weight:800!important}.v-fun b{transform:rotate(-2deg)}.v-fun span{box-shadow:4px 4px 0 currentColor}.v-fun img{border-radius:50%;height:128px;width:128px;align-self:center;transform:rotate(4deg)}
+fieldset{border:0;padding:0;margin:30px 0 0;min-width:0}legend{font:700 1.3rem/1.2 var(--display);letter-spacing:-.02em;padding:0;margin-bottom:14px}
 .step{display:none}.step.on{display:block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opt span{display:flex;flex-direction:column;gap:2px;min-height:58px;justify-content:center;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);font-weight:600;line-height:1.25}
-.opt span small{font-weight:400;color:var(--muted);font-size:.8rem}
-.opt input:checked+span{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
-.opt input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
-.sw{display:flex;align-items:center;gap:10px;flex-direction:row!important}.sw b{width:26px;height:26px;border-radius:50%;flex:none;border:1px solid #0003}
-.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.full{grid-column:1/-1}
-label.f{display:block;font-weight:600;margin-top:14px}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:6px;min-height:48px}
-textarea{min-height:90px}
-input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-offset:1px}
-.nav{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);}
-.nav div{max-width:660px;margin:0 auto;display:flex;gap:10px}
-.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;padding:15px 22px;border-radius:999px;font:600 1rem var(--body);border:2px solid transparent;cursor:pointer;text-decoration:none}
-.btn.primary{background:linear-gradient(135deg,#F6DA85 0%,var(--accent) 45%,#B98F2C 100%);color:var(--accent-ink);flex:2}
-.btn.ghost{border-color:var(--line);background:transparent;color:inherit}
-.btn[disabled]{opacity:.6}
-.note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.full{grid-column:1/-1}
+.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1;scroll-margin:270px 0 120px}
+.fw input,select,textarea{scroll-margin:270px 0 120px}@media (max-height:600px){.pv{position:relative;top:0}}
+.opt>span{display:flex;flex-direction:column;gap:5px;min-height:64px;height:100%;justify-content:center;padding:13px 15px;border-radius:18px;background:#fff;font-weight:700;font-size:1.12rem;line-height:1.15;box-shadow:inset 0 0 0 1.5px #0a1f4422;transition:background .2s,color .2s}
+.opt>span[class^=t-]{min-height:92px;font-size:1.24rem}
+.opt small{font:400 .96rem/1.25 var(--body);letter-spacing:0;text-transform:none;opacity:.75}
+.opt input:checked+span{background:var(--navy);color:#fff;box-shadow:none}.opt input:focus-visible+span{outline:4px solid #DDB44A;outline-offset:2px}
+.sw{flex-direction:row!important;align-items:center;justify-content:flex-start!important;gap:12px!important}.sw b{width:36px;height:36px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff}
+label.f{display:block;font-weight:700;margin-top:18px}
+.fw input[type=text],.fw input[type=email],.fw input[type=tel],select,textarea{width:100%;font-weight:400;color:var(--ink);background:#fff;border:0;box-shadow:inset 0 0 0 1.5px #0a1f4433;border-radius:16px;padding:14px 16px;margin-top:8px;min-height:58px}
+.fw .big1 input{font:700 1.3rem/1.2 var(--display);min-height:66px}textarea{min-height:110px}
+.fw input::placeholder{color:#6b7584}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#F6F2E800,#F6F2E8 38%)}
+.nav div{max-width:660px;margin:0 auto;display:flex;gap:10px}.nav .btn{flex:1}.nav .dk{flex:2}.nav .wh{box-shadow:inset 0 0 0 2px #0a1f4433}.btn[disabled]{opacity:.6}
 .hp{position:absolute;left:-9999px}
-.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px}.chk input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--accent)}
-.err{color:#e06a5a;font-weight:600;margin-top:10px;min-height:1em}
-.done{display:none;text-align:left}
-</style></head><body>
-<div class="wrap">
-<div class="top"><a href="/" style="text-decoration:none">← Standage Digital</a><span class="small" id="stepLabel">Step 1 of 4</span></div>
-<div class="bar"><i id="bar"></i></div>
-<h1 style="margin-top:18px">Start your free draft</h1>
-<p style="margin-top:10px">A few taps, about three minutes. Filling this in is free, and so is the first draft. It just helps me make it feel like you.</p>
-
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:22px}.chk input{width:28px;height:28px;margin:0;flex:none;accent-color:#0A1F44}
+.note{margin-top:20px;font-size:1rem;line-height:1.5;color:var(--mut)}.err{color:#a82a1c;font-weight:700;margin-top:10px}.err:empty{display:none}
+.small{font-size:1rem;color:var(--mut)}label .small{font-weight:400;display:block;margin-top:6px}
+.done{display:none;padding-top:30px!important}
+.ft{display:none}
+@media (max-width:345px){.pv{grid-template-columns:1.6fr 1fr}.row3{gap:7px}.opt>span{padding-inline:10px;font-size:1.02rem}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://standagedigital.co.uk/start/#page", "url": "https://standagedigital.co.uk/start/", "name": "Start your free draft | Standage Digital", "description": "Tell me what you'd like your website to feel like. A few taps, about three minutes.", "isPartOf": {"@id": "https://standagedigital.co.uk/#website"}, "about": {"@id": "https://standagedigital.co.uk/#business"}, "inLanguage": "en-GB"}</script>
+</head><body>
+<header class="top"><div class="w">
+  <a class="brand" href="/" aria-label="Standage Digital home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2C10 2 2 9.4 2 18.6c0 5 2.4 9.4 6.2 12.4L6.5 38l8.3-3.9c1.6.4 3.4.6 5.2.6 10 0 18-7.4 18-16.6S30 2 20 2z" fill="#C9A24A"/><text x="20" y="26.5" text-anchor="middle" font-family="Bricolage Grotesque, Trebuchet MS, sans-serif" font-weight="800" font-size="21" fill="#12212B">S</text></svg><span>Standage Digital</span></a>
+  <nav class="tabs" aria-label="Main"><a href="/">Home</a><a href="/examples/">Examples</a><a href="/#prices">Prices</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="/">Home</a><a href="/examples/">Examples</a><a href="/#prices">Prices</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a></nav></details>
+  <span class="sm" id="stepLabel" style="padding:0 6px;white-space:nowrap">Step 1 of 4</span>
+</div></header>
+<div data-sd="notice" data-sd-area="notice" hidden></div>
+<main>
+<div class="fm paper"><div class="bar"><i id="bar"></i></div>
+<div class="fw">
+<div class="pv v-clean" id="pv" role="img" aria-label="A rough taste of your website"><img src="/img/home/let1.webp" width="560" height="700" alt=""><div><b>Your business</b><p></p><span></span></div></div>
 <form id="f" novalidate action="https://formsubmit.co/ajax/c33a15a24219a4a5115fcb8efa48dc2f" method="POST">
 <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="_subject" value="New free draft request"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
 
 <section class="step on" data-step="1">
+<h1 tabindex="-1">Start your free draft</h1><p class="lead">Tap what you like and watch it change. About three minutes, and it costs nothing.</p>
+<label class="f big1">Business name<input type="text" name="Business" autocomplete="organization" required maxlength="60"></label>
+<label class="f">What does the business do?<input type="text" name="Trade" placeholder="e.g. hair salon, plumber, café"></label>
+<p class="err" id="e1" role="alert"></p>
 <fieldset><legend>What feel are you after?</legend><div class="grid">
-<label class="opt"><input type="radio" name="Style" value="Clean and modern"><span>Clean and modern<small>Light, simple, lots of space</small></span></label>
-<label class="opt"><input type="radio" name="Style" value="Bold and striking"><span>Bold and striking<small>Big type, strong contrast</small></span></label>
-<label class="opt"><input type="radio" name="Style" value="Warm and friendly"><span>Warm and friendly<small>Welcoming, personal</small></span></label>
-<label class="opt"><input type="radio" name="Style" value="Elegant and premium"><span>Elegant and premium<small>Polished, calm, upmarket</small></span></label>
-<label class="opt"><input type="radio" name="Style" value="Fun and playful"><span>Fun and playful<small>Bright, cheerful</small></span></label>
-<label class="opt"><input type="radio" name="Style" value="Not sure, surprise me"><span>Not sure<small>Surprise me</small></span></label>
+<label class="opt"><input type="radio" name="Style" value="Clean and modern" data-s="clean"><span class="t-clean">Clean and modern<small>Light, with lots of space</small></span></label>
+<label class="opt"><input type="radio" name="Style" value="Bold and striking" data-s="bold"><span class="t-bold">Bold and striking<small>Big type, strong contrast</small></span></label>
+<label class="opt"><input type="radio" name="Style" value="Warm and friendly" data-s="warm"><span class="t-warm">Warm and friendly<small>Welcoming, personal</small></span></label>
+<label class="opt"><input type="radio" name="Style" value="Elegant and premium" data-s="posh"><span class="t-posh">Elegant and premium<small>Polished, calm, upmarket</small></span></label>
+<label class="opt"><input type="radio" name="Style" value="Fun and playful" data-s="fun"><span class="t-fun">Fun and playful<small>Bright, cheerful</small></span></label>
+<label class="opt"><input type="radio" name="Style" value="Not sure, surprise me" data-s="clean"><span class="t-clean">Not sure<small>Surprise me</small></span></label>
 </div></fieldset>
 <fieldset><legend>Light or dark?</legend><div class="row3">
 <label class="opt"><input type="radio" name="Light or dark" value="Light"><span>Light</span></label>
@@ -76,15 +87,16 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-
 </section>
 
 <section class="step" data-step="2">
+<h2 tabindex="-1">Now the colours</h2>
 <fieldset><legend>Colours you like (pick up to two)</legend><div class="grid" id="cols">
-<label class="opt"><input type="checkbox" name="Colours" value="Blue"><span class="sw"><b style="background:#2F6FDE"></b>Blue</span></label>
-<label class="opt"><input type="checkbox" name="Colours" value="Green"><span class="sw"><b style="background:#2E9E6B"></b>Green</span></label>
-<label class="opt"><input type="checkbox" name="Colours" value="Red"><span class="sw"><b style="background:#D63C3C"></b>Red</span></label>
-<label class="opt"><input type="checkbox" name="Colours" value="Pink"><span class="sw"><b style="background:#E0529C"></b>Pink</span></label>
-<label class="opt"><input type="checkbox" name="Colours" value="Orange or yellow"><span class="sw"><b style="background:#EFA02B"></b>Orange / yellow</span></label>
-<label class="opt"><input type="checkbox" name="Colours" value="Purple"><span class="sw"><b style="background:#7B4FD0"></b>Purple</span></label>
-<label class="opt"><input type="checkbox" name="Colours" value="Black, white or grey"><span class="sw"><b style="background:linear-gradient(90deg,#111 50%,#eee 50%)"></b>Black / white</span></label>
-<label class="opt"><input type="checkbox" name="Colours" value="Earthy neutrals"><span class="sw"><b style="background:#B08A62"></b>Earthy neutrals</span></label>
+<label class="opt"><input type="checkbox" name="Colours" value="Blue" data-c="#2F6FDE"><span class="sw"><b style="background:#2F6FDE"></b>Blue</span></label>
+<label class="opt"><input type="checkbox" name="Colours" value="Green" data-c="#1f7a54"><span class="sw"><b style="background:#2E9E6B"></b>Green</span></label>
+<label class="opt"><input type="checkbox" name="Colours" value="Red" data-c="#c93434"><span class="sw"><b style="background:#D63C3C"></b>Red</span></label>
+<label class="opt"><input type="checkbox" name="Colours" value="Pink" data-c="#d0408a"><span class="sw"><b style="background:#E0529C"></b>Pink</span></label>
+<label class="opt"><input type="checkbox" name="Colours" value="Orange or yellow" data-c="#e08a12"><span class="sw"><b style="background:#EFA02B"></b>Orange / yellow</span></label>
+<label class="opt"><input type="checkbox" name="Colours" value="Purple" data-c="#6d43c4"><span class="sw"><b style="background:#7B4FD0"></b>Purple</span></label>
+<label class="opt"><input type="checkbox" name="Colours" value="Black, white or grey" data-c="#1b1d22"><span class="sw"><b style="background:linear-gradient(90deg,#111 50%,#eee 50%)"></b>Black / white</span></label>
+<label class="opt"><input type="checkbox" name="Colours" value="Earthy neutrals" data-c="#8f6b46"><span class="sw"><b style="background:#B08A62"></b>Earthy neutrals</span></label>
 </div></fieldset>
 <fieldset><legend>How strong should the colour be?</legend><div class="row3">
 <label class="opt"><input type="radio" name="Colour intensity" value="Soft"><span>Soft<small>Gentle</small></span></label>
@@ -94,7 +106,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-
 </section>
 
 <section class="step" data-step="3">
-<fieldset><legend>What do you already have? (tick any)</legend><div class="grid">
+<h2 tabindex="-1">What have you got already?</h2>
+<p class="lead">Nothing yet is fine too.</p><fieldset><legend>What do you already have? (tick any)</legend><div class="grid">
 <label class="opt"><input type="checkbox" name="Already have" value="Logo"><span>Logo</span></label>
 <label class="opt"><input type="checkbox" name="Already have" value="Own photos"><span>My own photos</span></label>
 <label class="opt"><input type="checkbox" name="Already have" value="Wording written"><span>Wording written</span></label>
@@ -123,10 +136,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-
 </section>
 
 <section class="step" data-step="4">
-<fieldset style="margin-top:0"><legend>Who am I making it for?</legend>
+<h2 tabindex="-1">Where shall I send it?</h2>
+<fieldset style="margin-top:0"><legend class="vh">Your details</legend>
 <label class="f" style="margin-top:0">Your name<input type="text" name="name" autocomplete="name" required></label>
-<label class="f">Business name<input type="text" name="Business" autocomplete="organization" required></label>
-<label class="f">What does the business do?<input type="text" name="Trade" placeholder="e.g. hair salon, plumber, café"></label>
 <label class="f">Mobile number<input type="tel" name="Phone" autocomplete="tel" inputmode="tel"></label>
 <label class="f">Email<input type="email" name="email" autocomplete="email" inputmode="email"></label>
 <label class="f">Best way to reach you
@@ -138,26 +150,33 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-
 <p class="err" id="err" role="alert"></p>
 </section>
 </form>
-
 <section class="done" id="done"><h2>Thank you, that's with me.</h2>
-<p style="margin-top:8px">I'll message you soon about your draft. If you'd like to give me a nudge, tap below.</p>
-<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px"><a class="btn primary" id="wa" href="#">Message me on WhatsApp</a><a class="btn ghost" href="/">Back to the site</a></div></section>
-</div>
-<div class="nav" id="nav"><div><button class="btn ghost" id="back" type="button" style="visibility:hidden">Back</button><button class="btn primary" id="next" type="button">Next</button></div></div>
+<p class="lead">I'll message you soon about your draft. If you'd like to give me a nudge, tap below.</p>
+<div style="margin-top:24px;display:grid;gap:12px"><a class="btn dk" id="wa" href="#">Message me on WhatsApp</a><a class="btn wh" href="/">Back to the site</a></div></section>
+</div></div>
+<div class="nav" id="nav"><div><button class="btn wh" id="back" type="button" style="visibility:hidden">Back</button><button class="btn dk" id="next" type="button">Next</button></div></div>
+</main>
+<footer class="ft"><div class="w">
+  <nav aria-label="Footer"><a href="/">Websites</a><a href="/examples/">Examples</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a><a href="/reviews/">Reviews</a><a href="/website-designer-basingstoke/">Website designer Basingstoke</a><a href="/website-cost-basingstoke/">Website cost</a><a href="/google-business-profile-basingstoke/">Google Business Profile help</a><a href="/terms/">Terms</a></nav>
+  <p>Standage Digital, Adrian Standage, Basingstoke, Hampshire. <a href="tel:+447751435993">07751 435993</a>, <a href="mailto:hello@standagedigital.co.uk">hello@standagedigital.co.uk</a>. Mon to Fri 9am to 5.30pm, Sat 9.30am to 4.30pm. The examples on this site are made-up businesses.</p>
+</div></footer>
+<script>(function(){var m=document.querySelector('.menu');document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})();</script>
 <script>
 (function(){
-var f=document.getElementById("f"),steps=[].slice.call(document.querySelectorAll(".step")),i=0,
+var shown=false,f=document.getElementById("f"),steps=[].slice.call(document.querySelectorAll(".step")),i=0,
 next=document.getElementById("next"),back=document.getElementById("back"),err=document.getElementById("err");
 // carry over the name and trade typed on the home page
 try{var pq=new URLSearchParams(location.search);[["business","Business"],["trade","Trade"]].forEach(function(k){var v=pq.get(k[0]),el=f.elements[k[1]];if(v&&el&&!el.value)el.value=v.slice(0,60)})}catch(e){}
 function show(n){i=n;steps.forEach(function(s,k){s.classList.toggle("on",k===n)});
 document.getElementById("bar").style.width=((n+1)*25)+"%";document.getElementById("stepLabel").textContent="Step "+(n+1)+" of 4";
-back.style.visibility=n?"visible":"hidden";next.textContent=n===3?"Send it":"Next";window.scrollTo(0,0)}
+back.style.visibility=n?"visible":"hidden";next.textContent=n===3?"Send it":"Next";window.scrollTo(0,0);document.getElementById("pv").hidden=n>1;var h=steps[n].querySelector("h1,h2");if(shown)h.focus({preventScroll:true});shown=true}
 f.addEventListener("change",function(e){if(e.target.name==="Colours"){var c=f.querySelectorAll('[name=Colours]:checked');if(c.length>2)e.target.checked=false}});
 back.onclick=function(){show(i-1)};
 function summary(){var o=[],fd=new FormData(f),m={};fd.forEach(function(v,k){if(!v||k[0]==="_")return;m[k]=m[k]?m[k]+", "+v:v});
 for(var k in m)o.push(k+": "+m[k]);return o.join("\n")}
-next.onclick=function(){err.textContent="";
+function toast(t){var e=document.getElementById("e1");e.textContent=t}
+next.onclick=function(){err.textContent="";toast("");
+if(i===0&&!f.elements.Business.value.trim()){f.elements.Business.focus();toast("Add your business name first.");return}
 if(i<3){show(i+1);return}
 var n=f.elements.name.value.trim(),b=f.elements.Business.value.trim(),p=f.elements.Phone.value.trim(),e=f.elements.email.value.trim();
 if(!n||!b){err.textContent="Please add your name and business name.";return}
@@ -170,7 +189,23 @@ document.getElementById("wa").href=wa;
 fetch(f.action,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){fin()}).catch(function(){
 next.disabled=false;next.textContent="Send it";
 err.innerHTML='That didn\'t send. Please tap here to send it by <a href="'+wa+'">WhatsApp</a> instead.'});
-function fin(){f.style.display="none";document.getElementById("nav").style.display="none";document.querySelector(".bar").style.display="none";document.getElementById("done").style.display="block";document.getElementById("stepLabel").textContent="Done";window.scrollTo(0,0)}
+function fin(){f.style.display="none";document.getElementById("nav").style.display="none";document.querySelector(".bar").style.display="none";document.getElementById("pv").hidden=true;document.getElementById("done").style.display="block";document.getElementById("stepLabel").textContent="Done";window.scrollTo(0,0)}
 };
 })();
-</script></body></html>
+
+/* live preview: the visitor's name, trade, style and colours */
+(function(){var f=document.getElementById("f"),p=document.getElementById("pv"),n=p.querySelector("b"),t=p.querySelector("p"),im=p.querySelector("img"),bt=p.querySelector("span");
+var T=[[/build|plumb|electric|roof|joiner|carpent|paint|decorat|garden|landscap|trade|handy|kitchen|floor|plaster|tile/i,"build1","Good work, done properly.","Get a quote"],[/food|drink|caf|coffee|restaurant|pub|bar\b|bak|cater|takeaway|pizza/i,"food1","Fresh, hot and made to order.","See the menu"],[/beaut|hair|barber|nail|salon|spa|massage|brow|lash|skin|aesthet|therap/i,"beauty1","A little time, just for you.","Book now"],[/clean|laundry|ironing/i,"clean1","Come home to a clean house.","Get a quote"]];
+function draw(){var v=f.elements.Business.value.trim(),tr=f.elements.Trade.value,m=T.filter(function(x){return x[0].test(tr)})[0]||["","let1","Good to have you here.","Get in touch"];
+n.textContent=v||"Your business";t.textContent=m[2];bt.textContent=m[3];var s="/img/home/"+m[1]+".webp";if(im.getAttribute("src")!==s)im.src=s;
+var st=f.querySelector("[data-s]:checked"),c=[].map.call(f.querySelectorAll("[data-c]:checked"),function(x){return x.dataset.c}),ld=f.querySelector('[name="Light or dark"]:checked'),it=f.querySelector('[name="Colour intensity"]:checked'),dk=ld&&ld.value==="Dark",a=c[0]||"#0A1F44",str=it?{Soft:12,Balanced:30,Bold:100}[it.value]:12;
+p.className="pv v-"+(st?st.dataset.s:"clean");
+var base=dk?"#14161b":"#ffffff",bold=str===100&&c.length;
+p.style.setProperty("--b",c.length?"color-mix(in srgb,"+a+" "+str+"%,"+base+")":base);
+p.style.setProperty("--i",dk||bold?"#fff":"#16181d");
+p.style.setProperty("--a",bold?(c[1]||"#fff"):(c[1]||(dk&&!c.length?"#fff":a)));
+p.style.setProperty("--ai",(bold&&!c[1])||(dk&&!c.length)?"#16181d":"#fff")}
+f.addEventListener("input",draw);f.addEventListener("change",draw);draw()})();
+</script>
+<script src="https://sd-owner.adrianstandage.workers.dev/site.js" data-site="standage-digital" defer></script>
+</body></html>
