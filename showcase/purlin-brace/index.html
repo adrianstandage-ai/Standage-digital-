@@ -110,7 +110,7 @@ h1 span{display:inline-block;margin-right:.2em}
 </style>
 </head>
 <body>
-<div class="demo"><span>Demo site. Made-up business.</span><button id="notes" aria-pressed="false">Run a building firm?</button></div>
+<div class="demo"><span>Demo. Made-up business.</span><button id="notes" aria-pressed="false">Run a building firm?</button></div>
 
 <header class="build" id="build"><div class="stage" id="stage">
 <canvas id="cv" role="img" aria-label="A pencil drawing of a house with a new kitchen extension, turning into a photo of the finished build, brick by brick, as you scroll"></canvas>
@@ -180,7 +180,7 @@ h1 span{display:inline-block;margin-right:.2em}
 let W,H,d,sk,ph,bricks,intro=0,cur=-1,A,B,box;
 function cover(img,w,h,fx,fy){const k=document.createElement('canvas');k.width=w*d;k.height=h*d;const q=k.getContext('2d'),r=Math.max(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*r,ih=img.naturalHeight*r;q.scale(d,d);q.imageSmoothingQuality='high';q.drawImage(img,(w-iw)*fx,(h-ih)*fy,iw,ih);return k}
 function size(){const r=c.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;d=Math.min(devicePixelRatio||1,2);c.width=W*d;c.height=H*d;
- const wide=W>860,top=wide?H*.12:Math.min(H*.3,230);box={y:top,h:H-top};sk=cover(A,W,box.h,wide?.5:.4,1);ph=cover(B,W,box.h,wide?.5:.4,1);
+ const wide=W>860,top=wide?H*.26:Math.min(H*.3,230);box={y:top,h:H-top};sk=cover(A,W,box.h,wide?.5:.4,1);ph=cover(B,W,box.h,wide?.5:.4,1);
  const bh=wide?26:17,bw=wide?74:47,rows=Math.ceil(box.h/bh);bricks=[];let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
  for(let j=0;j<rows;j++)for(let i=-1;i<W/bw+1;i++)bricks.push({x:i*bw+(j%2?bw/2:0),y:box.h-(j+1)*bh,w:bw,h:bh,at:(j+rnd()*2.6+Math.abs(i*bw-W*.45)/W*3)/(rows+6)});cur=-1;draw()}
 const paper=[230,234,231],sky=[222,201,193];
