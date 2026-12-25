@@ -64,10 +64,10 @@ export async function handleCrm(request, env, site, email) {
       return back("customer", "customers", C, n);
     }
     case "customer.from": {               // someone from the website: matched by phone or email, or added
-      const e = await one("enquiries", "id,name,phone,email,source,customer"); if (!e) return fail("id", 404);
+      const e = await one("enquiries", "id,name,phone,email,source,message,customer"); if (!e) return fail("id", 404);
       const { results } = await db.prepare(`SELECT ${C} FROM customers WHERE site=?`).bind(site).all(), p = digits(e.phone), m = String(e.email || "").toLowerCase();
       let c = results.find(x => x.id === e.customer) || results.find(x => (p.length > 7 && digits(x.phone) === p) || (m && x.email === m));
-      if (!c) { if (results.length >= 5000) return fail("full", 409); c = { id: hex(8), name: e.name, phone: e.phone || "", email: m, address: "", note: "", source: e.source || "direct", created_at: at }; await db.prepare("INSERT INTO customers(id,site,name,phone,email,address,note,source,created_at) VALUES(?,?,?,?,?,'','',?,?)").bind(c.id, site, c.name, c.phone, c.email, c.source, at).run(); }
+      if (!c) { if (results.length >= 5000) return fail("full", 409); c = { id: hex(8), name: e.name, phone: e.phone || "", email: m, address: "", note: str(/^Business: .+$/m.exec(e.message || "")?.[0], 100), source: e.source || "direct", created_at: at }; await db.prepare("INSERT INTO customers(id,site,name,phone,email,address,note,source,created_at) VALUES(?,?,?,?,?,'',?,?,?)").bind(c.id, site, c.name, c.phone, c.email, c.note, c.source, at).run(); }
       await db.prepare("UPDATE enquiries SET customer=? WHERE id=? AND site=?").bind(c.id, e.id, site).run();
       return json({ ok: true, customer: c });
     }

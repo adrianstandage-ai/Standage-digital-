@@ -185,3 +185,8 @@ test("the morning tidy-up only takes what's past its time", async () => {
   [["a", 1, "sent"], ["b", 3, "sent"], ["c", 3, "yes"], ["e", 8, "yes"]].forEach(([id, y, s], i) => { db.prepare("INSERT INTO quotes(id,site,customer,no,lines,total,status,day,until,token,created_at) VALUES(?,'other','x',?,'[]',1,?,?,?,?,'')").run(id, 900 + i, s, d(y), d(y), "t" + id); db.prepare("INSERT INTO invoices(id,site,customer,no,bill_to,lines,total,supplied,day,due,token,created_at) VALUES(?,'other','x',?,'{}','[]',1,'',?,'',?,'')").run(id, 900 + i, d(y), "t" + id); });
   const had = db.prepare("SELECT COUNT(*) n FROM enquiries").get().n; await worker.scheduled({}, env); assert.equal(left("quotes"), "a,c"); assert.equal(left("invoices"), "a,b,c"); assert.equal(db.prepare("SELECT COUNT(*) n FROM enquiries").get().n, had);
 });
+test("someone from the free draft form keeps their business name when they become a customer", async () => {
+  await ask("lark", { name: "Bea", phone: "07700900222", message: "Business: Bea's Bakes\nWants: a website" }, { ip: "8.77" });
+  const e = (await call("/api/me", { cookie: ann })).json.enquiries.find(x => x.name === "Bea"), c = (await crm(ann, "customer.from", { id: e.id })).json.customer;
+  assert.equal(c.note, "Business: Bea's Bakes");
+});
