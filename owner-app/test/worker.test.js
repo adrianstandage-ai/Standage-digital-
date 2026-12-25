@@ -152,7 +152,8 @@ test("crm: an enquiry becomes a customer once, and a quote answered on the custo
   await crm(ann, "quote.sent", { id: q1.id }); const at = "/d/" + q1.token, peek = await call(at, { headers: { "user-agent": "WhatsApp/2" } }), seen = () => db.prepare("SELECT seen_at FROM quotes WHERE id=?").get(q1.id).seen_at;
   assert.match(peek.text, /£116/); assert.match(peek.headers.get("content-security-policy"), /frame-ancestors 'none'/); assert.equal(seen(), null); await call(at, { cookie: ann }); assert.equal(seen(), null); await call(at); assert.ok(seen());
   assert.ok(!/900111|Low Road/.test(peek.text)); assert.equal((await call("/d/" + "0".repeat(32))).status, 404); assert.equal((await call(at, { method: "POST", body: "", headers: { origin: "https://evil.test" } })).status, 403);
-  mails.length = 0; for (let i = 0; i < 2; i++) assert.equal((await call(at, { method: "POST", body: "", headers: { origin: APP } })).status, 303);
+  mails.length = 0; const yes = saw => call(at, { method: "POST", body: "saw=" + saw, headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" } });
+  await yes(99); assert.equal(mails.length, 0); for (let i = 0; i < 2; i++) assert.equal((await yes(116)).status, 303);      // a price they haven't seen can't be agreed
   assert.equal(mails.length, 1); assert.match(mails[0], /Priya said yes to £116/); const a = (await call("/api/crm", { cookie: ann })).json; assert.equal(a.quotes[0].status, "yes"); assert.equal(a.jobs.length, 1); assert.equal(a.jobs[0].amount, 116); assert.equal(a.jobs[0].day, "");
   assert.equal((await call("/api/me", { cookie: ann })).json.enquiries.find(x => x.id === e.id).status, "won"); assert.match((await call(at)).text, /You said yes/); assert.equal((await crm(ann, "quote.save", { id: q1.id, lines: [{ what: "a", price: 1 }] })).status, 409); assert.match((await call("/api/alert", { cookie: ann })).json.title, /said yes/);
 });
@@ -172,4 +173,9 @@ test("crm: invoices need the owner's details, run in order, can't charge a job t
 test("crm: forgetting a customer keeps only the invoices; what customers type can't run as code", async () => {
   const x = (await crm(ann, "customer.save", { item: { name: "<img src=x onerror=alert(1)>" } })).json.customer, q = (await crm(ann, "quote.save", { customer: x.id, note: "<script>1</script>", lines: [{ what: "<b>hi</b>", price: 5 }] })).json.quote, page = (await call("/d/" + q.token)).text; assert.ok(!/<img|<script>1|<b>hi/.test(page));
   await crm(ann, "customer.forget", { id: cust.id }); const a = (await call("/api/crm", { cookie: ann })).json; assert.ok(!a.customers.some(c => c.id === cust.id)); assert.ok(!a.jobs.some(c => c.customer === cust.id)); assert.equal(a.invoices.length, 2); assert.equal((await call("/d/" + q1.token)).status, 404); assert.ok(!(await call("/api/me", { cookie: ann })).json.enquiries.some(e => e.name === "Priya N"));
+});
+
+test("pages with a button never hide where it was pressed, or the browser sends \"null\" and we refuse it", async () => {
+  mails.length = 0; await call("/api/login", { body: { email: "ann@x.com" }, ip: "9.9.9.9" }); const t = mails[0].match(/verify\?t=(\w+)/)[1]; assert.equal((await call("/api/verify?t=" + t)).headers.get("referrer-policy"), "same-origin");
+  assert.equal((await call("/d/" + "0".repeat(32))).headers.get("referrer-policy"), "same-origin");
 });
