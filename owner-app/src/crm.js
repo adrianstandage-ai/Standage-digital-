@@ -1,7 +1,7 @@
 /* Customers, diary, quotes and invoices. Only the site's own owner gets in: Adrian's support login can't.
    `site` comes from the login. Every read and write names it, so one client can never reach another's records. */
 import { json, fail, hex, str, num, parse, body, isEmail, londonDay } from "./util.js";
-import { mail, owners } from "./notify.js";
+import { mail, owners, reaches } from "./notify.js";
 import { nextDay, plus } from "../public/forecast.js";
 const ID = /^[a-f0-9]{16}$/, DAY = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, real = d => DAY.test(d || "") && new Date(d + "T12:00:00Z").toISOString().slice(0, 10) === d;
 const pounds = v => Math.round(num(v, 0, 999999) * 100) / 100, REPEATS = ["", "week", "fortnight", "month"], HOW = ["bank", "cash", "card", "other"];
@@ -11,21 +11,21 @@ function lines(v) {
   const out = (Array.isArray(v) ? v : []).slice(0, 40).map(l => ({ what: str(l?.what, 160), qty: Math.round(num(l?.qty ?? 1, 0, 9999) * 100) / 100, price: pounds(l?.price) })).filter(l => l.what && l.qty > 0);
   return { lines: out, total: Math.round(out.reduce((t, l) => t + Math.round(l.qty * l.price * 100), 0)) / 100 };
 }
-const BUSINESS = { legal: "", address: "", bank: "", sort: "", account: "", days: 7, vat: "", company: "" };
+export const BUSINESS = { legal: "", address: "", bank: "", sort: "", account: "", days: 7, vat: "", company: "" };
 function business(v) {
   return { legal: str(v?.legal, 120), address: str(v?.address, 300), bank: str(v?.bank, 80), sort: str(v?.sort, 12).replace(/\D/g, "").slice(0, 6).replace(/(\d\d)(?=\d)/g, "$1-"), account: str(v?.account, 20).replace(/\D/g, "").slice(0, 8), days: Math.round(num(v?.days ?? 7, 0, 60)), vat: str(v?.vat, 20), company: str(v?.company, 20) };
 }
 export const ready = b => !!(b.legal && b.address && b.bank && b.sort.length === 8 && b.account.length === 8);
 export const loadBusiness = async (env, site) => ({ ...BUSINESS, ...parse((await env.DB.prepare("SELECT json FROM business WHERE site=?").bind(site).first())?.json, {}) });
 
-const Q = "id,customer,no,lines,total,note,status,day,sent_day,until,decided_day,decided_by,seen_at,token", J = "id,customer,quote,title,day,time,amount,note,repeat,status,invoice", N = "id,customer,no,bill_to,lines,total,note,supplied,day,due,sent_day,paid_day,how,off_day,seen_at,token", C = "id,name,phone,email,address,note,source,created_at";
+const Q = "id,customer,no,lines,total,note,status,day,sent_day,until,decided_day,decided_by,seen_at,token", J = "id,customer,quote,title,day,time,amount,note,repeat,status,invoice", N = "id,customer,no,bill_to,lines,total,note,supplied,day,due,sent_day,paid_day,how,off_day,seen_at,token,plan", P = "id,customer,quote,what,amount,next,auto,off_day", C = "id,name,phone,email,address,note,source,created_at";
 const open = r => ({ ...r, ...(r.lines ? { lines: parse(r.lines, []) } : {}), ...(r.bill_to ? { bill_to: parse(r.bill_to, {}) } : {}) });
 
 export async function everything(env, site) {
   const old = plus(londonDay(), -1100), q = (cols, t, extra) => env.DB.prepare(`SELECT ${cols} FROM ${t} WHERE site=? ${extra}`).bind(site);
-  const [c, qu, j, n, e] = (await env.DB.batch([q(C, "customers", "ORDER BY name COLLATE NOCASE LIMIT 5000"), q(Q, "quotes", "ORDER BY no DESC LIMIT 2000"),
-    env.DB.prepare(`SELECT ${J} FROM jobs WHERE site=? AND (day='' OR day>=?) ORDER BY day,time LIMIT 6000`).bind(site, old), q(N, "invoices", "ORDER BY no DESC LIMIT 5000"), q("id,customer", "enquiries", "AND customer IS NOT NULL")])).map(r => r.results);
-  return { customers: c, quotes: qu.map(open), jobs: j, invoices: n.map(open), links: Object.fromEntries(e.map(x => [x.id, x.customer])), business: await loadBusiness(env, site) };
+  const [c, qu, j, n, e, p] = (await env.DB.batch([q(C, "customers", "ORDER BY name COLLATE NOCASE LIMIT 5000"), q(Q, "quotes", "ORDER BY no DESC LIMIT 2000"),
+    env.DB.prepare(`SELECT ${J} FROM jobs WHERE site=? AND (day='' OR day>=?) ORDER BY day,time LIMIT 6000`).bind(site, old), q(N, "invoices", "ORDER BY no DESC LIMIT 5000"), q("id,customer", "enquiries", "AND customer IS NOT NULL"), q(P, "plans", "ORDER BY next LIMIT 2000")])).map(r => r.results);
+  return { customers: c, quotes: qu.map(open), jobs: j, invoices: n.map(open), plans: p, emails: reaches(env), links: Object.fromEntries(e.map(x => [x.id, x.customer])), business: await loadBusiness(env, site) };
 }
 
 /* A quote is agreed, by the customer on their page or by the owner. It becomes a job to book in, and its enquiry counts as won. */
@@ -73,7 +73,7 @@ export async function handleCrm(request, env, site, email) {
     }
     case "customer.forget": {             // invoices stay, because tax records have to
       if (!(await one("customers", "id"))) return fail("id", 404);
-      await db.batch([db.prepare("DELETE FROM customers WHERE id=? AND site=?").bind(id, site), db.prepare("DELETE FROM quotes WHERE customer=? AND site=?").bind(id, site), db.prepare("DELETE FROM jobs WHERE customer=? AND site=?").bind(id, site), db.prepare("DELETE FROM enquiries WHERE customer=? AND site=?").bind(id, site)]);
+      await db.batch([db.prepare("DELETE FROM customers WHERE id=? AND site=?").bind(id, site), db.prepare("DELETE FROM quotes WHERE customer=? AND site=?").bind(id, site), db.prepare("DELETE FROM plans WHERE customer=? AND site=?").bind(id, site), db.prepare("DELETE FROM jobs WHERE customer=? AND site=?").bind(id, site), db.prepare("DELETE FROM enquiries WHERE customer=? AND site=?").bind(id, site)]);
       return json({ ok: true });
     }
     case "quote.save": {
@@ -129,6 +129,20 @@ export async function handleCrm(request, env, site, email) {
       const r = await db.prepare("UPDATE invoices SET off_day=? WHERE id=? AND site=? AND off_day IS NULL AND paid_day IS NULL RETURNING id").bind(day, id, site).first(); if (!r) return fail("closed", 409);
       await db.prepare("UPDATE jobs SET invoice=NULL WHERE invoice=? AND site=?").bind(id, site).run(); return back("invoice", "invoices", N, id);
     }
+    case "plan.save": {                   // a monthly invoice that raises itself. auto only if it can really reach them
+      const i = d.item || {}, x = { what: str(i.what, 120), amount: pounds(i.amount), next: real(i.next) ? i.next : "" }, was = id ? await one("plans", "id,customer,next,off_day") : null;
+      if (id && (!was || was.off_day)) return fail("closed", 409);
+      if (!x.what) return fail("what"); if (!x.amount) return fail("amount"); if (!x.next || (x.next <= day && x.next !== was?.next) || x.next > plus(day, 400)) return fail("next");
+      if (was && x.next !== was.next && await db.prepare("SELECT 1 AS n FROM invoices WHERE plan=? AND site=? AND substr(supplied,1,7)=?").bind(id, site, x.next.slice(0, 7)).first()) return fail("billed", 409);      // that month already has its invoice
+      const c = was ? await one("customers", C, was.customer) : customer; if (!c) return fail("customer"); if (!ready(await loadBusiness(env, site))) return fail("business", 409);
+      const auto = i.auto && reaches(env) && isEmail(c.email) ? 1 : 0;
+      if (was) { await db.prepare("UPDATE plans SET what=?,amount=?,start=CASE WHEN next=? THEN start ELSE ? END,next=?,auto=? WHERE id=? AND site=? AND off_day IS NULL").bind(x.what, x.amount, x.next, x.next, x.next, auto, id, site).run(); return back("plan", "plans", P, id); }
+      if (await full("plans", 2000)) return fail("full", 409);
+      const quote = ID.test(d.quote || "") && (await db.prepare("SELECT id FROM quotes WHERE id=? AND site=? AND customer=? AND status='yes'").bind(d.quote, site, c.id).first()) ? d.quote : null, n = hex(8);
+      const r = await db.prepare("INSERT OR IGNORE INTO plans(id,site,customer,quote,what,amount,start,next,auto,created_at) VALUES(?,?,?,?,?,?,?,?,?,?) RETURNING id").bind(n, site, c.id, quote, x.what, x.amount, x.next, x.next, auto, at).first();
+      return r ? back("plan", "plans", P, n) : fail("closed", 409);
+    }
+    case "plan.stop": { const r = await db.prepare("UPDATE plans SET off_day=? WHERE id=? AND site=? AND off_day IS NULL RETURNING id").bind(day, id, site).first(); return r ? back("plan", "plans", P, id) : fail("closed", 409); }
     case "business.save": {
       const b = business(d.item), was = await loadBusiness(env, site); await db.prepare("INSERT INTO business(site,json,updated_at,updated_by) VALUES(?,?,?,?) ON CONFLICT(site) DO UPDATE SET json=excluded.json,updated_at=excluded.updated_at,updated_by=excluded.updated_by").bind(site, JSON.stringify(b), at, email).run();
       if (was.account && (was.sort !== b.sort || was.account !== b.account || was.bank !== b.bank)) {      // so nobody can quietly send customers' money somewhere else

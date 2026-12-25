@@ -46,15 +46,19 @@ export async function report(env, site, month) {
   return { month, name: monthName(month), partial, length: len, upTo, cur, last: start <= before + "-01" ? { name: monthName(before), visits: last.visits, enquiries: last.enquiries, won: last.won, value: last.value, replyMins: last.replyMins } : null, months, tip: tip(cur) };
 }
 export async function emailReports(env) {
-  const month = prevMonth(londonDay().slice(0, 7)), { results } = await env.DB.prepare("SELECT slug,name FROM sites").all();
+  // A few sites a visit, one try a day each. 'sent' is only written once it went, so a visit that's cut short is picked up the next morning.
+  const day = londonDay(), month = prevMonth(day.slice(0, 7)), { results } = await env.DB.prepare("SELECT s.slug,s.name FROM sites s LEFT JOIN meta m ON m.key='report:'||s.slug||':'||? WHERE m.value IS NULL OR (m.value LIKE 'try:%' AND m.value<?) ORDER BY m.value IS NOT NULL,s.slug LIMIT 5").bind(month, "try:" + day).all();
   for (const s of results) {
     const key = `report:${s.slug}:${month}`;
-    if (!(await env.DB.prepare("INSERT OR IGNORE INTO meta(key,value) VALUES(?,'sent') RETURNING key").bind(key).first())) continue;   // never twice
+    if (!(await env.DB.prepare("INSERT INTO meta(key,value) VALUES(?1,?2) ON CONFLICT(key) DO UPDATE SET value=?2 WHERE value LIKE 'try:%' AND value<?2 RETURNING key").bind(key, "try:" + day).first())) continue;   // never twice
     const { cur: c, name, tip: t } = await report(env, s.slug, month);
-    if (!c.visits && !c.enquiries) continue;
+    const done = () => env.DB.prepare("UPDATE meta SET value='sent' WHERE key=?").bind(key).run();
+    if (!c.visits && !c.enquiries) { await done(); continue; }
+    let went = false;
     const lines = [[c.visits, "visits to your website"], [c.enquiries, "people got in touch"], ...(c.won ? [[money(c.value), `of work won from ${c.won} of them`]] : [])];
     const link = `${env.APP_URL}/#report/${month}`;
-    for (const to of await owners(env, s.slug)) await mail(env, to, `${name}: how your website did`, lines.map(l => l.join(" ")).join("\n") + `\n\n${t.text}\n\n${link}`,
-      `<p style="font-size:26px;font-weight:800;margin:0 0 18px">${esc(s.name)} in ${name}</p>${lines.map(([n, l]) => `<p style="margin:0 0 14px"><b style="font-size:46px;line-height:1">${n}</b><br>${esc(l)}</p>`).join("")}<p>${esc(t.text)}</p>${button(link, "Open the full report")}`);
+    for (const to of await owners(env, s.slug)) went = await mail(env, to, `${name}: how your website did`, lines.map(l => l.join(" ")).join("\n") + `\n\n${t.text}\n\n${link}`,
+      `<p style="font-size:26px;font-weight:800;margin:0 0 18px">${esc(s.name)} in ${name}</p>${lines.map(([n, l]) => `<p style="margin:0 0 14px"><b style="font-size:46px;line-height:1">${n}</b><br>${esc(l)}</p>`).join("")}<p>${esc(t.text)}</p>${button(link, "Open the full report")}`).catch(e => { console.error("report email", String(e)); return false; }) || went;
+    if (went) await done();
   }
 }
