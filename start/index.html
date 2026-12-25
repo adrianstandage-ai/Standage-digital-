@@ -18,8 +18,8 @@
 .fm{min-height:100vh}.fw{max-width:660px;margin:0 auto;padding:14px 20px 130px}
 .fw section{padding:0}.fw h1{font-size:clamp(2.4rem,10.4vw,3.6rem)}.fw .lead{margin-top:12px}
 .fw h1:focus,.fw h2:focus{outline:0}
-.bar{position:sticky;top:58px;z-index:6;height:7px;background:#0a1f4418}.bar i{display:block;height:100%;width:33.4%;background:#DDB44A;transition:width .3s}
-.pv{position:sticky;top:72px;z-index:5;height:172px;border-radius:22px;overflow:hidden;background:var(--b,#fff);color:var(--i,#16181d);display:grid;grid-template-columns:1.25fr 1fr;box-shadow:0 0 0 1px #0a1f441a,0 0 0 11px #F6F2E8,0 24px 34px -16px #0a1f4466;margin-bottom:26px;transition:background .4s,color .4s}
+.bar{position:sticky;top:68px;z-index:6;height:7px;background:#0a1f4418}.bar i{display:block;height:100%;width:33.4%;background:#DDB44A;transition:width .3s}
+.pv{position:sticky;top:84px;z-index:5;height:172px;border-radius:22px;overflow:hidden;background:var(--b,#fff);color:var(--i,#16181d);display:grid;grid-template-columns:1.25fr 1fr;box-shadow:0 0 0 1px #0a1f441a,0 0 0 11px #F6F2E8,0 24px 34px -16px #0a1f4466;margin-bottom:26px;transition:background .4s,color .4s}
 .pv img{width:100%;height:100%;object-fit:cover;order:2;min-height:0}.pv>div{padding:16px 8px 14px 18px;display:grid;align-content:center;justify-items:start;gap:7px;min-width:0}
 .pv b{font:700 1.45rem/1.02 var(--body);letter-spacing:-.03em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:2px}.pv p{font-size:.95rem;line-height:1.25;opacity:.85}.pv span{background:var(--a,#0A1F44);color:var(--ai,#fff);font-weight:700;font-size:.92rem;line-height:1;padding:11px 15px;border-radius:99px;transition:background .4s}
 .v-bold b,.t-bold{font-family:var(--display)!important;font-weight:800!important;text-transform:uppercase;letter-spacing:-.04em!important}.v-bold span{border-radius:3px}.v-bold img{clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
@@ -204,38 +204,6 @@ fetch(f.action,{method:"POST",headers:{"Accept":"application/json"},body:new For
 next.disabled=false;next.textContent="Try again";err.innerHTML='That didn\'t send, but your answers are safe. <a href="'+wa+'">Send it on WhatsApp instead</a>.'})};
 function fin(){sent=true;forget();f.style.display="none";$("nav").style.display="none";document.querySelector(".bar").style.display="none";$("pv").hidden=true;$("done").style.display="block";$("stepLabel").textContent="Done";window.scrollTo(0,0);var h=$("done").querySelector("h2");h.tabIndex=-1;h.focus()}
 history.replaceState({s:0},"");show(0)})();
-</script>
-<script>
-(function(){
-var shown=false,f=document.getElementById("f"),steps=[].slice.call(document.querySelectorAll(".step")),i=0,
-next=document.getElementById("next"),back=document.getElementById("back"),err=document.getElementById("err");
-// carry over the name and trade typed on the home page
-try{var pq=new URLSearchParams(location.search);[["business","Business"],["trade","Trade"]].forEach(function(k){var v=pq.get(k[0]),el=f.elements[k[1]];if(v&&el&&!el.value)el.value=v.slice(0,60)})}catch(e){}
-function show(n){i=n;steps.forEach(function(s,k){s.classList.toggle("on",k===n)});
-document.getElementById("bar").style.width=((n+1)*25)+"%";document.getElementById("stepLabel").textContent="Step "+(n+1)+" of 4";
-back.style.visibility=n?"visible":"hidden";next.textContent=n===3?"Send it":"Next";window.scrollTo(0,0);document.getElementById("pv").hidden=n>1;var h=steps[n].querySelector("h1,h2");if(shown)h.focus({preventScroll:true});shown=true}
-f.addEventListener("change",function(e){if(e.target.name==="Colours"){var c=f.querySelectorAll('[name=Colours]:checked');if(c.length>2)e.target.checked=false}});
-back.onclick=function(){show(i-1)};
-function summary(){var o=[],fd=new FormData(f),m={};fd.forEach(function(v,k){if(!v||k[0]==="_")return;m[k]=m[k]?m[k]+", "+v:v});
-for(var k in m)o.push(k+": "+m[k]);return o.join("\n")}
-function toast(t){var e=document.getElementById("e1");e.textContent=t}
-next.onclick=function(){err.textContent="";toast("");
-if(i===0&&!f.elements.Business.value.trim()){f.elements.Business.focus();toast("Add your business name first.");return}
-if(i<3){show(i+1);return}
-var n=f.elements.name.value.trim(),b=f.elements.Business.value.trim(),p=f.elements.Phone.value.trim(),e=f.elements.email.value.trim();
-if(!n||!b){err.textContent="Please add your name and business name.";return}
-if(!p&&!e){err.textContent="Please add a mobile number or an email so I can reply.";return}
-if(!document.getElementById("ok").checked){err.textContent="Please tick the box so I can contact you.";return}
-if(f.elements._honey.value)return;
-next.disabled=true;next.textContent="Sending…";
-var wa="https://wa.me/447751435993?text="+encodeURIComponent("Hi Adrian, I've just filled in the free draft form.\n\n"+summary());
-document.getElementById("wa").href=wa;
-fetch(f.action,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){fin()}).catch(function(){
-next.disabled=false;next.textContent="Send it";
-err.innerHTML='That didn\'t send. Please tap here to send it by <a href="'+wa+'">WhatsApp</a> instead.'});
-function fin(){f.style.display="none";document.getElementById("nav").style.display="none";document.querySelector(".bar").style.display="none";document.getElementById("pv").hidden=true;document.getElementById("done").style.display="block";document.getElementById("stepLabel").textContent="Done";window.scrollTo(0,0)}
-};
-})();
 
 /* live preview: the visitor's name, trade, style and colours */
 (function(){var f=document.getElementById("f"),p=document.getElementById("pv"),n=p.querySelector("b"),t=p.querySelector("p"),im=p.querySelector("img"),bt=p.querySelector("span");
