@@ -23,10 +23,10 @@ fetch(root.dataset.list||root.dataset.json||'reviews.json',{cache:'no-store'}).t
 }).catch(function(){});
 var f=el('form','rvw-form');f.setAttribute('novalidate','');
 f.innerHTML='<h3>Leave a review</h3>'+
-'<div style="font-weight:700">How did we do?</div><div class="rvw-pick" role="radiogroup" aria-label="Your rating"></div>'+
+'<div style="font-weight:700">How did I do?</div><div class="rvw-pick" role="radiogroup" aria-label="Your rating"></div>'+
 '<label>Your name<input type="text" name="name" autocomplete="name" required></label>'+
 '<label>Your business or area (optional)<input type="text" name="role"></label>'+
-'<label>Your review<textarea name="text" required placeholder="What was it like working with us?"></textarea></label>'+
+'<label>Your review<textarea name="text" required placeholder="What was it like working with me?"></textarea></label>'+
 '<label class="rvw-ok"><input type="checkbox" name="ok"><span>I’m happy for this review, with my name, to be shown on the website.</span></label>'+
 '<input class="rvw-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">'+
 '<button class="btn" type="submit">Send my review</button><div class="rvw-msg" role="status"></div>'+
@@ -52,7 +52,7 @@ f.onsubmit=function(e){e.preventDefault();var d=f.elements;msg.className='rvw-ms
  send.then(function(o){var m=String((o.j&&o.j.message)||'');var act=/activat/i.test(m);
   if(!(o.ok&&o.j&&String(o.j.success)!=='false')&&!act)throw 0;
   var t=el('div','rvw-thanks');t.appendChild(el('b',null,'Thank you!'));
-  t.appendChild(el('span',null,act?'Thanks, we have your review. To be sure it reaches us, please also send it by WhatsApp.':'Your review has been sent. It will appear on the site once we have read it.'));
+  t.appendChild(el('span',null,act?'Thanks. To be sure your review reaches me, please also send it by WhatsApp.':'Your review has been sent. It will appear on the site once I have read it.'));
   if(act)t.appendChild(wa(d,rt.value));
   f.replaceWith(t)})
  .catch(function(){btn.disabled=false;msg.className='rvw-msg err';msg.textContent='Sorry, that didn\u2019t send. You can send it by WhatsApp instead:';if(!msg.nextSibling||!msg.nextSibling.classList||!msg.nextSibling.classList.contains('btn'))msg.after(wa(d,rt.value))})};
