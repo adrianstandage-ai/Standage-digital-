@@ -1,11 +1,13 @@
 /* Owner app: one private app for every client website we look after.
    /            the app (public/)            /p/<site>/...  what the client's website reads and sends
    /api/...     the logged-in owner          /m/<id>        photos and videos
+   /d/<key>     a quote or invoice, for the customer
    Bindings: DB (D1), MEDIA (R2), ASSETS. Vars: APP_URL, MAIL_MODE, MAIL_FROM. Secrets: RESEND_API_KEY, SALT. */
 import { json, fail, londonDay } from "./util.js";
 import { handleAuth, session } from "./auth.js";
 import { handlePublic } from "./public.js";
 import { handleOwner } from "./owner.js";
+import { handleDoc } from "./doc.js";
 import { emailReports } from "./report.js";
 import { push } from "./notify.js";
 
@@ -29,6 +31,7 @@ export default {
     const url = new URL(request.url), p = url.pathname;
     try {
       if (p.startsWith("/p/")) return (await handlePublic(request, env, url, ctx)) || fail("not-found", 404);
+      if (p.startsWith("/d/")) return await handleDoc(request, env, url, ctx);
       const m = p.match(/^\/m\/([a-f0-9]{16})$/);
       if (m && request.method === "GET") return await media(request, env, m[1]);
       if (p.startsWith("/api/")) {
@@ -47,7 +50,8 @@ export default {
     await env.DB.batch([
       env.DB.prepare("DELETE FROM limits WHERE expires<?").bind(now), env.DB.prepare("DELETE FROM logins WHERE expires<?").bind(now),
       env.DB.prepare("DELETE FROM sessions WHERE expires<?").bind(now),
-      env.DB.prepare("DELETE FROM enquiries WHERE day<?").bind(old)          // customers' details are not kept longer than two years
+      env.DB.prepare("DELETE FROM enquiries WHERE day<?").bind(old),         // customers' details are not kept longer than two years
+      env.DB.prepare("DELETE FROM quotes WHERE day<? AND status<>'yes'").bind(old), env.DB.prepare("DELETE FROM invoices WHERE day<?").bind(londonDay(Date.now() - 2557 * 864e5))      // seven years covers tax records
     ]);
     const { results } = await env.DB.prepare("SELECT DISTINCT site FROM enquiries WHERE status='new' AND created_at<?").bind(new Date(Date.now() - 12 * 36e5).toISOString()).all();
     for (const r of results) await push(env, r.site);

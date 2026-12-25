@@ -1,5 +1,5 @@
 // node --test     Runs the real server code against a real SQLite database in memory.
-import { test, before } from "node:test"; import assert from "node:assert/strict"; import { DatabaseSync } from "node:sqlite"; import { readFileSync } from "node:fs";
+import { test, before } from "node:test"; import assert from "node:assert/strict"; import { DatabaseSync } from "node:sqlite"; import { readFileSync, readdirSync } from "node:fs";
 import { d1 } from "../demo/d1.js"; import worker from "../src/worker.js"; import { report } from "../src/report.js"; import { londonDay } from "../src/util.js";
 const APP = "https://app.test", SITE = "https://lark.test", env = { APP_URL: APP, MAIL_MODE: "log" }, mails = [], jobs = [], files = new Map();
 const ctx = { waitUntil: p => jobs.push(p) }, log = console.log;
@@ -13,7 +13,7 @@ const ask = (site, body, o = {}) => call(`/p/${site}/enquiry`, { body, headers: 
 async function login(email, ip) { mails.length = 0; await call("/api/login", { body: { email }, ip }); const code = mails[0].match(/(\d{8}) is your/)[1]; const r = await call("/api/code", { body: { email, code }, ip }); assert.equal(r.status, 200); return r.headers.get("set-cookie").split(";")[0]; }
 let db, ann, bob, ade;
 before(async () => {
-  db = new DatabaseSync(":memory:"); db.exec(readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8"));
+  db = new DatabaseSync(":memory:"); for (const f of readdirSync(new URL("../migrations/", import.meta.url)).sort()) db.exec(readFileSync(new URL("../migrations/" + f, import.meta.url), "utf8"));
   env.DB = d1((s, a) => { if (/^(BEGIN|COMMIT|ROLLBACK)/.test(s)) { db.exec(s); return []; } return db.prepare(s).all(...a); });
   env.MEDIA = { put: async (k, b, o) => files.set(k, { b: new Uint8Array(await new Response(b).arrayBuffer()), o }), delete: async k => files.delete(k), head: async k => files.has(k) ? { size: files.get(k).b.length } : null, get: async (k, o) => { const f = files.get(k); return f ? { size: f.b.length, body: o?.range ? f.b.slice(o.range.offset, o.range.offset + o.range.length) : f.b } : null; } };
   for (const s of ["lark", "other"]) db.prepare("INSERT INTO sites(slug,name,url,origins,created_at) VALUES(?,?,?,?,?)").run(s, s, SITE, JSON.stringify([SITE]), "2026-01-01");
@@ -110,3 +110,42 @@ test("the morning job sends one report a month, never two", async () => {
     await worker.scheduled({}, env); await worker.scheduled({}, env); assert.equal(mails.length, 1); assert.match(mails[0], /August: how your website did[\s\S]*40 visits/); } finally { Date.now = real; }
 });
 test("logging out ends the session", async () => { const c = await login("bob@x.com", "9.9"); await call("/api/logout", { cookie: c, body: {} }); assert.equal((await call("/api/me", { cookie: c })).status, 401); });
+
+const crm = (cookie, op, d = {}, o = {}) => call("/api/crm", { cookie, body: { op, ...d }, ...o }), WAITING = { legal: "Ann Lark", address: "1 High Street", bank: "Ann Lark", sort: "112233", account: "12345678", days: 7 };
+let cust, q1;
+test("crm: off unless switched on, never for the support login, never another site's records", async () => {
+  assert.equal((await call("/api/crm", { cookie: ann })).status, 403); db.exec("UPDATE sites SET crm=1");
+  assert.equal((await call("/api/crm")).status, 401); assert.equal((await call("/api/crm", { cookie: ade, site: "lark" })).status, 403); assert.equal((await crm(ade, "customer.save", { item: { name: "X" } }, { site: "lark" })).status, 403);
+  assert.equal((await call("/api/me", { cookie: ann })).json.site.crm, true); assert.equal((await call("/api/me", { cookie: ade, site: "lark" })).json.site.crm, false);
+  cust = (await crm(ann, "customer.save", { item: { name: "Priya", phone: "07700 900111", address: "2 Low Road" } })).json.customer; q1 = (await crm(ann, "quote.save", { customer: cust.id, lines: [{ what: "Deep clean", qty: 2, price: 45.5 }, { what: "Oven", price: 25 }] })).json.quote;
+  assert.equal(q1.total, 116); assert.equal(q1.no, 1); assert.equal(q1.lines.length, 2);
+  for (const [op, d] of [["customer.save", { id: cust.id, item: { name: "Stolen" } }], ["customer.forget", { id: cust.id }], ["quote.save", { customer: cust.id, lines: [{ what: "a", price: 1 }] }], ["quote.save", { id: q1.id, lines: [{ what: "a", price: 1 }] }], ["quote.sent", { id: q1.id }], ["quote.answer", { id: q1.id, yes: true }], ["quote.delete", { id: q1.id }], ["job.save", { customer: cust.id, item: { title: "a" } }], ["invoice.make", { customer: cust.id, paid: true, lines: [{ what: "a", price: 1 }] }]]) assert.ok((await crm(bob, op, d)).status >= 400, op);
+  const b = (await call("/api/crm", { cookie: bob })).json; assert.deepEqual([b.customers, b.quotes, b.jobs, b.invoices].map(x => x.length), [0, 0, 0, 0]);
+});
+test("crm: an enquiry becomes a customer once, and a quote answered on the customer's page becomes a job", async () => {
+  await ask("lark", { name: "Priya N", phone: "+447700900111", message: "again" }, { ip: "8.1" }); const e = (await call("/api/me", { cookie: ann })).json.enquiries.find(x => x.name === "Priya N");
+  assert.equal((await crm(ann, "customer.from", { id: e.id })).json.customer.id, cust.id); assert.equal((await crm(bob, "customer.from", { id: e.id })).status, 404);
+  await crm(ann, "quote.sent", { id: q1.id }); const at = "/d/" + q1.token, peek = await call(at, { headers: { "user-agent": "WhatsApp/2" } }), seen = () => db.prepare("SELECT seen_at FROM quotes WHERE id=?").get(q1.id).seen_at;
+  assert.match(peek.text, /£116/); assert.match(peek.headers.get("content-security-policy"), /frame-ancestors 'none'/); assert.equal(seen(), null); await call(at, { cookie: ann }); assert.equal(seen(), null); await call(at); assert.ok(seen());
+  assert.ok(!/900111|Low Road/.test(peek.text)); assert.equal((await call("/d/" + "0".repeat(32))).status, 404); assert.equal((await call(at, { method: "POST", body: "", headers: { origin: "https://evil.test" } })).status, 403);
+  mails.length = 0; for (let i = 0; i < 2; i++) assert.equal((await call(at, { method: "POST", body: "", headers: { origin: APP } })).status, 303);
+  assert.equal(mails.length, 1); assert.match(mails[0], /Priya said yes to £116/); const a = (await call("/api/crm", { cookie: ann })).json; assert.equal(a.quotes[0].status, "yes"); assert.equal(a.jobs.length, 1); assert.equal(a.jobs[0].amount, 116); assert.equal(a.jobs[0].day, "");
+  assert.equal((await call("/api/me", { cookie: ann })).json.enquiries.find(x => x.id === e.id).status, "won"); assert.match((await call(at)).text, /You said yes/); assert.equal((await crm(ann, "quote.save", { id: q1.id, lines: [{ what: "a", price: 1 }] })).status, 409); assert.match((await call("/api/alert", { cookie: ann })).json.title, /said yes/);
+});
+test("crm: repeat jobs book the next visit once, undo takes it back", async () => {
+  const today = londonDay(), j = (await crm(ann, "job.save", { customer: cust.id, item: { title: "Weekly", day: today, time: "09:30", amount: 48, repeat: "week" } })).json.job;
+  await crm(ann, "job.done", { id: j.id, done: true }); let l = (await crm(ann, "job.done", { id: j.id, done: true })).json.jobs.filter(x => x.title === "Weekly"); assert.equal(l.length, 2); assert.equal(l[1].time, "09:30"); assert.ok(l[1].day > today);
+  l = (await crm(ann, "job.done", { id: j.id, done: false })).json.jobs.filter(x => x.title === "Weekly"); assert.equal(l.length, 1); assert.equal(l[0].status, "booked");
+});
+test("crm: invoices need the owner's details, run in order, can't charge a job twice, and are cancelled, never deleted", async () => {
+  const lines = [{ what: "Weekly", price: 48 }], j = (await crm(ann, "job.save", { customer: cust.id, item: { title: "One", day: londonDay(), amount: 48 } })).json.job;
+  assert.equal((await crm(ann, "invoice.make", { customer: cust.id, lines })).json.error, "business"); const b = (await crm(ann, "business.save", { item: WAITING })).json.business; assert.equal(b.sort, "11-22-33");
+  const i = (await crm(ann, "invoice.make", { customer: cust.id, lines, jobs: [j.id] })).json.invoice; assert.equal(i.no, 1001); assert.equal(i.bill_to.address, "2 Low Road"); assert.equal((await crm(ann, "invoice.make", { customer: cust.id, lines, jobs: [j.id] })).json.error, "invoiced");
+  const page = (await call("/d/" + i.token)).text; for (const t of ["11-22-33", "12345678", "1 High Street", "2 Low Road", "1001", "£48"]) assert.ok(page.includes(t), t);
+  assert.equal((await crm(ann, "invoice.cancel", { id: i.id })).json.invoice.off_day, londonDay()); assert.match((await call("/d/" + i.token)).text, /nothing to pay/); assert.equal((await crm(ann, "invoice.paid", { id: i.id, paid: true })).status, 409);
+  const k = (await crm(ann, "invoice.make", { customer: cust.id, lines, jobs: [j.id], paid: true, how: "cash" })).json.invoice; assert.equal(k.no, 1002); assert.equal(k.paid_day, londonDay()); assert.match((await call("/d/" + k.token)).text, /Receipt/); assert.equal((await crm(bob, "invoice.paid", { id: k.id, paid: false })).status, 409);
+});
+test("crm: forgetting a customer keeps only the invoices; what customers type can't run as code", async () => {
+  const x = (await crm(ann, "customer.save", { item: { name: "<img src=x onerror=alert(1)>" } })).json.customer, q = (await crm(ann, "quote.save", { customer: x.id, note: "<script>1</script>", lines: [{ what: "<b>hi</b>", price: 5 }] })).json.quote, page = (await call("/d/" + q.token)).text; assert.ok(!/<img|<script>1|<b>hi/.test(page));
+  await crm(ann, "customer.forget", { id: cust.id }); const a = (await call("/api/crm", { cookie: ann })).json; assert.ok(!a.customers.some(c => c.id === cust.id)); assert.ok(!a.jobs.some(c => c.customer === cust.id)); assert.equal(a.invoices.length, 2); assert.equal((await call("/d/" + q1.token)).status, 404); assert.ok(!(await call("/api/me", { cookie: ann })).json.enquiries.some(e => e.name === "Priya N"));
+});

@@ -1,1 +1,1 @@
-{ "name": "sd-owner", "private": true, "type": "module", "scripts": { "test": "node --test test/worker.test.js" } }
+{ "name": "sd-owner", "private": true, "type": "module", "scripts": { "test": "node --test test/worker.test.js test/forecast.test.js" } }
