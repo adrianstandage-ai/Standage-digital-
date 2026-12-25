@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4b1940">
+<title>Quillbourne Village Hall (demo site)</title>
+<meta name="description" content="Demo website for a village hall, by Standage Digital. See what's free, lay your tape on the floor, and ask to book. Made-up hall.">
+<meta property="og:title" content="Need the hall? Stick your tape down">
+<meta property="og:description" content="A demo website for village halls, by Standage Digital. Made-up hall.">
+<meta property="og:image" content="https://standagedigital.co.uk/showcase/quillbourne/img/share.jpg">
+<meta property="og:url" content="https://standagedigital.co.uk/showcase/quillbourne/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="f/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hall.webp" as="image">
+<link rel="stylesheet" href="../kit/demo.css">
+<style>
+@font-face{font-family:Atkinson;src:url(f/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--plum:#4b1940;--ink:#28101f;--paper:#f1f3ec;--tape:#ffd400;--blue:#1b56c4;--green:#0f7a50;--red:#c8321f;--k-bg:#28101f;--k-ac:#ffd400;--k-on:#28101f;--k-r:4px}
+body{font:400 21px/1.48 Atkinson,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.045em;line-height:.96;text-wrap:balance}
+h2{font-size:clamp(46px,12.6vw,104px)}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:66px;padding:0 30px;background:var(--plum);color:#fff;font-weight:700;font-size:22px;text-decoration:none;border-radius:6px}
+.eg{font-size:18px}
+/* tape: a strip with torn ends */
+.tp{--z:7px;clip-path:polygon(0 0,100% 0,calc(100% - var(--z)) 12.5%,100% 25%,calc(100% - var(--z)) 37.5%,100% 50%,calc(100% - var(--z)) 62.5%,100% 75%,calc(100% - var(--z)) 87.5%,100% 100%,0 100%,var(--z) 87.5%,0 75%,var(--z) 62.5%,0 50%,var(--z) 37.5%,0 25%,var(--z) 12.5%)}
+
+.hero{position:relative;min-height:calc(100svh - 54px);display:flex;flex-direction:column;color:#fff;isolation:isolate;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 74%;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#28101fb8,#28101f1f 26%,#28101f33 48%,#28101fe0)}
+.nm{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:16px;font-weight:700;font-size:21px;line-height:1.15}
+.nm a{padding:13px 0;font-size:19px;white-space:nowrap;text-underline-offset:5px}
+.hero .b{margin-top:auto;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(70px,20.5vw,190px);line-height:.86}
+.now{display:inline-block;margin:26px 0 26px -20px;background:var(--tape);color:var(--ink);font-weight:700;font-size:clamp(23px,6.1vw,38px);line-height:1.18;padding:15px 30px 16px 24px;transform:rotate(-1.6deg);transform-origin:0 50%;animation:lay .8s .35s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes lay{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hero .btn{background:#fff;color:var(--ink);width:100%;max-width:420px}
+
+.book{padding:84px 0 0}.book .lead{margin-top:16px;max-width:25em}
+.sw{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.sw button{min-height:58px;padding:0 22px;border:2.5px solid var(--ink);border-radius:6px;font-weight:700;font-size:20px}
+.sw [aria-pressed=true]{background:var(--ink);color:#fff}
+.days{display:flex;gap:8px;overflow-x:auto;margin:22px -20px 0;padding:4px 20px 14px;scrollbar-width:none;scroll-snap-type:x proximity}.days::-webkit-scrollbar{display:none}
+.days button{flex:none;width:76px;height:96px;border-radius:6px;background:#fff;font-weight:700;font-size:18px;line-height:1.1;scroll-snap-align:center;scroll-margin:20px}
+.days b{display:block;font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.days small{font-size:16px;font-weight:400}
+.days [aria-pressed=true]{background:var(--plum);color:#fff}
+.dt{font-size:clamp(30px,8vw,48px);margin:14px 0 16px}
+.floor{position:relative;height:calc(28*var(--h));--h:25px;margin:0 -20px;background:url(img/floor.webp) 30% 50%/cover;color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none}
+.floor .hr{position:absolute;left:0;right:0;height:0;border-top:3px solid #ffffffd9}
+.floor .hr span{position:absolute;left:0;top:-3px;width:74px;height:calc(2*var(--h));background:#28101f;color:#fff;font-weight:700;font-size:19px;padding:7px 0 0 14px;border-top:3px solid #ffffff40}
+.bk,.me{position:absolute;left:90px;right:22px;--z:0px}
+.bk{padding:0 22px;color:#fff;font-weight:700;font-size:20px;line-height:1.15;display:flex;flex-direction:column;justify-content:center;background:var(--c)}
+.bk small{font-size:17px;font-weight:400}
+.bk,.me .bd{background-image:repeating-linear-gradient(0deg,#ffffff14 0 1px,#0000 1px 4px)}
+.zz{clip-path:polygon(0 6px,2.5% 0,5% 6px,7.5% 0,10% 6px,12.5% 0,15% 6px,17.5% 0,20% 6px,22.5% 0,25% 6px,27.5% 0,30% 6px,32.5% 0,35% 6px,37.5% 0,40% 6px,42.5% 0,45% 6px,47.5% 0,50% 6px,52.5% 0,55% 6px,57.5% 0,60% 6px,62.5% 0,65% 6px,67.5% 0,70% 6px,72.5% 0,75% 6px,77.5% 0,80% 6px,82.5% 0,85% 6px,87.5% 0,90% 6px,92.5% 0,95% 6px,97.5% 0,100% 6px,100% calc(100% - 6px),97.5% 100%,95% calc(100% - 6px),92.5% 100%,90% calc(100% - 6px),87.5% 100%,85% calc(100% - 6px),82.5% 100%,80% calc(100% - 6px),77.5% 100%,75% calc(100% - 6px),72.5% 100%,70% calc(100% - 6px),67.5% 100%,65% calc(100% - 6px),62.5% 100%,60% calc(100% - 6px),57.5% 100%,55% calc(100% - 6px),52.5% 100%,50% calc(100% - 6px),47.5% 100%,45% calc(100% - 6px),42.5% 100%,40% calc(100% - 6px),37.5% 100%,35% calc(100% - 6px),32.5% 100%,30% calc(100% - 6px),27.5% 100%,25% calc(100% - 6px),22.5% 100%,20% calc(100% - 6px),17.5% 100%,15% calc(100% - 6px),12.5% 100%,10% calc(100% - 6px),7.5% 100%,5% calc(100% - 6px),2.5% 100%,0 calc(100% - 6px))}
+.me{touch-action:none;cursor:grab;z-index:3;filter:drop-shadow(0 5px 9px #28101f73);transition:top .16s,height .16s}
+.me.drag{transition:none;cursor:grabbing}
+.me .bd{position:absolute;inset:0;background-color:var(--tape);display:flex;flex-direction:column;justify-content:center;padding:0 24px;font-weight:700;font-size:20px;line-height:1.12}
+.me .bd b{font-size:clamp(26px,7vw,36px);font-weight:800;letter-spacing:-.035em}
+.me .gr{position:absolute;right:14px;width:64px;height:52px;touch-action:none;cursor:ns-resize;display:grid;place-items:center}
+.me .gr:before{content:"";width:46px;height:46px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--tape)}
+.me .gr:after{content:"";position:absolute;width:14px;height:14px;border:solid #fff;border-width:4px 0 0 4px;transform:translateY(3px) rotate(45deg)}
+.me .gr.up{top:-26px}.me .gr.dn{bottom:-26px}.me .gr.dn:after{transform:translateY(-3px) rotate(225deg)}
+.me.ok .bd{background-color:var(--green);color:#fff}.me.ok .gr{display:none}.me.wait .bd{background-image:repeating-linear-gradient(-45deg,#28101f1f 0 10px,#0000 10px 22px)}.me.wait .gr{display:none}
+.full{position:absolute;left:90px;right:20px;top:40%;background:#fff;padding:18px 20px;font-weight:700;border-radius:6px}
+
+.tot{background:var(--tape);margin:0 -20px;padding:30px 20px 36px}
+.sum{font-weight:800;font-size:clamp(96px,30vw,230px);letter-spacing:-.075em;line-height:.8;font-variant-numeric:tabular-nums}
+.tot .w{font-weight:700;font-size:23px;line-height:1.25;margin-top:20px;min-height:2.5em}
+.stp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.stp div{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stp span{grid-column:span 2;font-weight:700;font-size:19px}
+.stp button{height:62px;background:#fff;border-radius:6px;font-size:18px;font-weight:700}.stp button:disabled{opacity:.45}
+.tot .btn{width:100%}
+form{display:grid;gap:8px;margin-top:8px}form label{font-weight:700;margin-top:12px}
+form input{min-height:64px;border:2.5px solid var(--ink);border-radius:6px;padding:0 18px;background:#fff;font-size:22px;width:100%}
+form .btn{margin-top:18px}.er{color:#8f1b0d;font-weight:700}.er:empty{display:none}
+
+.vol{background:var(--plum);color:#fff;padding:84px 0 88px}
+.vol h2{max-width:9ch}.vol .lead{margin-top:18px;max-width:25em}
+.slip{background:#fff;color:var(--ink);margin-top:34px;max-width:620px;padding:28px 24px 26px;transform:rotate(-.7deg);position:relative}
+.slip:before{content:"";position:absolute;top:-17px;left:50%;width:120px;height:34px;margin-left:-60px;background:var(--tape);transform:rotate(2deg)}
+.slip h3{font-size:clamp(32px,8.6vw,50px);overflow-wrap:anywhere}.slip p{margin-top:12px;font-size:22px;overflow-wrap:anywhere}
+.slip .yn{display:grid;gap:12px;margin-top:24px}.slip .yn button{min-height:76px;border-radius:6px;font-weight:700;font-size:25px;color:#fff;background:var(--green)}.slip .yn button+button{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink);min-height:64px;font-size:21px}
+.did{list-style:none;padding:0;margin:22px 0 0;border-top:3px solid}.did li{padding:14px 0 14px 44px;border-bottom:1.5px solid #28101f3d;position:relative}.did li:before{content:"";position:absolute;left:6px;top:18px;width:11px;height:20px;border:solid var(--green);border-width:0 5px 5px 0;transform:rotate(42deg)}
+.did.no li:before{border:0;width:14px;height:14px;top:24px;background:var(--red)}
+.und{font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:52px;margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.did li{animation:in .45s backwards}.did li:nth-child(2){animation-delay:.35s}.did li:nth-child(3){animation-delay:.7s}@keyframes in{from{opacity:0;transform:translateX(-16px)}}}
+
+.cost{padding:84px 0 88px}.tb{width:100%;border-collapse:collapse;margin-top:30px}.tb th{text-align:left;font-weight:700;font-size:clamp(23px,6.2vw,34px);line-height:1.1;letter-spacing:-.02em;padding:20px 12px 20px 0}.tb th small{display:block;font-weight:400;font-size:19px;letter-spacing:0;margin-top:5px;line-height:1.3}.tb td{text-align:right;font-weight:800;font-size:clamp(50px,14vw,92px);letter-spacing:-.06em;line-height:.9;white-space:nowrap;font-variant-numeric:tabular-nums}.tb tr{border-top:3px solid var(--ink)}.tb tr:last-child{border-bottom:3px solid var(--ink)}
+.cost .eg{margin-top:20px;max-width:32em}
+
+.on{background:var(--ink);color:#fff}.fl{position:relative;height:min(70svh,560px);overflow:hidden}.fl img{width:100%;height:100%;object-fit:cover;object-position:60% 60%}.fl:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 35%,var(--ink))}.fl h2{position:absolute;z-index:2;left:0;right:0;bottom:0}
+.wk{padding:34px 0 92px;display:grid;gap:52px}
+.wk article{display:grid;gap:0}.wk .ph{overflow:hidden;aspect-ratio:3/2;margin:0 -20px}.wk .ph img{width:100%;height:100%;object-fit:cover}
+.wk .tag{justify-self:start;background:var(--c,var(--tape));color:var(--t,var(--ink));font-weight:700;font-size:23px;line-height:1.15;padding:12px 30px 13px 22px;margin:-26px 0 0 -20px;position:relative;transform:rotate(-1.2deg)}
+.wk h3{font-size:clamp(38px,10.2vw,64px);margin-top:20px}.wk p{margin-top:10px;color:#eadfe6}
+.has{padding:84px 0}.has ul{list-style:none;padding:0;margin-top:30px;border-top:3px solid}.has li{padding:18px 0;border-bottom:1.5px solid #28101f4d;font-size:22px}.has b{display:block;font-weight:800;font-size:clamp(30px,8vw,46px);letter-spacing:-.035em;line-height:1.05}
+.end{position:relative;isolation:isolate;color:#fff;overflow:hidden;padding:46svh 0 64px}.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}.end:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#28101f26,#28101fdb 62%)}.end .lead{margin:18px 0 26px;max-width:22em}.end .btn{background:var(--tape);color:var(--ink)}
+footer{background:var(--ink);color:#d9ccd5;padding:34px 0 60px;font-size:18px}
+@media(min-width:900px){.hero img{object-position:50% 80%}.now{margin-left:0}.hero .in{width:100%}.nm{font-size:25px}
+.dk{display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch;margin-top:0}.floor{margin:0;--h:26px}.tot{margin:0;padding:44px 40px}.sum{font-size:190px}.days{margin-inline:0;padding-inline:0}
+.vol .in,.has .in{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}.has ul{margin-top:0}.slip{padding:36px}
+.wk article{grid-template-columns:1.2fr 1fr;column-gap:50px;align-content:center}.wk .ph{margin:0;grid-row:1/5}.wk .tag{margin:auto 0 0 -90px;align-self:end}.wk article{grid-template-rows:1fr auto auto 1fr}.wk .tag{grid-column:2}.wk h3,.wk p{grid-column:2}.fl{height:560px}}
+@media(max-width:350px){body{font-size:20px}.days button{width:70px}.stp button{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.now{animation:none}.me{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Demo. Made-up hall.</span><button id="notes" aria-pressed="false">Help run a hall?</button></div>
+<header class="hero"><img src="img/hall.webp" width="1800" height="2700" alt="Low sun through a tall window onto a wooden hall floor" fetchpriority="high">
+<div class="in nm"><span>Quillbourne Village Hall</span><a href="#on">What's on</a></div>
+<div class="in b"><h1>Need the hall?</h1><p class="now" id="now">Free today</p><br><a class="btn" href="#book">See what's free</a>
+<div class="why"><b>It answers the question they rang about.</b>That yellow strip reads the diary and the clock, so it's always right. Nobody has to update it.</div></div></header>
+<main>
+<section class="book" id="book"><div class="in"><h2>Stick your tape down.</h2><p class="lead">Pick a day, then tap the floor where it's bare. Pull the ends to make it longer or shorter.</p>
+<div class="sw" role="group" aria-label="Which room"><button data-r="0" aria-pressed="true">Main hall</button><button data-r="1" aria-pressed="false">Small room</button></div>
+<div class="days" id="days" role="group" aria-label="Which day"></div>
+<h3 class="dt" id="dt" aria-live="polite"></h3>
+<div class="dk"><div class="floor" id="floor"></div>
+<div class="tot"><p class="sum" id="sum" aria-hidden="true">£24</p><p class="w" id="what" aria-live="polite"></p>
+<div class="stp"><div><span>Start</span><button data-s="-1">Earlier</button><button data-s="1">Later</button></div><div><span>Finish</span><button data-e="-1">Earlier</button><button data-e="1">Later</button></div></div>
+<button class="btn" id="ask">Ask for this time</button>
+<form id="f" hidden novalidate><label for="fn">Your name</label><input id="fn" name="n" maxlength="40" autocomplete="off"><label for="fw">What's it for?</label><input id="fw" name="w" maxlength="60" autocomplete="off" placeholder="A birthday tea"><p class="er" id="er" role="alert"></p><button class="btn">Send it to the hall</button><p class="eg">Demo only. Nothing gets sent.</p></form>
+<div class="why"><b>No more "let me look in the book".</b>People see what's free, what it costs and who to ask, at eleven at night if they like. Two people can't be given the same slot. You'd set the hours, the prices and the regulars.</div></div></div>
+</div></section>
+<section class="vol" id="vol"><div class="in"><div><h2>Now you've got the diary.</h2><p class="lead">This is what the bookings person sees on their phone. There's one thing to decide.</p>
+<div class="why"><b>For whoever says "I'm no good with computers".</b>There's nothing to learn. A request comes in, they tap yes or no, and the diary, the email and the reminder sort themselves out. More than one of you can have it, so it carries on when somebody's away.</div></div>
+<div class="slip" id="slip" aria-live="polite"></div></div></section>
+<section class="cost"><div class="in"><h2>What it costs</h2><div class="sw" role="group" aria-label="Whose price"><button data-l="1" aria-pressed="true">I live in the village</button><button data-l="0" aria-pressed="false">I don't</button></div>
+<table class="tb"><tbody id="tb"></tbody></table><p class="eg">Tables, chairs and the kitchen are included. These are example prices for a made-up hall.</p>
+<div class="why"><b>One place for prices.</b>Change the hourly rate once and it changes here, on the floor and in every new request. No old PDF floating about.</div></div></section>
+<section class="on" id="on"><div class="fl"><img src="img/flags.webp" alt="Fabric bunting strung across a beamed room" loading="lazy"><h2><span class="in" style="display:block">What's on</span></h2></div><div class="in"><div class="wk" id="wk"></div></div></section>
+<section class="has"><div class="in"><h2>What's in the hall</h2><div><ul><li><b>90 chairs, 14 tables</b>They stack in the cupboard by the stage.</li><li><b>A proper kitchen</b>Urn, oven, fridge, and cups for 60.</li><li><b>No steps</b>Level from the car park, with an accessible toilet.</li><li><b>24 parking spaces</b>And a bike rack.</li></ul>
+<div class="why"><b>The five things everyone asks.</b>Put them here and the phone rings less.</div></div></div></section>
+<section class="end"><img src="img/eve.webp" alt="Rows of chairs under warm lights in a timber-roofed hall" loading="lazy"><div class="in"><h2>Is your hall's website a bit tired?</h2><p class="lead">Tell me about it and I'll make you a free draft. You only pay if the committee likes it.</p><a class="btn" href="/start/">Get a free draft</a></div></section>
+</main>
+<footer><div class="in"><p>Quillbourne Village Hall is made up, and so are its groups, prices and bookings. The people in the photos are from a free photo library and have nothing to do with it. Demo by <a href="/">Standage Digital</a>, Basingstoke. <a href="/examples/">See the other demos</a>.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../kit/demo.js"></script>
+<script>
+/* Times are in half hours from 8am (0) to 10pm (28). */
+const ROOMS=[['Main hall',[12,18],[96,144]],['Small room',[8,12],[64,96]]];
+const G={tod:['Toddler group','#0f7a50'],mov:['Balance and stretch','#1b56c4'],art:['Art table','#c8321f'],sew:['Stitch and chat','#4b1940'],cof:['Coffee morning','#c8321f'],bow:['Seated bowls','#0f7a50'],cho:['Choir','#1b56c4'],you:['Youth club','#4b1940']};
+/* the regulars: weekday, room, start, finish, group */
+const REG=[[1,0,3,7,'tod'],[1,0,20,23,'mov'],[1,1,12,16,'sew'],[2,1,4,8,'art'],[2,0,12,16,'bow'],[2,0,22,27,'cho'],[3,0,5,9,'cof'],[3,0,20,25,'you'],[4,1,12,16,'sew'],[4,0,20,23,'mov'],[5,0,3,7,'tod'],[5,1,10,14,'art']];
+const day0=new Date();day0.setHours(0,0,0,0);
+const dayAt=i=>{const d=new Date(day0);d.setDate(d.getDate()+i);return d};
+const seed=d=>{let x=d.getFullYear()*372+d.getMonth()*31+d.getDate();x=Math.imul(x^x>>>7,2654435761)>>>0;return x/4294967296};
+function taken(i,r){const d=dayAt(i),w=d.getDay(),l=REG.filter(a=>a[0]===w&&a[1]===r).map(a=>({s:a[2],e:a[3],n:G[a[4]][0],c:G[a[4]][1]}));const z=seed(d);
+ if(r===0){if(w===6)l.push(z<.55?{s:4,e:11,n:'Private hire',c:'#5d5560'}:{s:19,e:28,n:'Private hire',c:'#5d5560'});if(w===0&&z>.45)l.push({s:14,e:20,n:'Private hire',c:'#5d5560'})}
+ else if(z>.7&&w!==1&&w!==4)l.push({s:20,e:24,n:'Private hire',c:'#5d5560'});
+ for(const b of books)if(b.i===i&&b.r===r)l.push({...b,b,c:'#0f7a50'});return l.sort((a,b)=>a.s-b.s)}
+const tm=h=>{const m=480+h*30,H=Math.floor(m/60),x=H%12||12;return m===720?'noon':x+(m%60?'.30':'')+(H<12?'am':'pm')};
+const hrs=n=>(n>>1?(n>>1)+(n&1?'½':''):'½')+(n===2||n===1?' hour':' hours');
+const long=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const say=i=>i===0?'today':i===1?'tomorrow':dayAt(i).toLocaleDateString('en-GB',{weekday:'long'});
+let R=0,D=0,L=1,T=null,books=[],req=null,wait=false;
+const cost=(r,n)=>{const k=L?0:1;return Math.min(ROOMS[r][1][k]*n/2,ROOMS[r][2][k])};
+const past=i=>{if(i)return 0;const n=new Date();return clamp(Math.ceil((n.getHours()*60+n.getMinutes()-480)/30),0,28)};
+/* the bare bit of floor around half hour h, or null */
+function gap(h){let a=past(D),b=28;if(h<a||h>27)return null;for(const t of taken(D,R)){if(h>=t.s&&h<t.e)return null;if(t.e<=h)a=Math.max(a,t.e);if(t.s>h)b=Math.min(b,t.s)}return[a,b]}
+function place(h){const g=gap(h);if(!g)return false;const n=Math.min(4,g[1]-g[0]);T={s:clamp(h,g[0],g[1]-n)};T.e=T.s+n;return true}
+function first(){T=null;for(const h of [12,14,16,18,10,8,20,22,4,2,24,0,26,27])if(place(h)&&T.e-T.s>=2)return;}
+const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function days(){$('#days').innerHTML=Array.from({length:28},(_,i)=>{const d=dayAt(i);return`<button data-d="${i}" aria-pressed="${i===D}" aria-label="${long(d)}">${d.toLocaleDateString('en-GB',{weekday:'short'})}<b>${d.getDate()}</b><small>${d.toLocaleDateString('en-GB',{month:'short'})}</small></button>`}).join('')}
+const fl=$('#floor');
+function floor(){let h='';for(let k=0;k<28;k+=2)h+=`<div class="hr" style="top:calc(${k}*var(--h))"><span>${tm(k)}</span></div>`;
+ const p=past(D);if(p)h+=`<div class="bk" style="left:74px;right:0;--c:#28101fa6;top:0;height:calc(${p}*var(--h))">${p>2?(p>27?'Closed for today. Try tomorrow.':'Already gone'):''}</div>`;
+ for(const t of taken(D,R)){if(t.b&&t.b===T||t.e<=p)continue;const s=Math.max(t.s,p);h+=`<div class="bk zz" style="--c:${t.c};top:calc(${s}*var(--h));height:calc(${t.e-s}*var(--h))">${t.n}${t.e-s>2?`<small>${tm(t.s)} to ${tm(t.e)}</small>`:''}</div>`}
+ fl.innerHTML=h+`<div class="me" id="me"><div class="bd zz"><span id="mt"></span><b id="mm"></b></div><div class="gr up" role="slider" tabindex="0" aria-label="Start time" data-k="s"></div><div class="gr dn" role="slider" tabindex="0" aria-label="Finish time" data-k="e"></div></div>`;
+ $('#dt').textContent=long(dayAt(D));tape()}
+function tape(){const m=$('#me'),t=T;m.hidden=!t;const ok=books.includes(t),lock=wait||ok;$('#ask').disabled=!t;if(!t){$('#what').textContent='No room left that day. Try another one.';countTo($('#sum'),0);steps();return}
+ m.style.top=`calc(${t.s}*var(--h))`;m.style.height=`calc(${t.e-t.s}*var(--h))`;m.classList.toggle('ok',ok);m.classList.toggle('wait',wait);
+ $('#mt').textContent=ok?'Booked: '+t.n:wait?'Waiting for a yes':t.e-t.s>2?'Yours':'';$('#mm').textContent=tm(t.s)+' to '+tm(t.e);
+ for(const g of m.querySelectorAll('.gr')){const v=t[g.dataset.k];g.setAttribute('aria-valuemin',0);g.setAttribute('aria-valuemax',28);g.setAttribute('aria-valuenow',v);g.setAttribute('aria-valuetext',tm(v))}
+ const c=cost(R,t.e-t.s);countTo($('#sum'),c);$('#what').textContent=`${ROOMS[R][0]}, ${hrs(t.e-t.s)}, ${tm(t.s)} to ${tm(t.e)}.${c===ROOMS[R][2][L?0:1]?" That's the all-day price.":''}`;
+ $('#ask').hidden=lock||!$('#f').hidden;steps()}
+function steps(){const lock=wait||books.includes(T);$$('.stp button').forEach(b=>b.disabled=!T||lock||!can(b.dataset.s?'s':'e',+(b.dataset.s||b.dataset.e)))}
+function can(k,d){const g=gap(T.s);if(!g)return false;const v=T[k]+d;return k==='s'?v>=g[0]&&v<T.e:v<=g[1]&&v>T.s}
+function pull(k,d){if(T&&can(k,d)){T[k]+=d;tape();return true}return false}
+$$('.stp button').forEach(b=>b.onclick=()=>pull(b.dataset.s?'s':'e',+(b.dataset.s||b.dataset.e)));
+fl.addEventListener('keydown',e=>{const g=e.target.closest('.gr');if(!g||wait)return;const d={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key];if(d){e.preventDefault();pull(g.dataset.k,d)}});
+/* drag an end, or slide the whole strip */
+let dr=null;const HH=()=>fl.clientHeight/28;
+fl.addEventListener('pointerdown',e=>{const m=e.target.closest('.me');if(!m||wait||books.includes(T))return;dr={y:e.clientY,s:T.s,e:T.e,k:e.target.dataset.k||'',m,g:gap(T.s)};m.setPointerCapture(e.pointerId);m.classList.add('drag')});
+fl.addEventListener('pointermove',e=>{if(!dr)return;const n=Math.round((e.clientY-dr.y)/HH()),[a,b]=dr.g;if(n)dr.moved=true;const s=T.s,f=T.e;if(dr.k==='s')T.s=clamp(dr.s+n,a,T.e-1);else if(dr.k==='e')T.e=clamp(dr.e+n,T.s+1,b);else{const l=dr.e-dr.s;T.s=clamp(dr.s+n,a,b-l);T.e=T.s+l}if(s!==T.s||f!==T.e)tape()});
+const up=()=>{if(dr){dr.m.classList.remove('drag');dr.t=1;setTimeout(()=>dr=null,0)}};fl.addEventListener('pointerup',up);fl.addEventListener('pointercancel',up);
+fl.addEventListener('click',e=>{if(dr||e.target.closest('.me'))return;if(wait){toast('One at a time. Answer the first one below.');return}const h=Math.floor((e.clientY-fl.getBoundingClientRect().top)/HH());if(gap(h)){place(h);floor()}else toast(h<past(D)?"That time's gone. Pick a later one.":"Somebody's got that. Tap a bare bit of floor.")});
+function pick(i){D=i;days();back();const b=$(`#days [data-d="${i}"]`),w=$('#days');w.scrollTo({left:b.offsetLeft-w.offsetLeft-w.clientWidth/2+38,behavior:calm?'auto':'smooth'})}
+function back(){if(req&&wait&&req.i===D&&req.r===R)T=req.t;else if(!(T=books.filter(b=>b.i===D&&b.r===R).pop()||null))first();const w=wait;wait=w&&req.i===D&&req.r===R;floor();wait=w}
+$('#days').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.d)};
+$$('[data-r]').forEach(b=>b.onclick=()=>{R=+b.dataset.r;$$('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));back()});
+$$('[data-l]').forEach(b=>b.onclick=()=>{L=+b.dataset.l;$$('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));tb();tape();if(!req&&!books.length)slip()});
+const F=$('#f');$('#ask').onclick=()=>{if(wait){toast('One at a time. Answer the first one below.');return}F.hidden=false;$('#ask').hidden=true;$('#fn').focus()};
+F.onsubmit=e=>{e.preventDefault();const n=$('#fn').value.trim(),w=$('#fw').value.trim();if(!T||!n||!w){$('#er').textContent=!T?'Pick a time first.':!n?'Please put your name.':"Please say what it's for.";$(!n?'#fn':'#fw').focus();return}$('#er').textContent='';last=null;req={i:D,r:R,t:T,n,w,c:cost(R,T.e-T.s)};wait=true;F.hidden=true;tape();slip();$('#vol').scrollIntoView({behavior:calm?'auto':'smooth'})};
+/* the volunteer's phone */
+let ex=null,last=null;
+function slip(ans){const s=$('#slip');if(!req&&!ex){const k=R,d=D;R=0;for(let i=4;i<20&&!ex;i++){D=i;if(dayAt(i).getDay()%6===0&&place(12)&&T.e-T.s===4)ex={i,r:0,t:{...T},n:'Priya',w:'a birthday tea'}}R=k;D=d}
+ const q=req||{...ex,c:cost(0,4)},when=`${long(dayAt(q.i))}, ${tm(q.t.s)} to ${tm(q.t.e)}`;
+ if(!ans){s.innerHTML=`<h3>${E(q.n)} would like the ${ROOMS[q.r][0].toLowerCase()}.</h3><p>${when}.<br>For ${E(q.w.charAt(0).toLowerCase()+q.w.slice(1))}. ${gbp(q.c)}.</p><p><b>Nobody else has it.</b></p><div class="yn"><button data-a="y">Yes, that's fine</button><button data-a="n">Sorry, no</button></div>`;return}
+ s.innerHTML=ans==='y'?`<h3>Done. That's all you do.</h3><ul class="did"><li>It's in the diary, so nobody else can have it.</li><li>${E(q.n)} gets an email with the price and how to pay.</li><li>The day before, they get the key code and where to leave the chairs.</li></ul><button class="und" data-a="u">Undo</button>`:`<h3>OK, we've said no nicely.</h3><ul class="did no"><li>${E(q.n)} gets a polite email with the next free times.</li><li>The time's free again.</li></ul><button class="und" data-a="u">Undo</button>`}
+$('#slip').onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a==='u'){if(last){req=last;last=null}if(req){books=books.filter(b=>b!==req.t);wait=true}slip()}else{if(req){wait=false;if(a==='y')books.push(Object.assign(req.t,{i:req.i,r:req.r,n:req.n}))}slip(a)}
+ if(req&&D===req.i&&R===req.r){T=a==='n'?null:req.t;if(a==='n')first();floor()}
+ else back();
+ if(a==='n'&&req){last=req;req=null}};
+function tb(){const k=L?0:1;$('#tb').innerHTML=[['Main hall','an hour. Up to 90 people',ROOMS[0][1][k]],['Small room','an hour. Up to 20 people',ROOMS[1][1][k]],['Main hall, all day','8am to 10pm',ROOMS[0][2][k]]].map(a=>`<tr><th scope="row">${a[0]}<small>${a[1]}</small></th><td>£${a[2]}</td></tr>`).join('')}
+/* what's on: the regulars again, soonest first */
+const W=[['mov','move','Gentle, and there are chairs. Wear what you like.','£4',"Four people balancing on one leg in a hall with black curtains"],['art','art','Paints and paper provided. No talent needed.','£5','Two women laughing across a table of paints'],['cof','coffee','Tea, coffee, cake and a natter. Come on your own, you won\'t be for long.','£2','Three people talking at a cafe table'],['sew','sew','Bring whatever you\'re making, or start something.','£3','A smiling woman holding up her embroidery hoop'],['bow','bowls','Played sitting down. More competitive than it looks.','£3','A woman in a pink jacket about to throw a bowl']];
+function wk(){const n=new Date(),h=(n.getHours()*60+n.getMinutes()-480)/30,cols=['#ffd400','#7fd6b0','#ff9d8a','#9cc0ff','#ffd400'];
+ $('#wk').innerHTML=W.map(w=>{let b=null;for(const r of REG.filter(r=>r[4]===w[0]))for(let i=0;i<8;i++)if(dayAt(i).getDay()===r[0]&&(i||h<r[3])){const v=i*48+r[2];if(!b||v<b.v)b={v,i,r};break}return{w,b}}).sort((a,b)=>a.b.v-b.b.v).map(({w,b},k)=>{const live=!b.i&&h>=b.r[2],d=say(b.i);return`<article><div class="ph"><img src="img/${w[1]}.webp" alt="${w[4]}" loading="lazy" width="1300" height="867"></div><p class="tag" style="--c:${cols[k]};color:#28101f">${live?'On now, until '+tm(b.r[3]):d[0].toUpperCase()+d.slice(1)+', '+tm(b.r[2])+' to '+tm(b.r[3])}</p><h3>${G[w[0]][0]}</h3><p>${w[2]} ${w[3]}, just turn up.</p></article>`}).join('')}
+/* the strip on the front: what's the main hall doing right now? */
+function now(){const n=new Date(),h=(n.getHours()*60+n.getMinutes()-480)/30,l=taken(0,0),c=l.find(t=>h>=t.s&&h<t.e),x=l.find(t=>t.s>h);
+ $('#now').textContent=h>=28||h<0?'Closed now. Ask for a time tonight anyway.':c?`${c.n==='Private hire'?'Hired out':c.n} until ${tm(c.e)}. ${l.find(t=>t.s===c.e)?'':'Free after that.'}`:x?`Free now, until ${tm(x.s)}.`:'Free for the rest of today.'}
+/* start on the next Saturday, because that's what most people want */
+D=((6-new Date().getDay()+7)%7)||7;days();first();{const t=T;slip();T=t}back();tb();wk();now();setInterval(now,30000);
+setTimeout(()=>{const b=$(`#days [data-d="${D}"]`),w=$('#days');w.scrollLeft=b.offsetLeft-w.offsetLeft-w.clientWidth/2+38},60);
+/* the first strip rolls out when you get there */
+if(!calm&&'IntersectionObserver'in window){const m=$('#me');if(m&&T){const b=m.querySelector('.bd');m.style.clipPath='inset(-30px 100% -30px -20px)';const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();const k=$('#me');k.animate([{clipPath:'inset(-30px 100% -30px -20px)'},{clipPath:'inset(-30px -20px -30px -20px)'}],{duration:750,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>k.style.clipPath='';k.style.clipPath=''}},{rootMargin:"0px 0px -45% 0px"});o.observe(fl)}}
+</script>
+</body>
+</html>
