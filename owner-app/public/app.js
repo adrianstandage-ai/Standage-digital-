@@ -1,5 +1,6 @@
 /* Owner app, front end. One page, no build step. Screens are plain functions that return html; taps go through ACT. */
 import { makeCrm } from "./crm.js";
+import { makeInstall } from "./install.js";
 const ADRIAN = "447751435993";                                   // Adrian's WhatsApp, for "ask for a change"
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], app = $("#app");
 const { clock, money, state, on: hoursOn, days: DAYS } = window.SD;
@@ -66,12 +67,13 @@ function home() {
   const w = [...waiting()].reverse(), st = state(S.content.hours), off = nextOff(), n = w.length, t = S.site.theme, more = S.site.crm ? CRM.todo().length : 0;
   app.innerHTML = tabs("") + `<header class="hero">${t.photo ? `<img src="${esc(t.photo)}" alt="" style="object-position:${esc(t.focus || "50% 50%")}">` : ""}<div class="top"><div class="nm">${esc(S.site.name)}${st ? `<span class="st${st.open ? " on" : ""}">${st.text}</span>` : ""}</div><span class="tops"><button class="me" data-a="find" aria-label="Find anything">${ic("find")}</button><button class="me" data-a="account" aria-label="Your account">${esc((S.person || S.site.name)[0])}</button></span></div>
   <div class="slab">${n ? `<h1>${count(n)} ${one(n, "person is", "people are")} waiting for you.</h1><a class="btn" href="#enquiries/${w[0].id}">Answer ${esc(first(w[0].name))}</a>` : `<h1>${more ? "Everyone's had an answer." : "You're all caught up."}</h1><p>${more ? `${count(more)} ${one(more, "thing", "things")} to do below.` : "Nobody is waiting for an answer."}</p>`}</div></header>
+  ${INST.button()}
   ${n ? `<div class="in"><ul class="people">${w.slice(0, 4).map(person).join("")}</ul></div>` : ""}
   ${off ? `<section class="ask"><div class="in"><h2>${esc(off[1])} is ${daysBetween(S.today, off[0]) === 0 ? "today" : daysBetween(S.today, off[0]) === 1 ? "tomorrow" : daysBetween(S.today, off[0]) < 7 ? wd(off[0]) : "on " + dm(off[0], { day: "numeric", month: "long" })}. Are you closed?</h2><div class="two"><button class="btn" data-a="shut" data-d="${off[0]}" data-l="${esc(off[1])}">Yes, closed</button><button class="btn o" data-a="openday" data-d="${off[0]}">No, open</button></div></div></section>` : ""}
   ${S.site.crm ? CRM.homeMid() : S.site.crmLink ? `<section class="ask" style="background:none"><div class="in"><h2>Customers, quotes and invoices</h2><p style="margin:12px 0 20px">They're in your back office, for both businesses.</p><a class="btn" href="${esc(S.site.crmLink)}">Open your back office</a></div></section>` : ""}
   <a class="sofar" href="#report" style="margin-top:${off || !n || S.site.crm || S.site.crmLink ? 0 : 34}px" id="sofar"><div class="in"><p>Visits to your website in the last 30 days</p><div class="n" id="sv">&nbsp;</div></div><div id="sg" style="height:142px"></div><div class="in trio" id="st" style="min-height:130px"></div></a>
   ${intl(S.site.phone) === ADRIAN ? "" : `<section class="ade"><div class="in"><div class="hd"><img src="img/adrian.webp" alt="Adrian"><h2>${S.work.length ? "What Adrian's done for you" : "Need something changed?"}</h2></div>${S.work.length ? `<ul class="done">${S.work.slice(0, 4).map(x => `<li><time>${dm(x.day)}</time><span>${esc(x.text)}</span></li>`).join("")}</ul>` : `<p style="margin:18px 0 24px">Send Adrian a message and he'll sort it.</p>`}<button class="btn o" data-a="adrian" style="width:100%">Ask Adrian for a change</button></div></section>`}`;
-  sofar();
+  sofar(); INST.ask(() => S && !location.hash.slice(1));
 }
 const reps = {};
 const rep = async m => reps[S.site.slug + (m || "")] ||= await api("report" + (m ? "?month=" + m : ""));
@@ -252,10 +254,9 @@ const closeSheet = () => { $$(".sheet,.view").forEach(x => x.remove()); document
 async function account() {
   const can = "serviceWorker" in navigator && "PushManager" in window && !S.demo; let on = false;
   if (can) on = !!(await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription());
-  const app1 = matchMedia("(display-mode:standalone)").matches || navigator.standalone;
   sheet(`<h2>${esc(S.site.name)}</h2><p class="soft">Logged in as ${esc(S.email)}</p>
   <div class="grp"><h2>Phone alerts</h2><span>${on ? "On" : "Off"}</span></div><p style="margin:14px 0 16px">Your phone buzzes when someone gets in touch.</p>${S.demo ? `<p class="soft">Alerts are switched off in this practice copy.</p>` : can ? `<button class="btn${on ? " o" : ""}" style="width:100%" data-a="${on ? "alertsoff" : "alerts"}">${on ? "Turn alerts off" : "Turn on alerts"}</button>` : `<p class="soft">On an iPhone, add the app to your home screen first and open it from there.</p>`}
-  ${app1 || S.demo ? "" : `<div class="grp"><h2>Keep it on your phone</h2></div><p style="margin-top:14px">Open your browser's menu and tap “Add to Home screen”. It then opens like any other app.</p>`}
+  ${INST.done() ? "" : `<div class="grp"><h2>Open it with one tap</h2></div>${INST.button().replace(`<div class="in">`, "<div>")}`}
   ${S.sites.length > 1 ? `<div class="grp"><h2>Your websites</h2></div>${S.sites.map(s => `<button class="row" data-a="site" data-s="${esc(s.slug)}"><strong>${esc(s.name)}</strong><em>${s.slug === S.site.slug ? "Open now" : ""}</em></button>`).join("")}` : ""}
   ${S.role === "support" ? `<div class="grp"><h2>Log what you did</h2></div><div class="fld" style="padding-top:12px"><textarea id="wl" rows="2" maxlength="300" placeholder="Changed the Christmas hours" aria-label="What you did"></textarea><button class="btn" style="width:100%;margin-top:14px" data-a="log">Add it to their report</button></div>` : ""}
   <div class="grp"><h2>Your records</h2></div><p style="margin:14px 0 16px">Everyone who got in touch, as a file that opens in Excel or Google Sheets. Kept here for two years.</p><button class="btn o" style="width:100%" data-a="csv">Download my enquiries</button>
@@ -263,7 +264,7 @@ async function account() {
 }
 /* one box that finds people, prices and settings, whatever word the owner thinks of */
 const PLACES = [["Change a price", "Website, Prices", "website/prices", "price cost charge rate add remove"], ["Opening hours", "Website, Opening hours", "website/hours", "hours open close times week"], ["Take a day off", "Website, Opening hours", "website/hours", "holiday bank christmas easter closed shut day off away"], ["Put up a notice", "Website, Notice", "website/notice", "notice offer message banner news sale"], ["Add a photo or video", "Website, Photos", "website/photos", "photo picture image video gallery upload job"], ["Read and approve reviews", "Website, Reviews", "website/reviews", "review stars rating feedback approve"], ["Ask for a review", "Website, Reviews", "website/reviews", "review google ask link"],
-  ["This month's report", "Report", "report", "report visits visitors numbers stats traffic google money won"], ["Everyone who got in touch", "Enquiries", "enquiries", "enquiries messages customers leads people quotes contact"], ["Turn on phone alerts", "Your account", "@account", "alerts notifications buzz phone sound"], ["Download my enquiries", "Your account", "@csv", "download export excel spreadsheet backup data"], ["Log out everywhere", "Your account", "@account", "lost stolen phone security log out"], ["Log out", "Your account", "@account", "log out sign password email account"]];
+  ["This month's report", "Report", "report", "report visits visitors numbers stats traffic google money won"], ["Everyone who got in touch", "Enquiries", "enquiries", "enquiries messages customers leads people quotes contact"], ["Put this app on your home screen", "Your account", "@install", "install add home screen app icon desktop shortcut phone download"], ["Turn on phone alerts", "Your account", "@account", "alerts notifications buzz phone sound"], ["Download my enquiries", "Your account", "@csv", "download export excel spreadsheet backup data"], ["Log out everywhere", "Your account", "@account", "lost stolen phone security log out"], ["Log out", "Your account", "@account", "log out sign password email account"]];
 function hunt(q) {
   const w = q.toLowerCase().split(/\s+/).filter(Boolean), digits = q.replace(/\D/g, ""), has = t => w.every(x => t.includes(x));
   const go1 = PLACES.filter(p => !w.length || has((p[0] + " " + p[3]).toLowerCase())).map(p => `<button class="row" data-a="goto" data-g="${p[2]}"><strong>${p[0]}</strong><em>${ic("next")}</em><p>${p[1]}</p></button>`);
@@ -276,7 +277,7 @@ function hunt(q) {
 function login(email) {
   let pic = ""; try { pic = localStorage.getItem("sd-pic") || ""; } catch {}
   document.body.style.overflow = "";
-  app.innerHTML = `<div class="login">${/^https?:\/\/[^"'()\s]+$/.test(pic) ? `<div class="pic" style="background-image:url('${pic}')"></div>` : `<div class="pic"><img src="img/icon-512.png" alt=""></div>`}${email ? `<form data-f="code"><h1>Check your email.</h1><p style="margin-top:14px">We sent 8 numbers to ${esc(email)}.</p><input class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" name="code" aria-label="8 numbers" required><button class="btn" style="width:100%">Go in</button><p style="margin-top:10px"><button type="button" class="txt" data-a="relog">Use a different email</button></p></form>` : `<form data-f="email"><h1>Your website, in your hand.</h1><input type="email" autocomplete="email" name="email" placeholder="Your email" aria-label="Your email" required><button class="btn" style="width:100%">Send me a code</button></form>`}</div>`;
+  app.innerHTML = `<div class="login">${/^https?:\/\/[^"'()\s]+$/.test(pic) ? `<div class="pic" style="background-image:url('${pic}')"></div>` : `<div class="pic"><img src="img/icon-512.png" alt=""></div>`}${email ? `<form data-f="code"><h1>Check your email.</h1><p style="margin-top:14px">We sent 8 numbers to ${esc(email)}. Type them here within 15 minutes, and you stay logged in on this phone or computer.</p><input class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" name="code" aria-label="8 numbers" required><button class="btn" style="width:100%">Go in</button><p style="margin-top:10px"><button type="button" class="txt" data-a="relog">Use a different email</button></p></form>` : `<form data-f="email"><h1>Your website, in your hand.</h1><input type="email" autocomplete="email" name="email" placeholder="Your email" aria-label="Your email" required><button class="btn" style="width:100%">Send me a code</button></form>`}</div>`;
   $("form").onsubmit = async e => {
     e.preventDefault(); const b = e.target.querySelector(".btn"), v = new FormData(e.target); b.disabled = true;
     try { if (email) { await api("code", { email, code: v.get("code") }); if (await load()) route(); } else { await api("login", { email: v.get("email") }); login(v.get("email")); $("form input").focus(); } }
@@ -367,6 +368,7 @@ app.addEventListener("input", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
+const INST = makeInstall({ sheet, closeSheet, toast, ic, demo: () => !!S?.demo, redraw: () => { if (S && !location.hash.slice(1)) route(true); } }); Object.assign(ACT, INST.act);
 const CRM = makeCrm({ get S() { return S; }, $, $$, app, esc, ic, one, money, api, toast, sheet, closeSheet, go, ago, dm, wd, at, first, intl, mobile, count, SRC, clock, tabs, person, waiting, cur, calm, ACT, party, csv, message: open, route: x => route(x), fresh: load });
 
 /* ---------- moving around ---------- */
