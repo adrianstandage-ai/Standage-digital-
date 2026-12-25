@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4a1420">
+<title>Orris &amp; Linnet, a one-room skin studio (demo site)</title>
+<meta name="description" content="Demo website for a skin studio, by Standage Digital. Touch the cream, say how your skin feels, pick a time. Made-up business.">
+<meta property="og:title" content="Go on, touch the cream">
+<meta property="og:description" content="A demo website for beauty and skin studios, by Standage Digital. Made-up business.">
+<meta property="og:image" content="https://standagedigital.co.uk/showcase/orris-linnet/img/share.jpg">
+<meta property="og:url" content="https://standagedigital.co.uk/showcase/orris-linnet/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="f/tenor.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/swirl.webp" as="image">
+<link rel="stylesheet" href="../kit/demo.css">
+<style>
+@font-face{font-family:Tenor;src:url(f/tenor.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mulish;src:url(f/mulish.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--plum:#4a1420;--ink:#33121a;--skin:#eccdb2;--shell:#f8ebe2;--k-bg:#4a1420;--k-ac:#eccdb2;--k-on:#33121a;--k-r:0}
+body{font:450 19px/1.55 Mulish,system-ui,sans-serif;color:var(--ink);background:var(--shell);overflow-x:clip}
+h1,h2{font-family:Tenor,Optima,sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
+h2{font-size:clamp(42px,11.4vw,90px)}
+.in{max-width:1120px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;background:var(--plum);color:#fff;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
+.btn.l{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.eg{font-size:16px;color:#6d4a4d}
+
+/* the cream */
+.cream{position:relative;height:calc(100svh - 54px);min-height:500px;max-height:1080px;overflow:hidden;background:#e2bb98}
+.cream img,.cream canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cream canvas{touch-action:pan-y;opacity:0;transition:opacity .4s}
+.cream .t{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:18px 0 calc(26px + env(safe-area-inset-bottom))}
+.brand{font-family:Tenor;font-size:24px;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center}
+.brand a{pointer-events:auto;font:700 17px Mulish;padding:12px 0;text-underline-offset:5px;letter-spacing:0}
+h1{font-size:clamp(48px,15.6vw,150px);line-height:.98;letter-spacing:-.045em;max-width:8.2em;margin-top:20px}
+.cream .b{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cream .b p{font-weight:600;font-size:18px;line-height:1.35;max-width:11em}
+.cream .btn{pointer-events:auto}
+
+/* how does it feel */
+.feel{position:relative;color:#fff;overflow:hidden;background:var(--plum)}
+.feel .tx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s,scale 1.6s;scale:1.12}
+.feel .tx.on{opacity:1;scale:1}
+.feel:after{content:"";position:absolute;inset:0;background:linear-gradient(#4a1420e8,#4a1420a8 45%,#4a1420f5 82%)}
+.feel .in{position:relative;z-index:1;padding-top:84px;padding-bottom:76px}
+.words{margin:18px 0 34px;display:flex;flex-direction:column;align-items:flex-start}
+.words button{font-family:Tenor;font-size:clamp(45px,12.6vw,104px);line-height:1;letter-spacing:-.035em;padding:7px 0;color:#e3bfb4;transition:color .3s,translate .3s;text-align:left}
+.words button[aria-pressed=true]{color:#fff;translate:18px 0}
+.words button:before{content:"";display:inline-block;width:0;height:.075em;background:#eccdb2;vertical-align:.3em;transition:width .3s,margin .3s}
+.words button[aria-pressed=true]:before{width:28px;margin:0 14px 0 -18px}
+.rx{border-top:1.5px solid #ffffff80;padding-top:20px}
+.rx h3{font:400 clamp(33px,8.6vw,56px)/1.08 Tenor;letter-spacing:-.025em}
+.rx .m{font-weight:700;font-size:20px;color:var(--skin);margin:6px 0 12px}
+.rx p{max-width:31em;font-size:20px}
+.rx .btn{background:var(--skin);color:var(--ink);margin-top:24px}
+
+/* the hour */
+.hour{height:520svh;position:relative}
+.hs{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;background:#1b0b0c;color:#fff}
+.hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs:after{content:"";position:absolute;inset:0;background:linear-gradient(#1b0b0c66,#1b0b0c00 32%,#1b0b0c00 48%,#1b0b0ce6 86%);pointer-events:none}
+.ring{position:absolute;z-index:2;right:20px;top:20px;width:112px;height:112px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:400 38px/1 Tenor;letter-spacing:-.03em}
+.ring small{display:block;font:600 14px Mulish;letter-spacing:0;margin-top:2px}
+.hs .w{position:absolute;z-index:2;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom))}
+.hs .w p{font-size:21px;margin-top:12px;max-width:22em;line-height:1.42}
+
+/* booking */
+.book{padding:86px 0 90px}
+.days{display:flex;gap:4px;overflow-x:auto;margin:26px -22px 0;padding:0 22px 8px;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;width:78px;padding:12px 0 14px;text-align:center;scroll-snap-align:center;font-weight:600;font-size:17px;border-bottom:3px solid #d9b9a4}
+.days b{display:block;font:400 42px/1.1 Tenor;letter-spacing:-.03em}
+.days button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.days button:disabled{opacity:.62;cursor:default}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:22px 0 34px}
+.times button{min-height:56px;font-weight:700;font-size:19px;box-shadow:inset 0 0 0 2px var(--plum)}
+.times [aria-pressed=true]{background:var(--plum);color:#fff}
+.yours{font:400 clamp(30px,7.9vw,52px)/1.16 Tenor;letter-spacing:-.025em;margin-bottom:24px;text-wrap:balance}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+
+/* the room */
+.roomy{background:#cf9a8d;color:var(--ink)}
+.roomy img{width:100%;height:min(76svh,620px);object-fit:cover}
+.roomy .in{padding-top:44px;padding-bottom:76px}
+.roomy dl{margin-top:24px}.roomy dt{font:400 28px/1.2 Tenor;letter-spacing:-.015em;padding-top:16px;border-top:1.5px solid #33121a70}.roomy dd{margin:2px 0 16px;font-size:19px}
+.end{position:relative;overflow:hidden;min-height:82svh;display:flex;align-items:center;background:#e9e5e2}
+.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.end .in{position:relative;width:100%;padding-top:70px;padding-bottom:70px}.end .btn{margin-top:26px}
+footer{background:var(--plum);color:#f0d9cd;padding:36px 0 60px;font-size:17px}footer p{max-width:38em}footer p+p{margin-top:14px}
+@media(min-width:860px){.demo{padding:0 32px}.in{padding:0 40px}.ring{width:168px;height:168px;right:48px;top:40px}.ring b{font-size:58px}
+.fg{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:end}.words{margin-bottom:0}
+.days{margin:30px 0 0;padding:0 0 8px;flex-wrap:wrap}.book{padding:120px 0}.hs img{object-position:50% 34%}
+.roomy{display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch}.roomy img{height:100%}.roomy .in{padding-top:90px;padding-bottom:90px}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Demo. Made-up business.</span><button id="notes" aria-pressed="false">Run a studio?</button></div>
+
+<header class="cream" id="cream"><img src="img/swirl.webp" alt="A swirl of soft peach-coloured cream" fetchpriority="high"><canvas id="gl" aria-hidden="true"></canvas>
+<div class="t"><div class="in" style="width:100%"><div class="brand">Orris &amp; Linnet<a href="#book">Free times</a></div><h1>An hour where nobody needs you.</h1></div>
+<div class="in" style="width:100%"><div class="b"><p id="hint">Go on, touch the cream.</p><a class="btn" href="#feel">Start here</a></div></div></div></header>
+
+<main>
+<section class="feel" id="feel"><div id="txs"></div><div class="in">
+<div class="why" style="margin:0 0 30px"><b>Why it opens on a texture</b>People buy a facial for how it feels, and most sites can't show that. This one moves under your finger, so visitors stay and play before they've read a word.</div>
+<h2>My skin feels</h2>
+<div class="fg"><div class="words" id="words" role="group" aria-label="How your skin feels"></div>
+<div class="rx" id="rx" aria-live="polite"></div></div>
+<div class="why"><b>Why it's here</b>A menu of fourteen facials makes people close the page. One question gets them to the right one, with the price, in a single tap.</div>
+</div></section>
+
+<section class="hour" id="hour"><div class="hs"><div id="him"></div>
+<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#1b0b0c80" stroke="#ffffff45" stroke-width="3"/><circle id="arc" cx="60" cy="60" r="54" fill="none" stroke="#eccdb2" stroke-width="5" stroke-dasharray="339.3" stroke-dashoffset="339.3"/></svg><b><span id="min">0</span><small>minutes</small></b></div>
+<div class="w"><div class="in" id="ht" aria-live="polite"></div></div></div></section>
+
+<section class="book" id="book"><div class="in"><h2>Pick your hour.</h2>
+<div class="days" id="days" role="group" aria-label="Day"></div><div class="times" id="times" role="group" aria-label="Time"></div>
+<p class="yours" id="yours" aria-live="polite"></p>
+<div class="go"><button class="btn" data-wa>Ask for this time</button><button class="btn l" id="cal">Put it in my calendar</button></div>
+<p class="eg">Example prices and made-up free times. Nothing here books anything, though the calendar button does work.</p>
+<div class="why"><b>Why it's here</b>People book facials at eleven at night, when you're not answering. They pick a time, you get a message, and you say yes in the morning.</div>
+</div></section>
+
+<section class="roomy"><img src="img/room.webp" alt="A small treatment room with pink walls, a bed with a grey blanket and a tall window" loading="lazy"><div class="in"><h2>One room. One of you at a time.</h2>
+<dl><dt>Parking</dt><dd>Right outside, free after six.</dd><dt>First visit</dt><dd>Come ten minutes early and we'll talk about your skin, allergies and anything you're using.</dd><dt>Bring</dt><dd>Nothing. Leave the make-up on, we'll take it off.</dd><dt>If you need to cancel</dt><dd>Tell us the day before and it costs you nothing.</dd></dl>
+<div class="why"><b>Why it's here</b>These are the four things people message to ask. Answer them once here. Qualifications and insurance go next to them, once we've seen the certificates.</div></div></section>
+
+<section class="end"><img src="img/silk.webp" alt="" loading="lazy"><div class="in"><h2>Your phone can wait outside.</h2><a class="btn" href="#book">See free times</a>
+<div class="why"><b>Want one like this?</b>Your room, your treatments, your prices, on your own web address. Real reviews only, and only when you approve them. You see a free draft before you pay. <a href="/start/">Get my free draft</a></div></div></section>
+</main>
+<footer><div class="in"><p style="font-size:20px"><a href="/start/" style="color:var(--skin);font-weight:700;display:inline-block;padding:9px 0">Want a site like this? Get a free draft</a></p>
+<p>Orris &amp; Linnet is a made-up studio. This is a demo by Standage Digital, and nothing you tap is sent anywhere.</p>
+<p>The treatment room is an AI-generated picture. Other photos from Unsplash: Pawel Czerwinski, Kelsey Curtis, ibnu ihza, Bharath Kumar, Anna Keibalo, kimia kazemi, Katherine Hanlon, Dominique Rivas. The people shown have no link to this demo.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../kit/demo.js"></script>
+<script>
+/* 1. cream you can push around: a small grid of nudges bends the photo, then slowly settles back */
+(()=>{const c=$('#gl'),box=$('#cream'),g=c.getContext('webgl',{antialias:false,alpha:false});if(!g)return;const GW=40,GH=72,X=new Float32Array(GW*GH),Y=new Float32Array(GW*GH),B=new Uint8Array(GW*GH*4);
+const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},P=g.createProgram();
+g.attachShader(P,sh(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+g.attachShader(P,sh(g.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D im,gr;uniform vec2 sc,of;uniform float t;
+vec4 G(vec2 p){vec2 s=vec2(${GW}.,${GH}.),q=p*s-.5,f=fract(q),i=floor(q);f=f*f*(3.-2.*f);return texture2D(gr,(i+.5+f)/s);}
+void main(){vec4 n=G(v);vec2 d=(n.rg-.50196)*.56;vec2 w=vec2(sin(v.y*5.+t*.5)+sin(v.y*9.-t*.31)*.5,cos(v.x*4.+t*.42))*.0065;vec2 u=(v-d+w)*sc+of;vec3 k=texture2D(im,u).rgb;float l=(n.b-.50196);k+=l*vec3(.62,.52,.44)+max(0.,l-.12)*.5;k*=1.+(w.x+w.y)*3.;k=pow(clamp(k,0.,1.),vec3(.72));k=mix(vec3(dot(k,vec3(.33))),k,1.12);gl_FragColor=vec4(k,1.);}`));
+g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return;g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(P,'p');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+const U=n=>g.getUniformLocation(P,n),tex=u=>{g.activeTexture(g.TEXTURE0+u);g.bindTexture(g.TEXTURE_2D,g.createTexture());[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(k=>g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE));[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER].forEach(k=>g.texParameteri(g.TEXTURE_2D,k,g.LINEAR))};
+g.uniform1i(U('im'),0);g.uniform1i(U('gr'),1);let W,H,see=true,ready=false,touched=false,im=box.querySelector('img');
+function size(){const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75);W=r.width;H=r.height;c.width=W*d;c.height=H*d;g.viewport(0,0,c.width,c.height);const ir=im.naturalWidth/im.naturalHeight,cr=W/H,sx=cr>ir?1:cr/ir,sy=cr>ir?ir/cr:1;g.uniform2f(U('sc'),sx*.9,sy*.9);g.uniform2f(U('of'),(1-sx*.9)/2,(1-sy*.9)*.62)}
+function push(px,py,dx,dy){const cx=px/W*GW,cy=py/H*GH,r=W<700?5.6:4,ry=r*(GH/H)/(GW/W);for(let j=Math.max(0,cy-ry*2.4|0);j<Math.min(GH,cy+ry*2.4);j++)for(let i=Math.max(0,cx-r*2.4|0);i<Math.min(GW,cx+r*2.4);i++){const u=(i+.5-cx)/r,w=(j+.5-cy)/ry,q=Math.exp(-(u*u+w*w)),k=j*GW+i;X[k]=clamp(X[k]+dx/W*q*1.15,-.32,.32);Y[k]=clamp(Y[k]+dy/H*q*1.15,-.32,.32)}}
+im.decode().catch(()=>{}).then(()=>{tex(0);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);tex(1);size();ready=true;c.style.opacity=1;go()});
+let last=null;const at=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+box.addEventListener('pointermove',e=>{const n=at(e);if(last){const dx=n[0]-last[0],dy=n[1]-last[1];if(!touched&&Math.hypot(dx,dy)>2){touched=true;go();setTimeout(()=>$('#hint').textContent='Softer than it looks.',900)}const s=Math.ceil(Math.hypot(dx,dy)/14)||1;for(let i=1;i<=s;i++)push(last[0]+dx*i/s,last[1]+dy*i/s,dx/s,dy/s)}last=n});
+box.addEventListener('pointerdown',e=>{last=at(e);go()});['pointerup','pointercancel','pointerleave'].forEach(t=>box.addEventListener(t,()=>last=null));
+new IntersectionObserver(e=>{see=e[0].isIntersecting;if(see&&ready)go()}).observe(box);let w0=innerWidth;addEventListener('resize',()=>{if(ready&&(innerWidth!==w0||Math.abs(box.offsetHeight-H)>4)){w0=innerWidth;size()}});
+let gp=null,raf=0,t0=0,pt=0;function go(){if(!raf)raf=requestAnimationFrame(f)}
+function f(t){raf=0;if(!see)return;t0=t0||t;const dk=Math.exp(-Math.min(.1,(t-pt)/1000)*.4);pt=t;t=(t-t0)/1000;if(!touched&&!calm&&t<14){const q=t*1.15,n=[W*(.5+.34*Math.sin(q)),H*(.6+.2*Math.sin(q*1.7))];if(gp)push(n[0],n[1],(n[0]-gp[0])*.85,(n[1]-gp[1])*.85);gp=n}
+ for(let k=0;k<X.length;k++){X[k]*=dk;Y[k]*=dk}
+ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=j*GW+i,l=i?k-1:k,r=i<GW-1?k+1:k,u=j?k-GW:k,d=j<GH-1?k+GW:k;const s=-(X[r]-X[l])*1.5-(Y[d]-Y[u])*2.4;B[k*4]=128+X[k]*395;B[k*4+1]=128+Y[k]*395;B[k*4+2]=clamp(128+s*255,0,255);B[k*4+3]=255}
+ g.activeTexture(g.TEXTURE1);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,GW,GH,0,g.RGBA,g.UNSIGNED_BYTE,B);g.uniform1f(U('t'),calm?0:t);g.drawArrays(g.TRIANGLES,0,3);if(!calm||touched)go()}})();
+
+/* 2. how it feels, and what we'd do */
+const T=[['tight','serum','The Drink',60,62,'A cleanse, then a cool gel left on while we work on your shoulders, then a heavy cream pressed in. You\'ll leave a bit shiny. Let it sink in.'],
+['dull','smear','The Polish',50,55,'A slow, gentle scrub, warm cloths, then a light cream. Good the week before something you\'ll be photographed at.'],
+['shiny','silk','The Reset',45,48,'A proper cleanse and a clay mask where you need it, not where you don\'t. We won\'t strip your face and call it clean.'],
+['tired','press','The Long One',75,78,'Mostly hands. Face, scalp, neck and shoulders. Plenty of people fall asleep, and we let them.'],
+['no idea','swirl','The First Hour',60,50,'We look, we ask, then do a simple facial and tell you what we\'d skip. You don\'t need to know anything before you come.']];
+let pick=0,ready=false;$('#txs').innerHTML=T.map(t=>`<img class="tx" src="img/${t[1]}.webp" alt="" loading="lazy">`).join('');$('#words').innerHTML=T.map((t,i)=>`<button data-i="${i}">${t[0]}</button>`).join('');
+function feel(i){pick=i;$$('.tx').forEach((e,k)=>e.classList.toggle('on',k===i));$$('#words button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const t=T[i];$('#rx').innerHTML=`<h3>${t[2]}</h3><div class="m">${t[3]} minutes, £${t[4]}</div><p>${t[5]}</p><a class="btn" href="#book">Find a time</a>`;if(ready)say()}
+$('#words').onclick=e=>{const b=e.target.closest('button');if(b)feel(+b.dataset.i)};feel(0);
+
+/* 3. the hour */
+const HR=[[0,'room','50% 50%','Coat off. Phone off.','There\'s tea if you want it, and quiet if you don\'t.'],[12,'press','50% 40%','Warm hands first.','A slow cleanse, then your neck and jaw, where most people keep the week.'],[30,'mask','50% 45%','The mask goes on.','Cool, then warm, then you stop noticing it.'],[45,'still','62% 50%','We stop talking.','Ten minutes with the lights right down. This is the bit people come back for.'],[60,'glow','50% 40%','Sit up slowly.','No hard sell at the till. If you ask what to use at home, we\'ll tell you.']];
+$('#him').innerHTML=HR.map((h,i)=>`<img src="img/${h[1]}.webp" alt="" loading="lazy" style="object-position:${h[2]};${i?'clip-path:circle(0% at 50% 44%)':''}">`).join('');
+(()=>{const s=$('#hour'),im=$$('#him img');let ix=-1;const f=()=>{const r=s.getBoundingClientRect();if(r.top>innerHeight*1.5||r.bottom<-99)return;const n=HR.length-1,p=through(s)*n,i=Math.min(n,Math.floor(p+.42)),a=Math.min(n-1,Math.floor(p));im.forEach((e,k)=>{if(!k)return;const q=clamp((p-k+.72)/.6);e.style.clipPath=`circle(${(q*q*(3-2*q)*112).toFixed(1)}% at 50% 44%)`;e.style.scale=1.16-.16*clamp(p-k+.8)});
+ const m=Math.round(HR[a][0]+(HR[a+1][0]-HR[a][0])*clamp(p-a));$('#min').textContent=m;$('#arc').style.strokeDashoffset=339.3*(1-m/60);if(i!==ix){ix=i;$('#ht').innerHTML=`<h2>${HR[i][3]}</h2><p>${HR[i][4]}</p>`}};addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()})();
+
+/* 4. pick a time */
+const DS=[];{const n=new Date;n.setHours(0,0,0,0);for(let i=1;i<=18;i++){const d=new Date(n);d.setDate(d.getDate()+i);const md=(d.getMonth()+1)*100+d.getDate(),shut=[0,1].includes(d.getDay())||[1225,1226,101].includes(md);DS.push({d,shut,t:shut?[]:['9:30','11:00','12:30','2:15','4:00','5:30','7:00'].filter((_,k)=>(d.getDate()*7+k*5)%11>4)})}}
+while(!DS[0].t.length)DS.shift();
+let di=DS.findIndex(d=>d.t.length),ti=0;const am=t=>t+(+t.split(':')[0]>=9?'am':'pm').replace(/am/,t.startsWith('12')?'pm':'am');
+$('#days').innerHTML=DS.map((o,i)=>`<button data-i="${i}" ${o.t.length?'':'disabled'} aria-label="${o.d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}${o.t.length?'':', closed'}">${o.d.toLocaleDateString('en-GB',{weekday:'short'})}<b>${o.d.getDate()}</b>${o.t.length?o.d.toLocaleDateString('en-GB',{month:'short'}):o.shut?'Closed':'Full'}</button>`).join('');
+function say(){const o=DS[di],t=T[pick];$$('#days button').forEach((b,i)=>b.setAttribute('aria-pressed',i===di));$('#times').innerHTML=o.t.map((x,i)=>`<button data-t="${i}" aria-pressed="${i===ti}">${am(x)}</button>`).join('');$('#yours').textContent=`${t[2]}, ${o.d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} at ${am(o.t[ti])}. ${t[3]} minutes, £${t[4]}.`}ready=true;
+$('#days').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){di=+b.dataset.i;ti=0;say()}};$('#times').onclick=e=>{const b=e.target.closest('button');if(b){ti=+b.dataset.t;say()}};say();
+$('#cal').onclick=()=>{const o=DS[di],t=T[pick],[h,m]=o.t[ti].split(':').map(Number),s=new Date(o.d);s.setHours(h<9?h+12:h,m);const z=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00',e=new Date(+s+t[3]*6e4);
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Standage Digital//Demo//EN','BEGIN:VEVENT','UID:demo-'+Date.now()+'@standagedigital.co.uk','DTSTAMP:'+z(new Date),'DTSTART:'+z(s),'DTEND:'+z(e),`SUMMARY:DEMO: ${t[2]} at Orris & Linnet`,'DESCRIPTION:From a demo website. This is not a real booking.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='orris-linnet-demo.ics';document.body.append(a);a.click();a.remove();toast('Saved as a calendar file. It\'s marked DEMO, so delete it after.')};
+</script>
+</body>
+</html>
