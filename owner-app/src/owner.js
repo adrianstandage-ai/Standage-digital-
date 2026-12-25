@@ -4,6 +4,7 @@ import { KEYS, clean, loadContent, saveContent, undoContent } from "./content.js
 import { mediaItem } from "./public.js";
 import { report } from "./report.js";
 import { vapid } from "./notify.js";
+import { handleCrm } from "./crm.js";
 const TYPES = { "image/jpeg": "photo", "image/png": "photo", "image/webp": "photo", "video/mp4": "video", "video/quicktime": "video", "video/webm": "video" };
 const ID = /^[a-f0-9]{16}$/;
 
@@ -13,6 +14,11 @@ export async function handleOwner(request, env, url, me) {
   if (!mine) return fail("site", 403);
   const site = mine.site, day = londonDay(), at = new Date().toISOString(), db = env.DB;
 
+  if (p === "/api/crm") {              // customers and money: the owner's own, never the support login's
+    if (mine.role !== "owner") return fail("role", 403);
+    if (!(await db.prepare("SELECT crm FROM sites WHERE slug=?").bind(site).first())?.crm) return fail("off", 403);
+    return get || post ? handleCrm(request, env, site, me.email) : fail("method", 405);
+  }
   if (p === "/api/me" && get) {
     const s = await db.prepare("SELECT * FROM sites WHERE slug=?").bind(site).first(), { content, at: when } = await loadContent(env, site);
     const [enq, rev, med, log] = (await db.batch([
@@ -21,14 +27,14 @@ export async function handleOwner(request, env, url, me) {
       db.prepare("SELECT * FROM media WHERE site=? ORDER BY created_at DESC LIMIT 300").bind(site),
       db.prepare("SELECT id,day,text FROM worklog WHERE site=? ORDER BY day DESC LIMIT 5").bind(site)])).map(r => r.results);
     return json({ ok: true, demo: !!env.DEMO, email: me.email, person: mine.person || "", role: mine.role, sites: me.sites.map(x => ({ slug: x.site, name: x.name })),
-      site: { slug: s.slug, name: s.name, url: s.url, phone: s.phone, googleReview: s.google_review, theme: parse(s.theme, {}) },
+      site: { slug: s.slug, name: s.name, url: s.url, phone: s.phone, googleReview: s.google_review, theme: parse(s.theme, {}), crm: !!s.crm && mine.role === "owner", crmLink: mine.role === "owner" ? s.crm_link || "" : "" },
       content, updated: when, enquiries: enq, reviews: rev, photos: med.map(x => mediaItem(env, url.origin, x)), work: log, today: day });
   }
   if (p === "/api/report" && get) return json({ ok: true, ...(await report(env, site, url.searchParams.get("month"))) });
   if (p === "/api/push" && get) return json({ ok: true, key: (await vapid(env)).pub });
   if (p === "/api/alert" && get) {
-    const w = (await db.prepare("SELECT name FROM enquiries WHERE site=? AND status='new' ORDER BY created_at DESC").bind(site).all()).results, r = await db.prepare("SELECT COUNT(*) AS n FROM reviews WHERE site=? AND status='pending'").bind(site).first();
-    return json(w.length ? { title: w.length === 1 ? `${w[0].name} got in touch` : `${w.length} people are waiting`, body: w.length === 1 ? "Tap to reply" : w.slice(0, 3).map(x => x.name).join(", "), go: "enquiries" } : r.n ? { title: "You have a new review", body: "Tap to read and approve it", go: "website/reviews" } : { title: mine.name, body: "Open your app", go: "" });
+    const w = (await db.prepare("SELECT name FROM enquiries WHERE site=? AND status='new' ORDER BY created_at DESC").bind(site).all()).results, y = mine.role === "owner" && await db.prepare("SELECT q.id,q.total,c.name FROM quotes q JOIN jobs j ON j.quote=q.id JOIN customers c ON c.id=q.customer WHERE q.site=? AND q.decided_by='them' AND q.decided_day>=? AND j.day='' AND j.status='booked' ORDER BY j.created_at DESC LIMIT 1").bind(site, londonDay(Date.now() - 864e5)).first(), r = await db.prepare("SELECT COUNT(*) AS n FROM reviews WHERE site=? AND status='pending'").bind(site).first();
+    return json(y ? { title: `${y.name} said yes to £${y.total}`, body: "Tap to book it in", go: "quote/" + y.id } : w.length ? { title: w.length === 1 ? `${w[0].name} got in touch` : `${w.length} people are waiting`, body: w.length === 1 ? "Tap to reply" : w.slice(0, 3).map(x => x.name).join(", "), go: "enquiries" } : r.n ? { title: "You have a new review", body: "Tap to read and approve it", go: "website/reviews" } : { title: mine.name, body: "Open your app", go: "" });
   }
   if (p === "/api/photo" && request.method === "PUT") {
     const ct = (request.headers.get("content-type") || "").split(";")[0].toLowerCase(), kind = TYPES[ct], len = +(request.headers.get("content-length") || 0);
@@ -65,7 +71,7 @@ export async function handleOwner(request, env, url, me) {
       e.value = d.status === "won" ? Math.round(num(d.value, 0, 9999999) * 100) / 100 : null;
     } else return fail("op");
     await db.prepare("UPDATE enquiries SET status=?,value=?,note=?,read_at=?,replied_at=?,closed_day=? WHERE id=? AND site=?").bind(e.status, e.value, e.note, e.read_at, e.replied_at, e.closed_day, e.id, site).run();
-    const { site: _s, closed_day: _c, ...item } = e;
+    const { site: _s, closed_day: _c, customer: _k, ...item } = e;
     return json({ ok: true, item });
   }
   if (p === "/api/review") {

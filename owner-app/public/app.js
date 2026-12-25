@@ -1,10 +1,11 @@
 /* Owner app, front end. One page, no build step. Screens are plain functions that return html; taps go through ACT. */
+import { makeCrm } from "./crm.js";
 const ADRIAN = "447751435993";                                   // Adrian's WhatsApp, for "ask for a change"
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], app = $("#app");
 const { clock, money, state, on: hoursOn, days: DAYS } = window.SD;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, one = (n, a, b) => n === 1 ? a : b;
-const I = { home: "M4 11.5 12 5l8 6.5V20h-5.5v-5.5h-5V20H4z", chat: "M4 5h16v11H10l-4.5 4v-4H4z", site: "M4 5h16v14H4zM4 9.5h16M7 7.2h.01M10 7.2h.01", chart: "M5 20v-7M12 20V5M19 20v-10", back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", find: "M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM16 16l4.5 4.5", down: "M6 9l6 6 6-6", plus: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6 6 18", phone: "M6.5 4h3l1.5 4.5-2 1.5a11 11 0 0 0 5 5l1.5-2L20 14.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z", mail: "M4 6h16v12H4zM4 7l8 6 8-6" };
+const I = { home: "M4 11.5 12 5l8 6.5V20h-5.5v-5.5h-5V20H4z", chat: "M4 5h16v11H10l-4.5 4v-4H4z", site: "M4 5h16v14H4zM4 9.5h16M7 7.2h.01M10 7.2h.01", chart: "M5 20v-7M12 20V5M19 20v-10", people: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.4a3.5 3.5 0 0 1 0 6.2M18 14.5c2.1.8 3.5 2.800 3.5 5.5", diary: "M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4", cash: "M17 7.5C16.300 5.9 14.9 5 13 5c-2.5 0-4 1.6-4 4v6.5c0 1.700-.8 3-2.2 3.5H17.5M6.5 12.5H14", back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", find: "M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM16 16l4.5 4.5", down: "M6 9l6 6 6-6", plus: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6 6 18", phone: "M6.5 4h3l1.5 4.5-2 1.5a11 11 0 0 0 5 5l1.5-2L20 14.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z", mail: "M4 6h16v12H4zM4 7l8 6 8-6" };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 let S = null, site = "", draft = null, timer;
 try { site = localStorage.getItem("sd-site") || ""; } catch {}
@@ -28,6 +29,7 @@ async function load() {
   const t = S.site.theme, st = document.documentElement.style;
   for (const [k, v] of [["--ink", t.ink], ["--accent", t.accent], ["--on", t.onAccent], ["--tint", t.tint]]) if (/^#[0-9a-f]{6}$/i.test(v || "")) st.setProperty(k, v); else st.removeProperty(k);
   try { if (t.photo) localStorage.setItem("sd-pic", new URL(t.photo, location.href).href); } catch {}
+  if (S.site.crm) try { S.crm = await api("crm"); } catch (e) { S.site.crm = false; toast(e.message, 1); }
   document.title = S.site.name;
   return true;
 }
@@ -50,7 +52,8 @@ const BANK = [["2026-12-25", "Christmas Day"], ["2026-12-28", "Boxing Day bank h
 
 /* ---------- screens ---------- */
 const TABS = [["", "home", "Home"], ["enquiries", "chat", "Enquiries"], ["website", "site", "Website"], ["report", "chart", "Report"]];
-const tabs = k => { const i = TABS.findIndex(t => t[0] === k), w = waiting().length, r = pend().length; return `<div class="tabs"><nav style="--t:${i}" aria-label="Main"><i></i>${TABS.map((t, j) => `<a href="#${t[0]}"${i === j ? ' aria-current="page"' : ""}>${ic(t[1])}${t[2]}${j === 1 && w ? `<b aria-label="${w} waiting">${w}</b>` : j === 2 && r ? `<b aria-label="${r} to check">${r}</b>` : ""}</a>`).join("")}</nav></div>`; };
+const CTABS = [["", "home", "Home"], ["people", "people", "People"], ["diary", "diary", "Diary"], ["money", "cash", "Money"], ["website", "site", "Website"]];
+const tabs = k => { const T = S.site.crm ? CTABS : TABS, i = T.findIndex(t => t[0] === (S.site.crm ? { enquiries: "people", report: "" }[k] ?? k : k)), w = waiting().length, r = pend().length; return `<div class="tabs"><nav style="--t:${i};--c:${T.length}" aria-label="Main"><i></i>${T.map((t, j) => `<a href="#${t[0]}"${i === j ? ' aria-current="page"' : ""}>${ic(t[1])}${t[2]}${j === 1 && w ? `<b aria-label="${w} waiting">${w}</b>` : t[0] === "website" && r ? `<b aria-label="${r} to check">${r}</b>` : ""}</a>`).join("")}</nav></div>`; };
 const person = e => `<li class="${[e.read_at ? "" : "un", e.status === "new" && Date.now() - Date.parse(e.created_at) > 864e5 ? "late" : ""].join(" ")}"><a href="#enquiries/${e.id}"><strong>${esc(e.name)}</strong><time>${e.status === "won" ? money(e.value) : ago(e.created_at)}</time><p>${esc(e.message || e.service || "No message")}</p></a></li>`;
 const count = n => ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][n] || n;
 
@@ -60,12 +63,13 @@ function nextOff() {              // the next bank holiday within three weeks th
   return BANK.find(([d]) => { const n = daysBetween(S.today, d); return n >= 0 && n <= 21 && !skip.includes(d) && !S.content.hours.special.some(s => s.date === d) && S.content.hours.week[(at(d).getUTCDay() + 6) % 7]; });
 }
 function home() {
-  const w = [...waiting()].reverse(), st = state(S.content.hours), off = nextOff(), n = w.length, t = S.site.theme;
+  const w = [...waiting()].reverse(), st = state(S.content.hours), off = nextOff(), n = w.length, t = S.site.theme, more = S.site.crm ? CRM.todo().length : 0;
   app.innerHTML = tabs("") + `<header class="hero">${t.photo ? `<img src="${esc(t.photo)}" alt="" style="object-position:${esc(t.focus || "50% 50%")}">` : ""}<div class="top"><div class="nm">${esc(S.site.name)}${st ? `<span class="st${st.open ? " on" : ""}">${st.text}</span>` : ""}</div><span class="tops"><button class="me" data-a="find" aria-label="Find anything">${ic("find")}</button><button class="me" data-a="account" aria-label="Your account">${esc((S.person || S.site.name)[0])}</button></span></div>
-  <div class="slab">${n ? `<h1>${count(n)} ${one(n, "person is", "people are")} waiting for you.</h1><a class="btn" href="#enquiries/${w[0].id}">Answer ${esc(first(w[0].name))}</a>` : `<h1>You're all caught up.</h1><p>Nobody is waiting for an answer.</p>`}</div></header>
+  <div class="slab">${n ? `<h1>${count(n)} ${one(n, "person is", "people are")} waiting for you.</h1><a class="btn" href="#enquiries/${w[0].id}">Answer ${esc(first(w[0].name))}</a>` : `<h1>${more ? "Everyone's had an answer." : "You're all caught up."}</h1><p>${more ? `${count(more)} ${one(more, "thing", "things")} to do below.` : "Nobody is waiting for an answer."}</p>`}</div></header>
   ${n ? `<div class="in"><ul class="people">${w.slice(0, 4).map(person).join("")}</ul></div>` : ""}
   ${off ? `<section class="ask"><div class="in"><h2>${esc(off[1])} is ${daysBetween(S.today, off[0]) === 0 ? "today" : daysBetween(S.today, off[0]) === 1 ? "tomorrow" : daysBetween(S.today, off[0]) < 7 ? wd(off[0]) : "on " + dm(off[0], { day: "numeric", month: "long" })}. Are you closed?</h2><div class="two"><button class="btn" data-a="shut" data-d="${off[0]}" data-l="${esc(off[1])}">Yes, closed</button><button class="btn o" data-a="openday" data-d="${off[0]}">No, open</button></div></div></section>` : ""}
-  <a class="sofar" href="#report" style="margin-top:${off || !n ? 0 : 34}px" id="sofar"><div class="in"><p>Visits to your website in the last 30 days</p><div class="n" id="sv">&nbsp;</div></div><div id="sg" style="height:142px"></div><div class="in trio" id="st" style="min-height:130px"></div></a>
+  ${S.site.crm ? CRM.homeMid() : S.site.crmLink ? `<section class="ask" style="background:none"><div class="in"><h2>Customers, quotes and invoices</h2><p style="margin:12px 0 20px">They're in your back office, for both businesses.</p><a class="btn" href="${esc(S.site.crmLink)}">Open your back office</a></div></section>` : ""}
+  <a class="sofar" href="#report" style="margin-top:${off || !n || S.site.crm || S.site.crmLink ? 0 : 34}px" id="sofar"><div class="in"><p>Visits to your website in the last 30 days</p><div class="n" id="sv">&nbsp;</div></div><div id="sg" style="height:142px"></div><div class="in trio" id="st" style="min-height:130px"></div></a>
   ${intl(S.site.phone) === ADRIAN ? "" : `<section class="ade"><div class="in"><div class="hd"><img src="img/adrian.webp" alt="Adrian"><h2>${S.work.length ? "What Adrian's done for you" : "Need something changed?"}</h2></div>${S.work.length ? `<ul class="done">${S.work.slice(0, 4).map(x => `<li><time>${dm(x.day)}</time><span>${esc(x.text)}</span></li>`).join("")}</ul>` : `<p style="margin:18px 0 24px">Send Adrian a message and he'll sort it.</p>`}<button class="btn o" data-a="adrian" style="width:100%">Ask Adrian for a change</button></div></section>`}`;
   sofar();
 }
@@ -108,8 +112,8 @@ function enquiry(id) {
     : e.status === "lost" ? `<section class="got"><div class="in"><h2>Not this time.</h2><p style="margin:12px 0">These things change. If they come back, tap below.</p><button class="txt" data-a="unwon">I got the job after all</button></div></section>` : "";
   const chat = `<section class="chat"><div class="in"><h2 style="font-size:32px;margin-bottom:16px">${done ? "Message " + esc(first(e.name)) + " again" : "Your reply"}</h2><div class="chips">${R.map((r, i) => `<button data-a="chip" data-i="${i}" aria-pressed="${!done && !i}">${r[0]}</button>`).join("")}</div><div class="bub"><textarea id="msg" rows="3" aria-label="Your reply">${esc(done ? "Hi " + first(e.name) + ", " : R[0][1])}</textarea></div>
   ${e.phone && mobile(e.phone) ? `<button class="btn g" style="width:100%" data-a="send" data-v="wa">Send on WhatsApp</button>` : e.email ? `<button class="btn g" style="width:100%" data-a="send" data-v="email">Send by email</button>` : ""}<div class="alt">${e.phone ? `<button class="btn o" data-a="send" data-v="call">Call</button>` : ""}${e.phone && mobile(e.phone) ? `<button class="btn o" data-a="send" data-v="sms">Text</button>` : ""}${e.email && mobile(e.phone) ? `<button class="btn o" data-a="send" data-v="email">Email</button>` : ""}</div></div></section>`;
-  app.innerHTML = tabs("enquiries") + `<header class="who"><div class="in"><a class="back" href="#enquiries">${ic("back")}Everyone</a><h1>${esc(e.name)}</h1><p>${when(e.created_at)}, ${SRC[e.source] || "from your site"}</p></div></header>
-  <main><div class="in"><p class="said">${esc(e.message || "They didn't leave a message.")}</p><p class="facts">${facts.map(f => `<span>${esc(f)}</span>`).join("")}</p></div>${done ? got + chat : chat}
+  app.innerHTML = tabs("enquiries") + `<header class="who"><div class="in"><a class="back" href="#${S.site.crm ? "people" : "enquiries"}">${ic("back")}${S.site.crm ? "People" : "Everyone"}</a><h1>${esc(e.name)}</h1><p>${when(e.created_at)}, ${SRC[e.source] || "from your site"}</p></div></header>
+  <main><div class="in"><p class="said">${esc(e.message || "They didn't leave a message.")}</p><p class="facts">${facts.map(f => `<span>${esc(f)}</span>`).join("")}</p>${S.site.crm ? CRM.onEnquiry(e) : ""}</div>${done ? got + chat : chat}
   <div class="in"><div class="fld"><label for="note">Your notes</label><textarea id="note" rows="2" placeholder="Only you see these">${esc(e.note || "")}</textarea></div><p style="margin:26px 0 60px;display:flex;justify-content:space-between;flex-wrap:wrap">${done ? `<button class="txt" data-a="unreply">Move back to waiting</button>` : `<button class="txt" data-a="replied">I've already replied</button>`}<button class="txt" style="color:var(--stop)" data-a="del">Delete</button></p></div></main>`;
   const m = $("#msg"), n = $("#note"), fit = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; };
   [m, n].forEach(t => { fit(t); t.oninput = () => fit(t); }); document.fonts.ready.then(() => { if (m.isConnected) fit(m); });
@@ -263,10 +267,11 @@ const PLACES = [["Change a price", "Website, Prices", "website/prices", "price c
 function hunt(q) {
   const w = q.toLowerCase().split(/\s+/).filter(Boolean), digits = q.replace(/\D/g, ""), has = t => w.every(x => t.includes(x));
   const go1 = PLACES.filter(p => !w.length || has((p[0] + " " + p[3]).toLowerCase())).map(p => `<button class="row" data-a="goto" data-g="${p[2]}"><strong>${p[0]}</strong><em>${ic("next")}</em><p>${p[1]}</p></button>`);
-  if (!w.length) return go1.slice(0, 8).join("");
+  if (S.site.crm) go1.unshift(...CRM.places.filter(p => !w.length || has((p[0] + " " + p[3]).toLowerCase())).map(p => `<button class="row" data-a="goto" data-g="${p[2]}"><strong>${p[0]}</strong><em>${ic("next")}</em><p>${p[1]}</p></button>`));
+  if (!w.length) return go1.slice(0, 12).join("");
   const who = S.enquiries.filter(e => has([e.name, e.email, e.message, e.service, e.note, e.phone].join(" ").toLowerCase()) || (digits.length > 3 && intl(e.phone).includes(digits.replace(/^0/, "")))).slice(0, 30).map(e => `<button class="row" data-a="goto" data-g="enquiries/${e.id}"><strong>${esc(e.name)}</strong><em>${{ new: "Waiting", replied: "Replied", won: money(e.value), lost: "Didn't happen" }[e.status]}</em><p>${esc(e.message || e.phone || e.email)}</p></button>`);
   const pr1 = S.content.prices.items.filter(i => has((i.name + " " + i.note).toLowerCase())).map(i => `<button class="row" data-a="goto" data-g="website/prices"><strong>${esc(i.name)}</strong><em>${money(i.amount)}</em><p>Your price${i.unit ? ", " + esc(i.unit) : ""}</p></button>`);
-  return [...who, ...pr1, ...go1].join("") || `<p style="font-size:22px;margin:26px 0">Nothing found for “${esc(q)}”. Try fewer letters.</p>${intl(S.site.phone) === ADRIAN ? "" : `<button class="btn o" style="width:100%" data-a="adrian">Ask Adrian</button>`}`;
+  return [...(S.site.crm ? CRM.find(w, digits, has) : []), ...who, ...pr1, ...go1].join("") || `<p style="font-size:22px;margin:26px 0">Nothing found for “${esc(q)}”. Try fewer letters.</p>${intl(S.site.phone) === ADRIAN ? "" : `<button class="btn o" style="width:100%" data-a="adrian">Ask Adrian</button>`}`;
 }
 function login(email) {
   let pic = ""; try { pic = localStorage.getItem("sd-pic") || ""; } catch {}
@@ -283,19 +288,23 @@ function login(email) {
 const go = h => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
 const pr = b => +b.closest(".pr").dataset.n, wk = b => +b.closest(".wk").dataset.i;
 async function special(date, label, open) { const v = structuredClone(S.content.hours); v.special = v.special.filter(s => s.date !== date); if (!open) v.special.push({ date, label, open: null }); S.content.hours = (await api("content", { key: "hours", value: v })).value; }
-function open(kind, e) {
-  const t = $("#msg").value.trim(), u = { wa: `https://wa.me/${intl(e.phone)}?text=${encodeURIComponent(t)}`, sms: `sms:${e.phone.replace(/\s/g, "")}?&body=${encodeURIComponent(t)}`, call: `tel:${e.phone.replace(/\s/g, "")}`, email: `mailto:${e.email}?subject=${encodeURIComponent(S.site.name)}&body=${encodeURIComponent(t)}` }[kind];
+function open(kind, e, t = $("#msg").value.trim()) {
+  const u = { wa: `https://wa.me/${intl(e.phone)}?text=${encodeURIComponent(t)}`, sms: `sms:${e.phone.replace(/\s/g, "")}?&body=${encodeURIComponent(t)}`, call: `tel:${e.phone.replace(/\s/g, "")}`, email: `mailto:${e.email}?subject=${encodeURIComponent(S.site.name)}&body=${encodeURIComponent(t)}` }[kind];
   if (S.demo) return toast({ wa: "Practice copy. The real one opens WhatsApp with this message ready to send.", sms: "Practice copy. The real one opens your texts.", call: "Practice copy. The real one rings them.", email: "Practice copy. The real one opens your email." }[kind]);
   if (kind === "wa") window.open(u, "_blank", "noopener"); else location.href = u;
 }
+function csv(what, rows) {
+  const cell = v => { v = String(v ?? "").replace(/\r?\n/g, " "); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };      // the ' stops a spreadsheet running it as a sum
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" })); a.download = `${S.site.slug}-${what}-${S.today}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast(`${rows.length - 1} saved to your downloads`);
+}
+function party(big, small) {
+  const d = document.createElement("div"); $("#toast").className = ""; d.className = "party"; d.setAttribute("role", "status"); d.innerHTML = `<div class="n">${big}</div><p>${esc(small)}</p>`; document.body.append(d);
+  const end = () => { if (d.classList.contains("out")) return; d.classList.add("out"); setTimeout(() => d.remove(), calm ? 0 : 460); }; d.onclick = end; setTimeout(end, 2600);
+}
 const ACT = {
   find() { sheet(`<label for="fq"><h2>Find anything</h2></label><input id="fq" type="search" autocomplete="off" placeholder="A name, a number, a price..."><div id="fr">${hunt("")}</div>`); const i = $("#fq"); i.oninput = () => $("#fr").innerHTML = hunt(i.value.trim()); i.focus({ preventScroll: true }); },
-  goto(b) { const g = b.dataset.g; closeSheet(); if (g[0] === "@") ACT[g.slice(1)](); else go(g); },
-  csv() {
-    const cell = v => { v = String(v ?? "").replace(/\r?\n/g, " "); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };      // the ' stops a spreadsheet running it as a sum
-    const rows = [["Date", "Name", "Phone", "Email", "Asked for", "Message", "Price seen", "Result", "Worth", "Notes"], ...S.enquiries.map(e => [e.day, e.name, e.phone, e.email, e.service, e.message, e.quoted, { new: "Waiting", replied: "Replied", won: "Won", lost: "Didn't happen" }[e.status], e.value, e.note])];
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" })); a.download = `${S.site.slug}-enquiries-${S.today}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast(`${S.enquiries.length} ${one(S.enquiries.length, "enquiry", "enquiries")} saved to your downloads`);
-  },
+  goto(b) { const g = b.dataset.g; closeSheet(); if (g[0] === "@") { const [f, k] = g.slice(1).split(":"); ACT[f]({ dataset: { k } }); } else go(g); },
+  csv() { csv("enquiries", [["Date", "Name", "Phone", "Email", "Asked for", "Message", "Price seen", "Result", "Worth", "Notes"], ...S.enquiries.map(e => [e.day, e.name, e.phone, e.email, e.service, e.message, e.quoted, { new: "Waiting", replied: "Replied", won: "Won", lost: "Didn't happen" }[e.status], e.value, e.note])]); },
   again: () => boot(), account, close: closeSheet, relog: () => login(), print: () => print(), adrian() { const u = `https://wa.me/${ADRIAN}?text=${encodeURIComponent(`Hi Adrian, could you change something on the ${S.site.name} website? `)}`; S.demo ? toast("Practice copy. The real one opens a WhatsApp to Adrian.") : window.open(u, "_blank", "noopener"); },
   async shut(b) { await special(b.dataset.d, b.dataset.l, false); route(true); toast("Done. Your website says you're closed that day."); },
   openday(b) { const k = "sd-off-" + S.site.slug; try { localStorage.setItem(k, JSON.stringify([...(JSON.parse(localStorage.getItem(k)) || []), b.dataset.d])); } catch {} route(true); toast("Right. Your hours stay as they are."); },
@@ -308,9 +317,10 @@ const ACT = {
   won() { const e = cur(), v = e.value || e.quoted || 50, g = $(".got"); g.innerHTML = `<div class="in"><h2>What's it worth?</h2><div class="worth"><button class="pm" data-a="wstep" data-d="-1" aria-label="Less">&minus;</button><label class="n">£<input id="wv" inputmode="decimal" value="${v}" aria-label="Amount in pounds"></label><button class="pm" data-a="wstep" data-d="1" aria-label="More">+</button></div><button class="btn a" style="width:100%" data-a="wsave">Save it</button></div>`; const i = $("#wv"); (i.oninput = () => i.style.width = Math.max(1.2, i.value.length + .2) + "ch")(); g.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); },
   wstep(b) { const i = $("#wv"), v = parseFloat(i.value) || 0, s = v >= 200 ? 10 : 5; i.value = Math.max(0, +b.dataset.d > 0 ? Math.floor(v / s) * s + s : Math.ceil(v / s) * s - s); i.oninput(); },
   async wsave() {
-    const e = cur(), v = parseFloat($("#wv").value.replace(/[^\d.]/g, "")) || 0; if (!(await status(e, "won", v))) return;
-    const t = S.enquiries.filter(x => x.status === "won").reduce((a, x) => a + x.value, 0), d = document.createElement("div"); $("#toast").className = ""; d.className = "party"; d.setAttribute("role", "status"); d.innerHTML = `<div class="n">${money(v)}</div><p>${esc(first(e.name))} is a customer. That makes ${money(t)} from your website.</p>`; document.body.append(d);
-    enquiry(e.id); const end = () => { if (d.classList.contains("out")) return; d.classList.add("out"); setTimeout(() => d.remove(), calm ? 0 : 460); }; d.onclick = end; setTimeout(end, 2600);
+    const e = cur(), v = parseFloat($("#wv").value.replace(/[^\d.]/g, "")) || 0, was = e.status; if (!(await status(e, "won", v))) return;
+    if (S.site.crm && was !== "won") { const c = await ACT.cfrom(); S.crm.jobs.push((await api("crm", { op: "job.save", customer: c.id, item: { title: e.service || "Job", amount: v } })).job); }
+    const t = S.enquiries.filter(x => x.status === "won").reduce((a, x) => a + x.value, 0); enquiry(e.id);
+    party(money(v), `${first(e.name)} is a customer. That makes ${money(t)} from your website.${S.site.crm && was !== "won" ? " The job is in your diary, ready for a day." : ""}`);
   },
   async del() { const e = cur(); sheet(`<h2>Delete ${esc(first(e.name))}?</h2><p style="margin:14px 0 26px">Their message and phone number are removed for good.</p><div class="two"><button class="btn" style="background:var(--stop)" data-a="delyes">Delete</button><button class="btn o" data-a="close">Keep</button></div>`); },
   async delyes() { const e = cur(); await api("enquiry", { id: e.id, op: "delete" }); S.enquiries = S.enquiries.filter(x => x !== e); closeSheet(); go("enquiries"); toast("Deleted"); },
@@ -357,12 +367,15 @@ app.addEventListener("input", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
+const CRM = makeCrm({ get S() { return S; }, $, $$, app, esc, ic, one, money, api, toast, sheet, closeSheet, go, ago, dm, wd, at, first, intl, mobile, count, SRC, clock, tabs, person, waiting, cur, calm, ACT, party, csv, message: open, route: x => route(x), fresh: load });
+
 /* ---------- moving around ---------- */
 let leaving = false;
 function route(stay) {
-  if (!S) return; closeSheet(); const [a, b] = location.hash.slice(1).split("/");
+  if (!S) return; closeSheet(); const [a, b, c, d] = location.hash.slice(1).split("/");
   if (!(a === "website" && b)) draft = null;
-  ({ enquiries: () => b ? enquiry(b) : enquiries(), website: () => b ? edit(b) : website(), report: () => reportView(b) })[a]?.() ?? (["enquiries", "website", "report"].includes(a) || home());
+  if (S.site.crm && CRM.screens[a]) CRM.screens[a](b, c, d);
+  else ({ enquiries: () => b ? enquiry(b) : enquiries(), website: () => b ? edit(b) : website(), report: () => reportView(b) })[a]?.() ?? (["enquiries", "website", "report"].includes(a) || home());
   if (!stay) scrollTo(0, 0);
 }
 addEventListener("hashchange", e => {
@@ -374,6 +387,6 @@ addEventListener("hashchange", e => {
   }
   route();
 });
-document.addEventListener("visibilitychange", async () => { if (document.hidden || !S || draft || document.activeElement?.matches("input,textarea") || $(".sheet,.view,.party")) return; const was = JSON.stringify([S.enquiries, S.reviews, S.content]); if (await load() && JSON.stringify([S.enquiries, S.reviews, S.content]) !== was) { for (const k in reps) delete reps[k]; route(true); } });
+document.addEventListener("visibilitychange", async () => { if (document.hidden || !S || draft || /^#(quote|invoice|job)\/(new|.*edit)|^#job/.test(location.hash) || document.activeElement?.matches("input,textarea") || $(".sheet,.view,.party")) return; const was = JSON.stringify([S.enquiries, S.reviews, S.content, S.crm]); if (await load() && JSON.stringify([S.enquiries, S.reviews, S.content, S.crm]) !== was) { for (const k in reps) delete reps[k]; route(true); } });
 async function boot() { app.innerHTML = `<div class="load"></div>`; if (window.sdReady) await window.sdReady; if (await load()) route(); app.removeAttribute("aria-busy"); if ("serviceWorker" in navigator && S && !S.demo) navigator.serviceWorker.register("sw.js").catch(() => {}); }
 boot();
