@@ -1,0 +1,18 @@
+/* Shared by the demo sites: the "made-up business" strip, notes for owners, pop-up message. Each page sets the --k colours. */
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+img{display:block;max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--k-focus,#1b6fd0);outline-offset:3px}
+.demo{position:relative;z-index:30;height:54px;padding:0 12px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--k-bg,#111);color:var(--k-fg,#fff);font-size:15px;line-height:1.25}
+.demo button{min-height:44px;padding:0 14px;border-radius:var(--k-r,10px);background:color-mix(in srgb,var(--k-fg,#fff) 16%,transparent);font-weight:600;white-space:nowrap}
+.demo button[aria-pressed=true]{background:var(--k-ac,#fff);color:var(--k-on,#111)}
+.why{display:none;max-width:540px;margin:20px 0 0;padding:14px 18px;background:#1b5fc4;color:#fff;font-size:17px;line-height:1.42;letter-spacing:0;border-radius:4px 14px 14px 14px;text-align:left;font-weight:400}
+.why b{display:block}.why a{font-weight:700}
+.notes .why{display:block}
+#toast{position:fixed;z-index:60;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:460px;margin:auto;padding:15px 18px;border-radius:12px;background:#0f1418;color:#fff;font-size:17px;line-height:1.4;box-shadow:0 14px 40px #0007;opacity:0;transform:translateY(14px);transition:.3s;pointer-events:none}
+#toast.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
