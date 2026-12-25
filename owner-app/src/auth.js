@@ -41,8 +41,8 @@ async function login(request, env, url, ctx) {
     const made = await env.DB.prepare("INSERT INTO logins(email,code_hash,link_hash,tries,expires) VALUES(?,?,?,0,?) ON CONFLICT(email) DO UPDATE SET code_hash=excluded.code_hash,link_hash=excluded.link_hash,tries=0,expires=excluded.expires WHERE logins.expires<? OR logins.tries>=5 RETURNING email").bind(key, await codeHash(env, email, code), await sha(link), t + 900, t + 840).first();
     if (!made) return json({ ok: true });
     const to = `${new URL(env.APP_URL).origin}/api/verify?t=${link}`;
-    ctx.waitUntil(mail(env, email, `${code} is your login code`, `Your code for ${m.name}: ${code}\n\nOr open this link: ${to}\n\nIt works once, for 15 minutes. If you didn't ask for it, ignore this email.`,
-      `<p>Your code for ${esc(m.name)}:</p><p style="font-size:44px;font-weight:800;letter-spacing:8px;margin:8px 0">${code}</p><p><a href="${to}" style="color:#0b2a33;font-weight:700">Or tap here to log in</a></p><p style="color:#5b6b72;font-size:15px">It works once, for 15 minutes. If you didn't ask for it, ignore this email.</p>`));
+    ctx.waitUntil(mail(env, email, `${code} is your login code`, `Your code for ${m.name}: ${code}\n\nOr open this link: ${to}\n\nUse it in the next 15 minutes. After that you stay logged in, so you won't need a new code each time. If you didn't ask for it, ignore this email.`,
+      `<p>Your code for ${esc(m.name)}:</p><p style="font-size:44px;font-weight:800;letter-spacing:8px;margin:8px 0">${code}</p><p><a href="${to}" style="color:#0b2a33;font-weight:700">Or tap here to log in</a></p><p style="color:#5b6b72;font-size:15px">Use it in the next 15 minutes. After that you stay logged in, so you won't need a new code each time. If you didn't ask for it, ignore this email.</p>`));
   }
   return json({ ok: true });      // same answer either way, so nobody can find out who has an account
 }
