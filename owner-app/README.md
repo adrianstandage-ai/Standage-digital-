@@ -25,3 +25,6 @@ One private app for every client website: see who got in touch and answer them, 
 
 ## Adding a client
 A row in `sites` (their web addresses in `origins`, colours and photo in `theme`), a row in `members` for them, and one for Adrian with role `support`, which lets him switch between sites and log work for their report.
+
+## Monthly invoices
+A row in `plans` raises an invoice on its day each month (`src/plans.js`, run every morning with the rest). A month can't be billed twice. The owner picks, for each one, whether it's emailed to the customer or waits for their tap. The email choice only opens up once `MAIL_MODE` is `resend`, because until then emails only reach Adrian. Demo, tests and the live app share the same rule (`reaches` in `src/notify.js`).

@@ -1,14 +1,18 @@
 /* Emails and phone alerts. A failed email or alert never loses the enquiry: it is saved first. */
 import { parse, esc } from "./util.js";
 const wrap = html => `<div style="font:19px/1.5 system-ui,Arial,sans-serif;color:#0b2a33;max-width:540px">${html}</div>`;
-export async function mail(env, to, subject, text, html) {
-  if (env.MAIL_MODE === "log") { console.log(`MAIL to ${to}: ${subject}\n${text}`); return; }
-  if (env.MAIL_MODE === "service") { const r = await env.MAILER.send({ to, subject, text, html: wrap(html) }); if (!r.ok) console.error("mail not sent:", r.error); return; }
+/* Until the sending address is set up (MAIL_MODE "resend"), emails only reach Adrian, so nothing may promise to email a customer. */
+export const reaches = env => env.MAIL_MODE !== "service";
+/* Says whether it went. as: {from, reply}, for an email that goes to a client's customer in the client's name. */
+export async function mail(env, to, subject, text, html, as = {}) {
+  if (env.MAIL_MODE === "log") { console.log(`MAIL to ${to}: ${subject}\n${text}`); return true; }
+  if (env.MAIL_MODE === "service") { const r = await env.MAILER.send({ to, subject, text, html: wrap(html) }); if (!r.ok) console.error("mail not sent:", r.error); return !!r.ok; }
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + env.RESEND_API_KEY },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, text, html: wrap(html) })
+    body: JSON.stringify({ from: as.from ? env.MAIL_FROM.replace(/^[^<]*(?=<)/, `"${as.from.replace(/["\\\r\n<>]/g, "")}" `) : env.MAIL_FROM, ...(as.reply ? { reply_to: as.reply } : {}), to: [to], subject, text, html: wrap(html) })
   });
   if (!r.ok) console.error("mail failed", r.status, (await r.text().catch(() => "")).slice(0, 200));
+  return r.ok;
 }
 export const button = (href, label) => `<p style="margin:24px 0"><a href="${esc(href)}" style="display:block;text-align:center;background:#0b2a33;color:#fff;font-weight:700;font-size:20px;padding:18px;border-radius:14px;text-decoration:none">${esc(label)}</a></p>`;
 export const owners = async (env, site) => (await env.DB.prepare("SELECT email FROM members WHERE site=? AND role='owner'").bind(site).all()).results.map(r => r.email);

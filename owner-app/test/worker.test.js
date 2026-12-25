@@ -190,3 +190,37 @@ test("someone from the free draft form keeps their business name when they becom
   const e = (await call("/api/me", { cookie: ann })).json.enquiries.find(x => x.name === "Bea"), c = (await crm(ann, "customer.from", { id: e.id })).json.customer;
   assert.equal(c.note, "Business: Bea's Bakes");
 });
+test("monthly invoices: raised once a month, on their day, sent by themselves only if the owner chose that", async () => {
+  const real = Date.now, at = d => Date.now = () => Date.parse(d + "T08:00:00Z"), morning = async d => { at(d); mails.length = 0; await worker.scheduled({}, env); };
+  const bills = id => db.prepare("SELECT no,supplied,day,due,total,sent_day,lines FROM invoices WHERE plan=? ORDER BY supplied").all(id), raw = id => db.prepare("SELECT * FROM plans WHERE id=?").get(id);
+  try {
+    at("2027-01-20"); ann = await login("ann@x.com", "7.7"); bob = await login("bob@x.com", "7.8"); ade = await login("ade@x.com", "7.9");
+    const c = (await crm(ann, "customer.save", { item: { name: "Mia Test", email: "mia@example.test" } })).json.customer, bare = (await crm(ann, "customer.save", { item: { name: "No Email" } })).json.customer;
+    const q = (await crm(ann, "quote.save", { customer: c.id, lines: [{ what: "Website", price: 149 }, { what: "Keep it live (first month)", price: 35 }] })).json.quote; await crm(ann, "quote.answer", { id: q.id, yes: true });
+    const item = { what: "Keep it live", amount: 35, next: "2027-01-31" }, make = (who, cust, i, more = {}) => crm(who, "plan.save", { customer: cust, item: { ...item, ...i }, ...more });
+    for (const [bad, why] of [[{ what: "" }, "what"], [{ amount: 0 }, "amount"], [{ next: "2027-01-20" }, "next"], [{ next: "2027-02-31" }, "next"], [{ next: "2029-01-01" }, "next"]]) assert.equal((await make(ann, c.id, bad)).json.error, why);
+    assert.equal((await make(bob, c.id)).json.error, "customer"); assert.equal((await make(ade, c.id)).status, 403);
+    const tap = (await make(ann, c.id, {}, { quote: q.id })).json.plan, auto = (await make(ann, c.id, { what: "Chat box", amount: 15, auto: true })).json.plan, none = (await make(ann, bare.id, { auto: true, next: "2027-02-10" })).json.plan;
+    assert.equal(tap.auto, 0); assert.equal(auto.auto, 1); assert.equal(none.auto, 0, "nobody to email"); assert.equal((await make(ann, c.id, {}, { quote: q.id })).status, 409, "one per quote");
+    for (const op of ["plan.stop", "plan.save"]) assert.notEqual((await crm(bob, op, { id: tap.id, item })).status, 200); assert.equal((await call("/api/crm", { cookie: bob })).json.plans.length, 0);
+
+    await morning("2027-01-30"); assert.equal(bills(tap.id).length, 0);
+    await morning("2027-01-31"); const [one] = bills(tap.id), [two] = bills(auto.id); assert.equal(one.total, 35); assert.equal(one.due, "2027-02-07"); assert.equal(one.sent_day, null); assert.match(one.lines, /Keep it live, January 2027/); assert.equal(two.sent_day, "2027-01-31"); assert.notEqual(one.no, two.no);
+    const toMia = mails.filter(m => /to mia@/.test(m)); assert.equal(toMia.length, 1); assert.match(toMia[0], /£15[^]*\/d\/[a-f0-9]{32}/); assert.ok(mails.some(m => /to ann@x.com: 1 monthly invoice is ready to send/.test(m)));
+    assert.match((await call("/api/alert", { cookie: ann })).json.title + "|monthly", /monthly/);
+    await morning("2027-01-31"); assert.equal(bills(tap.id).length, 1, "a second run bills nobody twice"); assert.equal(mails.filter(m => /to mia@|monthly/.test(m)).length, 0);
+    await morning("2027-02-28"); await morning("2027-03-31"); assert.deepEqual(bills(tap.id).map(b => b.supplied), ["2027-01-31", "2027-02-28", "2027-03-31"]); assert.equal(raw(tap.id).next, "2027-04-30");
+
+    // a cancelled month stays cancelled; a changed price only touches what comes next; stopped is stopped
+    ann = await login("ann@x.com", "7.10"); const mar = (await call("/api/crm", { cookie: ann })).json.invoices.find(i => i.plan === tap.id && i.supplied === "2027-03-31"); await crm(ann, "invoice.cancel", { id: mar.id });
+    assert.equal((await crm(ann, "plan.save", { id: tap.id, item: { ...item, amount: 40, next: "2027-04-30" } })).json.plan.amount, 40); await crm(ann, "plan.stop", { id: auto.id });
+    await morning("2027-04-30"); assert.deepEqual(bills(tap.id).map(b => b.total), [35, 35, 35, 40]); assert.equal(raw(tap.id).next, "2027-05-31"); assert.equal(bills(auto.id).length, 3); assert.equal((await crm(ann, "plan.save", { id: auto.id, item })).status, 409);
+
+    // while emails only reach Adrian, nothing is marked as sent, and the choice isn't offered
+    const got = []; env.MAIL_MODE = "service"; env.MAILER = { send: async m => { got.push(m.to); return { ok: false, error: "recipient" }; } };
+    assert.equal((await call("/api/crm", { cookie: ann })).json.emails, false); assert.equal((await crm(ann, "plan.save", { id: tap.id, item: { ...item, next: "2027-05-31", auto: true } })).json.plan.auto, 0);
+    db.prepare("UPDATE plans SET auto=1 WHERE id=?").run(tap.id); await morning("2027-05-31"); assert.equal(bills(tap.id).at(-1).sent_day, null); assert.ok(!got.includes("mia@example.test"));
+
+    await crm(ann, "customer.forget", { id: c.id }); assert.equal(raw(tap.id), undefined); assert.equal(bills(tap.id).length, 5, "invoices stay for tax");
+  } finally { Date.now = real; env.MAIL_MODE = "log"; delete env.MAILER; }
+});

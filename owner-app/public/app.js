@@ -387,6 +387,6 @@ addEventListener("hashchange", e => {
   }
   route();
 });
-document.addEventListener("visibilitychange", async () => { if (document.hidden || !S || draft || /^#(quote|invoice|job)\/(new|.*edit)|^#job/.test(location.hash) || document.activeElement?.matches("input,textarea") || $(".sheet,.view,.party")) return; const was = JSON.stringify([S.enquiries, S.reviews, S.content, S.crm]); if (await load() && JSON.stringify([S.enquiries, S.reviews, S.content, S.crm]) !== was) { for (const k in reps) delete reps[k]; route(true); } });
+document.addEventListener("visibilitychange", async () => { if (document.hidden || !S || draft || /^#(quote|invoice|job)\/(new|.*edit)|^#(job|plan)/.test(location.hash) || document.activeElement?.matches("input,textarea") || $(".sheet,.view,.party")) return; const was = JSON.stringify([S.enquiries, S.reviews, S.content, S.crm]); if (await load() && JSON.stringify([S.enquiries, S.reviews, S.content, S.crm]) !== was) { for (const k in reps) delete reps[k]; route(true); } });
 async function boot() { app.innerHTML = `<div class="load"></div>`; if (window.sdReady) await window.sdReady; if (await load()) route(); app.removeAttribute("aria-busy"); if ("serviceWorker" in navigator && S && !S.demo) navigator.serviceWorker.register("sw.js").catch(() => {}); }
 boot();
