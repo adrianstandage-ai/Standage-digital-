@@ -149,16 +149,16 @@ g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return;g.useProgram(
 const U=n=>g.getUniformLocation(P,n),tex=u=>{g.activeTexture(g.TEXTURE0+u);g.bindTexture(g.TEXTURE_2D,g.createTexture());[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(k=>g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE));[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER].forEach(k=>g.texParameteri(g.TEXTURE_2D,k,g.LINEAR))};
 g.uniform1i(U('im'),0);g.uniform1i(U('gr'),1);let W,H,see=true,ready=false,touched=false,im=box.querySelector('img');
 function size(){const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75);W=r.width;H=r.height;c.width=W*d;c.height=H*d;g.viewport(0,0,c.width,c.height);const ir=im.naturalWidth/im.naturalHeight,cr=W/H,sx=cr>ir?1:cr/ir,sy=cr>ir?ir/cr:1;g.uniform2f(U('sc'),sx*.9,sy*.9);g.uniform2f(U('of'),(1-sx*.9)/2,(1-sy*.9)*.62)}
-function push(px,py,dx,dy){const cx=px/W*GW,cy=py/H*GH,r=W<700?5.6:4,ry=r*(GH/H)/(GW/W);for(let j=Math.max(0,cy-ry*2.4|0);j<Math.min(GH,cy+ry*2.4);j++)for(let i=Math.max(0,cx-r*2.4|0);i<Math.min(GW,cx+r*2.4);i++){const u=(i+.5-cx)/r,w=(j+.5-cy)/ry,q=Math.exp(-(u*u+w*w)),k=j*GW+i;X[k]=clamp(X[k]+dx/W*q*.85,-.3,.3);Y[k]=clamp(Y[k]+dy/H*q*.85,-.3,.3)}}
+function push(px,py,dx,dy){const cx=px/W*GW,cy=py/H*GH,r=W<700?5.6:4,ry=r*(GH/H)/(GW/W);for(let j=Math.max(0,cy-ry*2.4|0);j<Math.min(GH,cy+ry*2.4);j++)for(let i=Math.max(0,cx-r*2.4|0);i<Math.min(GW,cx+r*2.4);i++){const u=(i+.5-cx)/r,w=(j+.5-cy)/ry,q=Math.exp(-(u*u+w*w)),k=j*GW+i;X[k]=clamp(X[k]+dx/W*q*1.15,-.32,.32);Y[k]=clamp(Y[k]+dy/H*q*1.15,-.32,.32)}}
 im.decode().catch(()=>{}).then(()=>{tex(0);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);tex(1);size();ready=true;c.style.opacity=1;go()});
 let last=null;const at=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 box.addEventListener('pointermove',e=>{const n=at(e);if(last){const dx=n[0]-last[0],dy=n[1]-last[1];if(!touched&&Math.hypot(dx,dy)>2){touched=true;go();setTimeout(()=>$('#hint').textContent='Softer than it looks.',900)}const s=Math.ceil(Math.hypot(dx,dy)/14)||1;for(let i=1;i<=s;i++)push(last[0]+dx*i/s,last[1]+dy*i/s,dx/s,dy/s)}last=n});
 box.addEventListener('pointerdown',e=>{last=at(e);go()});['pointerup','pointercancel','pointerleave'].forEach(t=>box.addEventListener(t,()=>last=null));
 new IntersectionObserver(e=>{see=e[0].isIntersecting;if(see&&ready)go()}).observe(box);let w0=innerWidth;addEventListener('resize',()=>{if(ready&&(innerWidth!==w0||Math.abs(box.offsetHeight-H)>4)){w0=innerWidth;size()}});
-let gp=null,raf=0,t0=0;function go(){if(!raf)raf=requestAnimationFrame(f)}
-function f(t){raf=0;if(!see)return;t0=t0||t;t=(t-t0)/1000;if(!touched&&!calm&&t<14){const q=t*1.15,n=[W*(.5+.34*Math.sin(q)),H*(.6+.2*Math.sin(q*1.7))];if(gp)push(n[0],n[1],(n[0]-gp[0])*.85,(n[1]-gp[1])*.85);gp=n}
- for(let k=0;k<X.length;k++){X[k]*=.9885;Y[k]*=.9885}
- for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=j*GW+i,l=i?k-1:k,r=i<GW-1?k+1:k,u=j?k-GW:k,d=j<GH-1?k+GW:k;const s=-(X[r]-X[l])*1.5-(Y[d]-Y[u])*2.4;B[k*4]=128+X[k]*420;B[k*4+1]=128+Y[k]*420;B[k*4+2]=clamp(128+s*255,0,255);B[k*4+3]=255}
+let gp=null,raf=0,t0=0,pt=0;function go(){if(!raf)raf=requestAnimationFrame(f)}
+function f(t){raf=0;if(!see)return;t0=t0||t;const dk=Math.exp(-Math.min(.1,(t-pt)/1000)*.4);pt=t;t=(t-t0)/1000;if(!touched&&!calm&&t<14){const q=t*1.15,n=[W*(.5+.34*Math.sin(q)),H*(.6+.2*Math.sin(q*1.7))];if(gp)push(n[0],n[1],(n[0]-gp[0])*.85,(n[1]-gp[1])*.85);gp=n}
+ for(let k=0;k<X.length;k++){X[k]*=dk;Y[k]*=dk}
+ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=j*GW+i,l=i?k-1:k,r=i<GW-1?k+1:k,u=j?k-GW:k,d=j<GH-1?k+GW:k;const s=-(X[r]-X[l])*1.5-(Y[d]-Y[u])*2.4;B[k*4]=128+X[k]*395;B[k*4+1]=128+Y[k]*395;B[k*4+2]=clamp(128+s*255,0,255);B[k*4+3]=255}
  g.activeTexture(g.TEXTURE1);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,GW,GH,0,g.RGBA,g.UNSIGNED_BYTE,B);g.uniform1f(U('t'),calm?0:t);g.drawArrays(g.TRIANGLES,0,3);if(!calm||touched)go()}})();
 
 /* 2. how it feels, and what we'd do */

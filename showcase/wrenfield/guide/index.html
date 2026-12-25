@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Wrenfield guest guide (demo)</title>
+<meta name="theme-color" content="#0b1620">
+<link rel="stylesheet" href="../style.css?v=2">
+<style>
+body{background:var(--mist)}
+.hd{position:relative;color:#fff;background:var(--night);overflow:hidden;min-height:330px;height:46vh;height:46svh;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 8px) var(--pad) 26px}
+.hd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hd::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,22,32,.5),transparent 40%,rgba(11,22,32,.75))}
+.hd>*:not(img){position:relative;z-index:1}
+.hd .r{display:flex;justify-content:space-between;align-items:center}
+.hd .r a:last-child{padding:12px 0;font-weight:600}
+h1{font-size:clamp(3.8rem,17vw,6.4rem);line-height:.9}
+main{max-width:680px;margin:auto;padding:22px var(--pad) 60px}
+.now{display:grid;gap:12px}
+.k{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;background:var(--white);border:0;border-radius:6px;text-align:left;padding:18px 20px;width:100%;min-height:96px}
+.k span{color:var(--soft);display:block}
+.k span{font-size:1.05rem}
+.k b{font:400 2.2rem/1.1 var(--d);letter-spacing:.01em;overflow-wrap:anywhere}
+.k em{font-style:normal;font-weight:650;background:var(--ink);color:#fff;border-radius:4px;padding:13px 16px;min-width:92px;text-align:center}
+.k.ok em{background:var(--lamp);color:var(--night)}
+.tub{background:var(--night);color:#fff;border-radius:6px;margin-top:12px;padding:24px 20px 26px}
+.tub output{display:block;font:400 4.6rem/1 var(--d);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.tub output span{font-variant-numeric:proportional-nums;margin:0 .015em;position:relative;top:-.06em}
+.tub p{color:#c3d0d5}
+.tub label{display:block}
+.tub strong{color:var(--lamp);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:52px;background:none;margin:8px 0 4px;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:#50626c;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-17px;border-radius:50%;background:var(--lamp);border:0}
+input[type=range]::-moz-range-track{height:4px;background:#50626c}
+input[type=range]::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:var(--lamp);border:0}
+details{border-bottom:1px solid var(--rule)}
+.list{margin-top:40px;border-top:1.5px solid var(--ink)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:78px;font:400 2rem/1.05 var(--d);cursor:pointer;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;transition:transform .25s}
+details[open] summary svg{transform:rotate(45deg)}
+.bd{padding:0 0 28px}
+.bd p+p,.bd p+ol,.bd img+p{margin-top:12px}
+.bd img{border-radius:4px;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:16px}
+.bd ol{padding-left:1.3em}.bd li{padding:5px 0 5px 4px}
+.tick{display:flex;align-items:center;gap:16px;min-height:58px;border-top:1px solid var(--rule);cursor:pointer}
+.tick:first-of-type{border-top:0}
+.tick input{-webkit-appearance:none;appearance:none;width:30px;height:30px;flex:none;margin:0;border:2px solid var(--ink);border-radius:4px;display:grid;place-items:center}
+.tick input:checked{background:var(--door);border-color:var(--door)}
+.tick input:checked::after{content:"";width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(43deg) translate(-1px,-2px)}
+.tick input:checked+span{color:var(--soft);text-decoration:line-through}
+.pl{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--rule)}.pl:first-of-type{border:0}.pl span:last-child{color:var(--soft);text-align:right}
+footer{padding-bottom:calc(env(safe-area-inset-bottom) + 40px)}
+</style>
+</head>
+<body>
+<header class="hd"><img id="pic" src="../p/dusk-p.webp" alt="">
+  <div class="r"><a class="name" href="../">Wrenfield <span>Demo</span></a><a href="../">Back to site</a></div>
+  <div><h1 id="hi">Good evening.</h1><p style="margin-top:12px;font-size:1.2rem">Make yourself at home. Everything’s here.</p></div>
+</header>
+<main>
+  <div class="now">
+    <button class="k" data-c="SlowSunday42"><div><span>Wi-Fi password</span><b>SlowSunday42</b></div><em>Copy</em></button>
+    <button class="k" data-c="2468"><div><span>Key safe by the door</span><b>2468</b></div><em>Copy</em></button>
+  </div>
+  <section class="tub" aria-labelledby="tt">
+    <h2 id="tt" style="font-size:2.4rem;margin-bottom:18px">When do you want the tub?</h2>
+    <label for="rng">In the water at</label><output id="at" for="rng"></output>
+    <input type="range" id="rng" min="660" max="1290" step="15" value="1110">
+    <p>Light it at <strong id="lit">16:00</strong>. Add two logs at <strong id="l1">17:00</strong> and two more at <strong id="l2">17:45</strong>. Stir, check it’s 40° or under, and get in.</p>
+  </section>
+  <div class="list" id="list">
+    <details><summary>Lighting the stove<svg width="26" height="26" stroke="currentColor" stroke-width="2"><path d="M13 3v20M3 13h20"/></svg></summary><div class="bd"><img src="../p/r-fire.webp" alt="The wood stove in the sitting room" loading="lazy"><ol><li>Open the bottom vent all the way.</li><li>Two small logs, kindling on top, one firelighter in the middle.</li><li>Light it and leave the door just ajar for five minutes.</li><li>Shut the door, then close the vent halfway once it’s roaring.</li></ol><p>Logs are in the basket, with more in the porch. Please don’t leave it burning when you go out.</p></div></details>
+    <details><summary>Food and walks<svg width="26" height="26" stroke="currentColor" stroke-width="2"><path d="M13 3v20M3 13h20"/></svg></summary><div class="bd"><p class="pl"><span>Farm shop, best bacon rolls</span><span>5 min drive</span></p><p class="pl"><span>Village pub, book for Sundays</span><span>12 min walk</span></p><p class="pl"><span>Stream loop with the dog</span><span>40 min, from the gate</span></p><p class="pl"><span>Late shop and petrol</span><span>10 min drive</span></p><p style="color:var(--soft)">Examples for the demo. On yours, these are your own favourites.</p></div></details>
+    <details><summary>House rules<svg width="26" height="26" stroke="currentColor" stroke-width="2"><path d="M13 3v20M3 13h20"/></svg></summary><div class="bd"><p>There aren’t many. Four guests and two dogs at most, dogs off the beds, no smoking indoors, and voices down outside after ten.</p><p>In the tub: shower first, no glass, lid on when you’re done, and children only with an adult.</p></div></details>
+    <details><summary>Leaving on Sunday<svg width="26" height="26" stroke="currentColor" stroke-width="2"><path d="M13 3v20M3 13h20"/></svg></summary><div class="bd"><p style="margin-bottom:10px">Out by 10, please. Just these:</p><label class="tick"><input type="checkbox"><span>Dishwasher on</span></label><label class="tick"><input type="checkbox"><span>Towels in the bath</span></label><label class="tick"><input type="checkbox"><span>Stove out, tub lid on</span></label><label class="tick"><input type="checkbox"><span>Windows shut, key back in the safe</span></label><label class="tick"><input type="checkbox"><span>Jam from the hall table. It’s yours</span></label><p id="bye" role="status" style="font:400 1.8rem/1.15 var(--d)"></p></div></details>
+    <details><summary>Something’s not right<svg width="26" height="26" stroke="currentColor" stroke-width="2"><path d="M13 3v20M3 13h20"/></svg></summary><div class="bd"><p>On a real guide, this is a button that rings or messages you. It’s switched off here.</p><p>If anyone’s in danger, call 999.</p></div></details>
+  </div>
+  <div style="display:grid;grid-template-columns:124px 1fr;gap:20px;align-items:center;margin-top:44px"><img src="../p/guide-qr.svg" alt="QR code that opens this guide" style="background:#fff;width:124px;height:124px"><p>This code goes on a card by the kettle. Guests point their camera at it and land here.</p></div>
+</main>
+<footer><p>Demo guide by <a href="https://standagedigital.co.uk">Standage Digital</a>. The cottage, password and code are made up.</p></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},h=new Date().getHours(),day=h>=7&&h<17;
+$('hi').textContent=h>=5&&h<12?'Good morning.':h>=12&&h<17?'Good afternoon.':'Good evening.';
+if(day)$('pic').src='../p/garden-p.webp';
+function old(t){var a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99);var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+document.querySelectorAll('.k').forEach(function(b){b.onclick=function(){var t=b.dataset.c,e=b.querySelector('em'),done=function(ok){e.textContent=ok?'Copied':'Hold to copy';b.classList.toggle('ok',ok);setTimeout(function(){e.textContent='Copy';b.classList.remove('ok')},1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(old(t))});else done(old(t))}});
+var f=function(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)},r=$('rng');
+function tub(){var m=+r.value;$('at').innerHTML=f(m).replace(':','<span>:</span>');$('lit').textContent=f(m-150);$('l1').textContent=f(m-90);$('l2').textContent=f(m-45)}r.oninput=tub;tub();
+var t=[].slice.call(document.querySelectorAll('.tick input'));t.forEach(function(x){x.onchange=function(){$('bye').textContent=t.every(function(y){return y.checked})?'That’s it. Come back soon.':''}});
+})();
+</script>
+</body></html>
