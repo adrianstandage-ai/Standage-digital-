@@ -26,11 +26,16 @@ export function makeInstall({ sheet, closeSheet, toast, ic, redraw, demo }) {
     ${asked ? `<button class="btn o" style="width:100%;margin-top:10px" data-a="close">Not now</button><p class="soft">You can do it later from the button on your main page.</p>` : ""}</div>`);
     document.querySelector("#inst").dataset.asked = asked ? "1" : "";
   };
-  changed = () => { const o = document.querySelector("#inst"); if (o) { if (done()) closeSheet(); else view(o.dataset.asked); } if (!document.querySelector(".sheet") && !!document.querySelector(".put") === done()) redraw(); };
+  changed = () => { const o = document.querySelector("#inst"); if (o && !o.dataset.found) { if (done()) closeSheet(); else view(o.dataset.asked); } if (!document.querySelector(".sheet") && !!document.querySelector(".put") === done()) redraw(); };
+  /* Android often puts a new app in the list of all apps and not on the home screen. A website can't change that, so show how. */
+  const find = () => sheet(`<div id="inst" data-found="1"><img src="img/icon-192.png" alt="" width="104" height="104"><h2>${/Android/.test(navigator.userAgent) ? "Now get it onto your home screen" : "Find this app"}</h2>
+    ${/Android/.test(navigator.userAgent) ? `<p>If the icon isn't there already, your phone has put it with all your other apps.</p><ol><li>Go to your home screen and swipe up to see all your apps</li><li>Look for this picture, called “My website”</li><li>Press and hold it, then tap “Add to Home”, or drag it to where you want it</li></ol>` : phone() ? `<p>Swipe down in the middle of your home screen and type “My website”. Press and hold the icon to drag it where you want it.</p>` : `<p>Search your computer's apps for “My website”. You can pin it from there.</p>`}
+    <button class="btn" style="width:100%" data-a="close">Got it</button><button class="btn o" style="width:100%;margin-top:10px" data-a="instlost">It isn't there</button></div>`);
   return {
-    done, act: {
+    done, find: () => `<div class="grp"><h2>The app on your ${place()}</h2></div><button class="btn o" style="width:100%;margin-top:16px" data-a="instfind">Can't find the icon?</button>`, act: {
+      instfind: find, instlost() { keep.set("sd-installed", null); view(false); },
       install: () => view(false),
-      async inst() { const o = offer; if (!o) return view(false); offer = null; o.prompt(); const { outcome } = await o.userChoice; if (outcome === "accepted") { keep.set("sd-installed", "1"); closeSheet(); redraw(); toast(`Done. Look for it on your ${place()}.`); } else view(false); },
+      async inst() { const o = offer; if (!o) return view(false); offer = null; o.prompt(); const { outcome } = await o.userChoice; if (outcome === "accepted") { keep.set("sd-installed", "1"); closeSheet(); redraw(); if (/Android/.test(navigator.userAgent)) find(); else toast(`Done. Look for it on your ${place()}.`); } else view(false); },
       instdone() { keep.set("sd-installed", "1"); closeSheet(); redraw(); toast(`Lovely. Open it from your ${place()} next time.`); }
     },
     button: () => done() ? "" : `<div class="in"><button class="look put" data-a="install">${ic("plus")}Put this on your ${place()}</button></div>`,

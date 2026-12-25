@@ -63,15 +63,21 @@ function nextOff() {              // the next bank holiday within three weeks th
   let skip = []; try { skip = JSON.parse(localStorage.getItem("sd-off-" + S.site.slug)) || []; } catch {}
   return BANK.find(([d]) => { const n = daysBetween(S.today, d); return n >= 0 && n <= 21 && !skip.includes(d) && !S.content.hours.special.some(s => s.date === d) && S.content.hours.week[(at(d).getUTCDay() + 6) % 7]; });
 }
+/* What a new owner still has to fill in. Each line goes once it's done, and the lot can be put away. */
+function begin() {
+  try { if (localStorage.getItem("sd-begun-" + S.site.slug)) return ""; } catch {}
+  const l = [[S.content.prices?.items?.length, "#website/prices", "Add your prices", "On your website and in your quotes"], [S.content.hours, "#website/hours", "Set your opening hours", "So people know when to ring"], ...(S.site.crm ? CRM.begin() : [])].filter(x => !x[0]);
+  return S.role !== "owner" || !l.length ? "" : `<div class="in"><div class="grp"><h2>Get set up</h2><span>${l.length} left</span></div>${l.map(([, g, a, b]) => `<${g[0] === "#" ? `a href="${g}"` : `button data-a="${g}"`} class="row"><strong>${a}</strong><em>${ic("next")}</em><p>${b}</p></${g[0] === "#" ? "a" : "button"}>`).join("")}<button class="txt" data-a="begun">I don't need these</button></div>`;
+}
 function home() {
-  const w = [...waiting()].reverse(), st = state(S.content.hours), off = nextOff(), n = w.length, t = S.site.theme, more = S.site.crm ? CRM.todo().length : 0;
-  app.innerHTML = tabs("") + `<header class="hero">${t.photo ? `<img src="${esc(t.photo)}" alt="" style="object-position:${esc(t.focus || "50% 50%")}">` : ""}<div class="top"><div class="nm">${esc(S.site.name)}${st ? `<span class="st${st.open ? " on" : ""}">${st.text}</span>` : ""}</div><span class="tops"><button class="me" data-a="find" aria-label="Find anything">${ic("find")}</button><button class="me" data-a="account" aria-label="Your account">${esc((S.person || S.site.name)[0])}</button></span></div>
-  <div class="slab">${n ? `<h1>${count(n)} ${one(n, "person is", "people are")} waiting for you.</h1><a class="btn" href="#enquiries/${w[0].id}">Answer ${esc(first(w[0].name))}</a>` : `<h1>${more ? "Everyone's had an answer." : "You're all caught up."}</h1><p>${more ? `${count(more)} ${one(more, "thing", "things")} to do below.` : "Nobody is waiting for an answer."}</p>`}</div></header>
-  ${INST.button()}
+  const w = [...waiting()].reverse(), st = state(S.content.hours), off = nextOff(), n = w.length, t = S.site.theme, more = S.site.crm ? CRM.todo().length : 0, start = begin(), fresh = start && !S.enquiries.length && !S.crm?.customers.length;
+  app.innerHTML = tabs("") + `<header class="hero${t.photo ? "" : " bare"}">${t.photo ? `<img src="${esc(t.photo)}" alt="" style="object-position:${esc(t.focus || "50% 50%")}">` : ""}<div class="top"><div class="nm">${esc(S.site.name)}${st ? `<span class="st${st.open ? " on" : ""}">${st.text}</span>` : ""}</div><span class="tops"><button class="me" data-a="find" aria-label="Find anything">${ic("find")}</button><button class="me" data-a="account" aria-label="Your account">${esc((S.person || S.site.name)[0])}</button></span></div>
+  <div class="slab">${n ? `<h1>${count(n)} ${one(n, "person is", "people are")} waiting for you.</h1><a class="btn" href="#enquiries/${w[0].id}">Answer ${esc(first(w[0].name))}</a>` : fresh ? `<h1>Welcome${S.person ? ", " + esc(first(S.person)) : ""}.</h1><p>Here's how to get set up.</p>` : `<h1>${more ? "Everyone's had an answer." : "You're all caught up."}</h1><p>${more ? `${count(more)} ${one(more, "thing", "things")} to do below.` : "Nobody is waiting for an answer."}</p>`}</div></header>
+  ${start}${INST.button()}
   ${n ? `<div class="in"><ul class="people">${w.slice(0, 4).map(person).join("")}</ul></div>` : ""}
   ${off ? `<section class="ask"><div class="in"><h2>${esc(off[1])} is ${daysBetween(S.today, off[0]) === 0 ? "today" : daysBetween(S.today, off[0]) === 1 ? "tomorrow" : daysBetween(S.today, off[0]) < 7 ? wd(off[0]) : "on " + dm(off[0], { day: "numeric", month: "long" })}. Are you closed?</h2><div class="two"><button class="btn" data-a="shut" data-d="${off[0]}" data-l="${esc(off[1])}">Yes, closed</button><button class="btn o" data-a="openday" data-d="${off[0]}">No, open</button></div></div></section>` : ""}
   ${S.site.crm ? CRM.homeMid() : S.site.crmLink ? `<section class="ask" style="background:none"><div class="in"><h2>Customers, quotes and invoices</h2><p style="margin:12px 0 20px">They're in your back office, for both businesses.</p><a class="btn" href="${esc(S.site.crmLink)}">Open your back office</a></div></section>` : ""}
-  <a class="sofar" href="#report" style="margin-top:${off || !n || S.site.crm || S.site.crmLink ? 0 : 34}px" id="sofar"><div class="in"><p>Visits to your website in the last 30 days</p><div class="n" id="sv">&nbsp;</div></div><div id="sg" style="height:142px"></div><div class="in trio" id="st" style="min-height:130px"></div></a>
+  <a class="sofar" href="#report" style="margin-top:${off || !n || S.site.crm || S.site.crmLink ? 0 : 34}px" id="sofar"><div class="in"><p>Visits to your website in the last 30 days</p><div class="n" id="sv">&nbsp;</div></div><div id="sg" style="height:142px"></div><div class="in trio" id="st" style="min-height:130px"></div><div class="in more">See this month's report${ic("next")}</div></a>
   ${intl(S.site.phone) === ADRIAN ? "" : `<section class="ade"><div class="in"><div class="hd"><img src="img/adrian.webp" alt="Adrian"><h2>${S.work.length ? "What Adrian's done for you" : "Need something changed?"}</h2></div>${S.work.length ? `<ul class="done">${S.work.slice(0, 4).map(x => `<li><time>${dm(x.day)}</time><span>${esc(x.text)}</span></li>`).join("")}</ul>` : `<p style="margin:18px 0 24px">Send Adrian a message and he'll sort it.</p>`}<button class="btn o" data-a="adrian" style="width:100%">Ask Adrian for a change</button></div></section>`}`;
   sofar(); INST.ask(() => S && !location.hash.slice(1));
 }
@@ -150,7 +156,7 @@ function website() {
 const same = () => JSON.stringify(draft.value) === draft.was;
 const bar = () => { const b = $("#bar"); if (!b) return; b.innerHTML = same() ? draft.saved ? `<span>It's live. <button data-a="undo">Undo</button></span>` : `<span>Change anything below.<br>Nothing goes live until you say.</span>` : `<div class="act"><button class="txt" data-a="cancel">Cancel</button><button class="btn a" data-a="publish">Put it live</button></div>`; };
 const touched = id => draft.item = id;
-const changed = () => { bar(); show(!!draft.item); };
+const changed = () => { draft.moved = true; bar(); show(!!draft.item); };
 function edit(k) {
   if (!PARTS[k]) return go("website"); ready = false;
   const value = k === "photos" || k === "reviews" ? {} : structuredClone(S.content[k] || { week: [[540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020], null, null], special: [] });
@@ -256,7 +262,7 @@ async function account() {
   if (can) on = !!(await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription());
   sheet(`<h2>${esc(S.site.name)}</h2><p class="soft">Logged in as ${esc(S.email)}</p>
   <div class="grp"><h2>Phone alerts</h2><span>${on ? "On" : "Off"}</span></div><p style="margin:14px 0 16px">Your phone buzzes when someone gets in touch.</p>${S.demo ? `<p class="soft">Alerts are switched off in this practice copy.</p>` : can ? `<button class="btn${on ? " o" : ""}" style="width:100%" data-a="${on ? "alertsoff" : "alerts"}">${on ? "Turn alerts off" : "Turn on alerts"}</button>` : `<p class="soft">On an iPhone, add the app to your home screen first and open it from there.</p>`}
-  ${INST.done() ? "" : `<div class="grp"><h2>Open it with one tap</h2></div>${INST.button().replace(`<div class="in">`, "<div>")}`}
+  ${INST.done() ? INST.find() : `<div class="grp"><h2>Open it with one tap</h2></div>${INST.button().replace(`<div class="in">`, "<div>")}`}
   ${S.sites.length > 1 ? `<div class="grp"><h2>Your websites</h2></div>${S.sites.map(s => `<button class="row" data-a="site" data-s="${esc(s.slug)}"><strong>${esc(s.name)}</strong><em>${s.slug === S.site.slug ? "Open now" : ""}</em></button>`).join("")}` : ""}
   ${S.role === "support" ? `<div class="grp"><h2>Log what you did</h2></div><div class="fld" style="padding-top:12px"><textarea id="wl" rows="2" maxlength="300" placeholder="Changed the Christmas hours" aria-label="What you did"></textarea><button class="btn" style="width:100%;margin-top:14px" data-a="log">Add it to their report</button></div>` : ""}
   <div class="grp"><h2>Your records</h2></div><p style="margin:14px 0 16px">Everyone who got in touch, as a file that opens in Excel or Google Sheets. Kept here for two years.</p><button class="btn o" style="width:100%" data-a="csv">Download my enquiries</button>
@@ -264,7 +270,7 @@ async function account() {
 }
 /* one box that finds people, prices and settings, whatever word the owner thinks of */
 const PLACES = [["Change a price", "Website, Prices", "website/prices", "price cost charge rate add remove"], ["Opening hours", "Website, Opening hours", "website/hours", "hours open close times week"], ["Take a day off", "Website, Opening hours", "website/hours", "holiday bank christmas easter closed shut day off away"], ["Put up a notice", "Website, Notice", "website/notice", "notice offer message banner news sale"], ["Add a photo or video", "Website, Photos", "website/photos", "photo picture image video gallery upload job"], ["Read and approve reviews", "Website, Reviews", "website/reviews", "review stars rating feedback approve"], ["Ask for a review", "Website, Reviews", "website/reviews", "review google ask link"],
-  ["This month's report", "Report", "report", "report visits visitors numbers stats traffic google money won"], ["Everyone who got in touch", "Enquiries", "enquiries", "enquiries messages customers leads people quotes contact"], ["Put this app on your home screen", "Your account", "@install", "install add home screen app icon desktop shortcut phone download"], ["Turn on phone alerts", "Your account", "@account", "alerts notifications buzz phone sound"], ["Download my enquiries", "Your account", "@csv", "download export excel spreadsheet backup data"], ["Log out everywhere", "Your account", "@account", "lost stolen phone security log out"], ["Log out", "Your account", "@account", "log out sign password email account"]];
+  ["This month's report", "Report", "report", "report visits visitors numbers stats traffic google money won"], ["Everyone who got in touch", "Enquiries", "enquiries", "enquiries messages customers leads people quotes contact"], ["Put this app on your home screen", "Your account", "@install", "install add home screen app icon desktop shortcut phone download"], ["Find the app's icon on your phone", "Your account", "@instfind", "icon lost missing where app drawer apps list home screen"], ["Turn on phone alerts", "Your account", "@account", "alerts notifications buzz phone sound"], ["Download my enquiries", "Your account", "@csv", "download export excel spreadsheet backup data"], ["Log out everywhere", "Your account", "@account", "lost stolen phone security log out"], ["Log out", "Your account", "@account", "log out sign password email account"]];
 function hunt(q) {
   const w = q.toLowerCase().split(/\s+/).filter(Boolean), digits = q.replace(/\D/g, ""), has = t => w.every(x => t.includes(x));
   const go1 = PLACES.filter(p => !w.length || has((p[0] + " " + p[3]).toLowerCase())).map(p => `<button class="row" data-a="goto" data-g="${p[2]}"><strong>${p[0]}</strong><em>${ic("next")}</em><p>${p[1]}</p></button>`);
@@ -303,6 +309,7 @@ function party(big, small) {
   const end = () => { if (d.classList.contains("out")) return; d.classList.add("out"); setTimeout(() => d.remove(), calm ? 0 : 460); }; d.onclick = end; setTimeout(end, 2600);
 }
 const ACT = {
+  begun() { try { localStorage.setItem("sd-begun-" + S.site.slug, "1"); } catch {} route(true); },
   find() { sheet(`<label for="fq"><h2>Find anything</h2></label><input id="fq" type="search" autocomplete="off" placeholder="A name, a number, a price..."><div id="fr">${hunt("")}</div>`); const i = $("#fq"); i.oninput = () => $("#fr").innerHTML = hunt(i.value.trim()); i.focus({ preventScroll: true }); },
   goto(b) { const g = b.dataset.g; closeSheet(); if (g[0] === "@") { const [f, k] = g.slice(1).split(":"); ACT[f]({ dataset: { k } }); } else go(g); },
   csv() { csv("enquiries", [["Date", "Name", "Phone", "Email", "Asked for", "Message", "Price seen", "Result", "Worth", "Notes"], ...S.enquiries.map(e => [e.day, e.name, e.phone, e.email, e.service, e.message, e.quoted, { new: "Waiting", replied: "Replied", won: "Won", lost: "Didn't happen" }[e.status], e.value, e.note])]); },
@@ -382,7 +389,7 @@ function route(stay) {
 }
 addEventListener("hashchange", e => {
   if (leaving) { leaving = false; return; }
-  if (draft && draft.was && ["prices", "hours", "notice"].includes(draft.key) && !same()) {      // don't lose changes by accident
+  if (draft && draft.was && draft.moved && ["prices", "hours", "notice"].includes(draft.key) && !same()) {      // don't lose changes by accident
     const to = location.hash.slice(1), k = draft.key; leaving = true; history.back(); setTimeout(() => leaving = false, 400);
     sheet(`<h2>You haven't put that live.</h2><p style="margin:14px 0 26px">Your website still shows the old ${{ prices: "prices", hours: "hours", notice: "notice" }[k]}.</p><button class="btn" style="width:100%" id="keep">Go back and finish</button><button class="btn o" style="width:100%;margin-top:10px" id="drop">Leave without changing</button>`);
     $("#keep").onclick = closeSheet; $("#drop").onclick = () => { draft = null; leaving = false; if (location.hash.slice(1) === to) route(); else location.hash = to; }; return;
