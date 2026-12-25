@@ -8,6 +8,7 @@
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "sd-media" }],
   "services": [{ "binding": "MAILER", "service": "sd-reviews", "entrypoint": "Mailer" }],
   "workers_dev": true,
+  "preview_urls": false,
   "triggers": { "crons": ["0 8 * * *"] },
   "vars": { "APP_URL": "https://sd-owner.adrianstandage.workers.dev", "MAIL_MODE": "service", "MAIL_FROM": "Standage Digital <onboarding@resend.dev>" }
 }

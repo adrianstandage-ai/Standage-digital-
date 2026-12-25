@@ -51,7 +51,7 @@ async function walk(name, dev) {
   // taking someone out takes their quotes and jobs, and leaves the invoice
   await at("people"); await p.fill("#cq", "900321"); await p.click("#cl .row"); await p.click(".info ~ [data-a=cedit]"); await fits(); await p.click("[data-a=cforget]"); await p.click("[data-a=cforget]"); await p.waitForSelector("text=Removed"); await at("diary"); assert.ok(!/Test <b>/.test(await p.textContent("#app"))); await at("money"); assert.match(await p.textContent("#app"), /Invoice 1027/); await fits();
   // account, log out and back in
-  await at(""); await p.click("[data-a=account]"); await p.waitForSelector(".sheet [data-a=logout]"); await fits(); await p.click("[data-a=logout]"); await p.waitForSelector("[data-f=email]"); await fits(); await shot("login"); await p.fill("[type=email]", "you@example.com"); await p.click("form .btn"); await p.fill(".code", "12345678"); await p.click("form .btn:not(.txt)"); await p.waitForSelector(".slab");
+  await at(""); await p.click("[data-a=account]"); await p.waitForSelector(".sheet [data-a=logout]"); await fits(); await p.click("[data-a=logoutAll]"); await p.waitForSelector("text=Tap again to log out every"); await fits(); await p.click("[data-a=logoutAll]"); await p.waitForSelector("[data-f=email]"); await fits(); await shot("login"); await p.fill("[type=email]", "you@example.com"); await p.click("form .btn"); await p.fill(".code", "12345678"); await p.click("form .btn:not(.txt)"); await p.waitForSelector(".slab");
   assert.deepEqual(errs, []); await c.close(); return name + ": all good";
 }
 const r = await Promise.allSettled(Object.entries(PHONES).map(([n, d]) => walk(n, d))); await b.close();

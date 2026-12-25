@@ -1,7 +1,7 @@
 // node --test     Runs the real server code against a real SQLite database in memory.
 import { test, before } from "node:test"; import assert from "node:assert/strict"; import { DatabaseSync } from "node:sqlite"; import { readFileSync, readdirSync } from "node:fs";
-import { d1 } from "../demo/d1.js"; import worker from "../src/worker.js"; import { report } from "../src/report.js"; import { londonDay } from "../src/util.js";
-const APP = "https://app.test", SITE = "https://lark.test", env = { APP_URL: APP, MAIL_MODE: "log" }, mails = [], jobs = [], files = new Map();
+import { d1 } from "../demo/d1.js"; import worker from "../src/worker.js"; import { report } from "../src/report.js"; import { londonDay, network } from "../src/util.js";
+const APP = "https://app.test", SITE = "https://lark.test", env = { APP_URL: APP, MAIL_MODE: "log", SALT: "test" }, mails = [], jobs = [], files = new Map();
 const ctx = { waitUntil: p => jobs.push(p) }, log = console.log;
 console.log = s => String(s).startsWith("MAIL") ? mails.push(s) : log(s);
 const settle = async () => { while (jobs.length) await jobs.pop(); };
@@ -10,7 +10,7 @@ const call = async (path, o = {}) => { const h = { "cf-connecting-ip": o.ip || "
   const r = await worker.fetch(new Request(APP + path, { method: o.method || (o.body !== undefined ? "POST" : "GET"), headers: h, body: o.body === undefined ? undefined : typeof o.body === "string" ? o.body : JSON.stringify(o.body) }), env, ctx); await settle();
   return { status: r.status, headers: r.headers, json: await r.clone().json().catch(() => null), text: await r.text() }; };
 const ask = (site, body, o = {}) => call(`/p/${site}/enquiry`, { body, headers: { origin: SITE }, ...o });
-async function login(email, ip) { mails.length = 0; await call("/api/login", { body: { email }, ip }); const code = mails[0].match(/(\d{8}) is your/)[1]; const r = await call("/api/code", { body: { email, code }, ip }); assert.equal(r.status, 200); return r.headers.get("set-cookie").split(";")[0]; }
+async function login(email, ip) { mails.length = 0; await call("/api/login", { body: { email }, ip }); const code = mails[0].match(/(\d{8}) is your/)[1]; const r = await call("/api/code", { body: { email, code }, ip }); assert.equal(r.status, 200); return r.headers.getSetCookie()[0].split(";")[0]; }
 let db, ann, bob, ade;
 before(async () => {
   db = new DatabaseSync(":memory:"); for (const f of readdirSync(new URL("../migrations/", import.meta.url)).sort()) db.exec(readFileSync(new URL("../migrations/" + f, import.meta.url), "utf8"));
@@ -41,6 +41,30 @@ test("login: patient guessing from many addresses is stopped, the emailed link s
     assert.equal((await call("/api/verify", { body: "t=" + link, headers: { "content-type": "application/x-www-form-urlencoded", origin: APP } })).status, 303);
   } finally { Date.now = t; }
 });
+test("login: a stranger using up the allowance can't lock out a phone that has logged in before", async () => {
+  db.prepare("INSERT INTO members(email,site,role) VALUES('dee@x.com','other','support')").run(); const real = Date.now; let clock = real(); Date.now = () => clock;
+  try {
+    const codeIn = () => mails[0].match(/(\d{8}) is your/)[1], bad = async (n, ip) => { let r; for (let i = 0; i < n; i++) r = await call("/api/login", { body: { email: "dee@x.com" }, ip: ip + i }); return r; };
+    mails.length = 0; await call("/api/login", { body: { email: "dee@x.com" }, ip: "6.1" }); const first = codeIn();
+    await call("/api/login", { body: { email: "dee@x.com" }, ip: "6.2" }); assert.equal(mails.length, 1);                             // under a minute: the first code is left alone
+    const r = await call("/api/code", { body: { email: "dee@x.com", code: first }, ip: "6.1" }); const known = r.headers.getSetCookie().find(c => c.startsWith("sd_known=")).split(";")[0];
+    for (let i = 0; i < 6; i++) { clock += 901e3; await bad(4, "7." + i); } assert.equal((await bad(1, "8.")).status, 429);        // the day's allowance is gone for strangers
+    mails.length = 0; assert.equal((await call("/api/login", { body: { email: "dee@x.com" }, ip: "6.3", cookie: known })).status, 200); const mine = codeIn();
+    assert.equal((await call("/api/code", { body: { email: "dee@x.com", code: mine }, ip: "9.9" })).status, 400);                    // that code only works on the known phone
+    assert.equal((await call("/api/code", { body: { email: "dee@x.com", code: mine }, ip: "6.3", cookie: known })).status, 200);
+    assert.equal((await call("/api/login", { body: { email: "dee@x.com" }, ip: "6.4", cookie: "sd_known=" + "a".repeat(64) })).status, 429);
+  } finally { Date.now = real; }
+});
+test("login: the link page names the account and can't be framed; no SALT, no logins", async () => {
+  mails.length = 0; await call("/api/login", { body: { email: "ade@x.com" }, ip: "3.5" }); const link = mails[0].match(/https:\/\/app\.test(\/api\/verify\?t=[a-f0-9]{64})/)[1], r = await call(link);
+  assert.match(r.text, /ade@x\.com/); assert.match(r.headers.get("content-security-policy"), /frame-ancestors 'none'/); assert.equal(r.headers.get("x-content-type-options"), "nosniff");
+  delete env.SALT; try { for (const p of ["login", "code"]) assert.equal((await call("/api/" + p, { body: { email: "ade@x.com", code: "12345678" }, ip: "3.6" })).status, 503); } finally { env.SALT = "test"; }
+});
+test("log out everywhere ends every session for that person only", async () => {
+  db.prepare("INSERT INTO members(email,site,role) VALUES('eve@x.com','other','support')").run(); const real = Date.now, a = await login("eve@x.com", "3.7"); Date.now = () => real() + 61e3;
+  try { const b = await login("eve@x.com", "3.8"); await call("/api/logout", { body: { all: true }, cookie: a }); for (const c of [a, b]) assert.equal((await call("/api/me", { cookie: c })).status, 401); assert.equal((await call("/api/me", { cookie: bob })).status, 200); } finally { Date.now = real; }
+});
+test("one IPv6 home counts as one visitor", () => { assert.equal(network("2a00:23c6:1:2:aaaa:bbbb:cccc:1"), network("2a00:23c6:1:2::9")); assert.notEqual(network("2a00:23c6:1:3::9"), network("2a00:23c6:1:2::9")); assert.equal(network("::1"), "0:0:0:0"); assert.equal(network("1.2.3.4"), "1.2.3.4"); });
 test("the database holds no usable codes or sessions", () => { const tok = ann.split("=")[1]; for (const t of ["sessions", "logins"]) assert.ok(!JSON.stringify(db.prepare("SELECT * FROM " + t).all()).includes(tok)); });
 test("no login, no data; other sites and other origins are refused", async () => {
   assert.equal((await call("/api/me")).status, 401); assert.equal((await call("/api/me", { cookie: ann, site: "other" })).status, 403);

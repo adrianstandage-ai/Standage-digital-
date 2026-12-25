@@ -259,11 +259,11 @@ async function account() {
   ${S.sites.length > 1 ? `<div class="grp"><h2>Your websites</h2></div>${S.sites.map(s => `<button class="row" data-a="site" data-s="${esc(s.slug)}"><strong>${esc(s.name)}</strong><em>${s.slug === S.site.slug ? "Open now" : ""}</em></button>`).join("")}` : ""}
   ${S.role === "support" ? `<div class="grp"><h2>Log what you did</h2></div><div class="fld" style="padding-top:12px"><textarea id="wl" rows="2" maxlength="300" placeholder="Changed the Christmas hours" aria-label="What you did"></textarea><button class="btn" style="width:100%;margin-top:14px" data-a="log">Add it to their report</button></div>` : ""}
   <div class="grp"><h2>Your records</h2></div><p style="margin:14px 0 16px">Everyone who got in touch, as a file that opens in Excel or Google Sheets. Kept here for two years.</p><button class="btn o" style="width:100%" data-a="csv">Download my enquiries</button>
-  <p style="margin-top:44px"><button class="txt" data-a="logout">Log out</button></p>`);
+  <p style="margin-top:44px"><button class="txt" data-a="logout">Log out</button></p><p><button class="txt" data-a="logoutAll">Lost a phone? Log out everywhere</button></p>`);
 }
 /* one box that finds people, prices and settings, whatever word the owner thinks of */
 const PLACES = [["Change a price", "Website, Prices", "website/prices", "price cost charge rate add remove"], ["Opening hours", "Website, Opening hours", "website/hours", "hours open close times week"], ["Take a day off", "Website, Opening hours", "website/hours", "holiday bank christmas easter closed shut day off away"], ["Put up a notice", "Website, Notice", "website/notice", "notice offer message banner news sale"], ["Add a photo or video", "Website, Photos", "website/photos", "photo picture image video gallery upload job"], ["Read and approve reviews", "Website, Reviews", "website/reviews", "review stars rating feedback approve"], ["Ask for a review", "Website, Reviews", "website/reviews", "review google ask link"],
-  ["This month's report", "Report", "report", "report visits visitors numbers stats traffic google money won"], ["Everyone who got in touch", "Enquiries", "enquiries", "enquiries messages customers leads people quotes contact"], ["Turn on phone alerts", "Your account", "@account", "alerts notifications buzz phone sound"], ["Download my enquiries", "Your account", "@csv", "download export excel spreadsheet backup data"], ["Log out", "Your account", "@account", "log out sign password email account"]];
+  ["This month's report", "Report", "report", "report visits visitors numbers stats traffic google money won"], ["Everyone who got in touch", "Enquiries", "enquiries", "enquiries messages customers leads people quotes contact"], ["Turn on phone alerts", "Your account", "@account", "alerts notifications buzz phone sound"], ["Download my enquiries", "Your account", "@csv", "download export excel spreadsheet backup data"], ["Log out everywhere", "Your account", "@account", "lost stolen phone security log out"], ["Log out", "Your account", "@account", "log out sign password email account"]];
 function hunt(q) {
   const w = q.toLowerCase().split(/\s+/).filter(Boolean), digits = q.replace(/\D/g, ""), has = t => w.every(x => t.includes(x));
   const go1 = PLACES.filter(p => !w.length || has((p[0] + " " + p[3]).toLowerCase())).map(p => `<button class="row" data-a="goto" data-g="${p[2]}"><strong>${p[0]}</strong><em>${ic("next")}</em><p>${p[1]}</p></button>`);
@@ -349,7 +349,9 @@ const ACT = {
   mon: b => go("report/" + b.dataset.m), tip: b => b.dataset.g === "account" ? account() : go(b.dataset.g),
   async site(b) { site = b.dataset.s; S = null; closeSheet(); if (await load()) { history.replaceState(null, "", "#"); route(); } },
   async log() { const t = $("#wl").value.trim(); if (!t) return; const r = await api("work", { text: t }); S.work.unshift(r.item); for (const k in reps) delete reps[k]; closeSheet(); route(true); toast("Added to their report"); },
-  async logout() { await api("logout", {}); S = null; site = ""; try { localStorage.removeItem("sd-site"); } catch {} closeSheet(); login(); },
+  async logoutAll(b) { if (b.dataset.sure) { await api("logout", { all: true }); return ACT.left(); } b.dataset.sure = 1; b.textContent = "Tap again to log out every phone and computer"; },
+  async logout() { await api("logout", {}); ACT.left(); },
+  left() { S = null; site = ""; try { localStorage.removeItem("sd-site"); } catch {} closeSheet(); login(); },
   async alerts() {
     if (await Notification.requestPermission() !== "granted") return toast("Alerts are blocked. Allow notifications for this app in your phone's settings.", 1);
     const k = (await api("push")).key, raw = Uint8Array.from(atob(k.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)), reg = await navigator.serviceWorker.ready;
