@@ -1,6 +1,7 @@
 /* Customers, diary, quotes and invoices. Only the site's own owner gets in: Adrian's support login can't.
    `site` comes from the login. Every read and write names it, so one client can never reach another's records. */
 import { json, fail, hex, str, num, parse, body, isEmail, londonDay } from "./util.js";
+import { mail, owners } from "./notify.js";
 import { nextDay, plus } from "../public/forecast.js";
 const ID = /^[a-f0-9]{16}$/, DAY = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, real = d => DAY.test(d || "") && new Date(d + "T12:00:00Z").toISOString().slice(0, 10) === d;
 const pounds = v => Math.round(num(v, 0, 999999) * 100) / 100, REPEATS = ["", "week", "fortnight", "month"], HOW = ["bank", "cash", "card", "other"];
@@ -28,9 +29,9 @@ export async function everything(env, site) {
 }
 
 /* A quote is agreed, by the customer on their page or by the owner. It becomes a job to book in, and its enquiry counts as won. */
-export async function answer(env, site, id, yes, by) {
+export async function answer(env, site, id, yes, by, shown) {        // shown: the lines and total the customer was looking at
   const day = londonDay(), at = new Date().toISOString();
-  const r = await env.DB.prepare("UPDATE quotes SET status=?,decided_day=?,decided_by=?,sent_day=COALESCE(sent_day,?) WHERE id=? AND site=? AND status IN ('draft','sent') RETURNING customer,lines,total").bind(yes ? "yes" : "no", day, by, day, id, site).first();
+  const r = await env.DB.prepare("UPDATE quotes SET status=?,decided_day=?,decided_by=?,sent_day=COALESCE(sent_day,?) WHERE id=? AND site=? AND status IN ('draft','sent') AND (? IS NULL OR (lines=? AND total=?)) RETURNING customer,lines,total").bind(yes ? "yes" : "no", day, by, day, id, site, shown?.lines ?? null, shown?.lines ?? null, shown?.total ?? null).first();
   if (!r) return null;
   if (yes) {
     const l = parse(r.lines, []), title = l.length === 1 ? l[0].what : `${l[0]?.what || "Job"} and ${l.length - 1} more`;
@@ -128,7 +129,14 @@ export async function handleCrm(request, env, site, email) {
       const r = await db.prepare("UPDATE invoices SET off_day=? WHERE id=? AND site=? AND off_day IS NULL AND paid_day IS NULL RETURNING id").bind(day, id, site).first(); if (!r) return fail("closed", 409);
       await db.prepare("UPDATE jobs SET invoice=NULL WHERE invoice=? AND site=?").bind(id, site).run(); return back("invoice", "invoices", N, id);
     }
-    case "business.save": { const b = business(d.item); await db.prepare("INSERT INTO business(site,json,updated_at,updated_by) VALUES(?,?,?,?) ON CONFLICT(site) DO UPDATE SET json=excluded.json,updated_at=excluded.updated_at,updated_by=excluded.updated_by").bind(site, JSON.stringify(b), at, email).run(); return json({ ok: true, business: b }); }
+    case "business.save": {
+      const b = business(d.item), was = await loadBusiness(env, site); await db.prepare("INSERT INTO business(site,json,updated_at,updated_by) VALUES(?,?,?,?) ON CONFLICT(site) DO UPDATE SET json=excluded.json,updated_at=excluded.updated_at,updated_by=excluded.updated_by").bind(site, JSON.stringify(b), at, email).run();
+      if (was.account && (was.sort !== b.sort || was.account !== b.account || was.bank !== b.bank)) {      // so nobody can quietly send customers' money somewhere else
+        const text = `The bank details on your invoices were just changed. The account number now ends in ${b.account.slice(-4) || "nothing"}.\n\nIf that was you, there's nothing to do. If it wasn't, message Adrian straight away and don't send any invoices.`;
+        for (const to of await owners(env, site)) await mail(env, to, "Your bank details were changed", text, text.split("\n\n").map(x => `<p>${x}</p>`).join("")).catch(e => console.error("bank email", String(e)));
+      }
+      return json({ ok: true, business: b });
+    }
   }
   return fail("op");
 }

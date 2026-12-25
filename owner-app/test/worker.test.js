@@ -152,8 +152,8 @@ test("crm: an enquiry becomes a customer once, and a quote answered on the custo
   await crm(ann, "quote.sent", { id: q1.id }); const at = "/d/" + q1.token, peek = await call(at, { headers: { "user-agent": "WhatsApp/2" } }), seen = () => db.prepare("SELECT seen_at FROM quotes WHERE id=?").get(q1.id).seen_at;
   assert.match(peek.text, /£116/); assert.match(peek.headers.get("content-security-policy"), /frame-ancestors 'none'/); assert.equal(seen(), null); await call(at, { cookie: ann }); assert.equal(seen(), null); await call(at); assert.ok(seen());
   assert.ok(!/900111|Low Road/.test(peek.text)); assert.equal((await call("/d/" + "0".repeat(32))).status, 404); assert.equal((await call(at, { method: "POST", body: "", headers: { origin: "https://evil.test" } })).status, 403);
-  mails.length = 0; const yes = saw => call(at, { method: "POST", body: "saw=" + saw, headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" } });
-  await yes(99); assert.equal(mails.length, 0); for (let i = 0; i < 2; i++) assert.equal((await yes(116)).status, 303);      // a price they haven't seen can't be agreed
+  mails.length = 0; const yes = saw => call(at, { method: "POST", body: "saw=" + (saw || "old"), headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" } });
+  const now = (await call(at)).text.match(/name="saw" value="(\w+)"/)[1]; await yes(); assert.equal(mails.length, 0); for (let i = 0; i < 2; i++) assert.equal((await yes(now)).status, 303);      // a price they haven't seen can't be agreed
   assert.equal(mails.length, 1); assert.match(mails[0], /Priya said yes to £116/); const a = (await call("/api/crm", { cookie: ann })).json; assert.equal(a.quotes[0].status, "yes"); assert.equal(a.jobs.length, 1); assert.equal(a.jobs[0].amount, 116); assert.equal(a.jobs[0].day, "");
   assert.equal((await call("/api/me", { cookie: ann })).json.enquiries.find(x => x.id === e.id).status, "won"); assert.match((await call(at)).text, /You said yes/); assert.equal((await crm(ann, "quote.save", { id: q1.id, lines: [{ what: "a", price: 1 }] })).status, 409); assert.match((await call("/api/alert", { cookie: ann })).json.title, /said yes/);
 });
@@ -165,6 +165,7 @@ test("crm: repeat jobs book the next visit once, undo takes it back", async () =
 test("crm: invoices need the owner's details, run in order, can't charge a job twice, and are cancelled, never deleted", async () => {
   const lines = [{ what: "Weekly", price: 48 }], j = (await crm(ann, "job.save", { customer: cust.id, item: { title: "One", day: londonDay(), amount: 48 } })).json.job;
   assert.equal((await crm(ann, "invoice.make", { customer: cust.id, lines })).json.error, "business"); const b = (await crm(ann, "business.save", { item: WAITING })).json.business; assert.equal(b.sort, "11-22-33");
+  mails.length = 0; await crm(ann, "business.save", { item: WAITING }); assert.equal(mails.length, 0); await crm(ann, "business.save", { item: { ...WAITING, account: "99998888" } }); assert.equal(mails.length, 1); assert.match(mails[0], /to ann@x.com: Your bank details were changed[^]*8888/); assert.ok(!/99998888/.test(mails[0])); await crm(ann, "business.save", { item: WAITING });
   const i = (await crm(ann, "invoice.make", { customer: cust.id, lines, jobs: [j.id] })).json.invoice; assert.equal(i.no, 1001); assert.equal(i.bill_to.address, "2 Low Road"); assert.equal((await crm(ann, "invoice.make", { customer: cust.id, lines, jobs: [j.id] })).json.error, "invoiced");
   const page = (await call("/d/" + i.token)).text; for (const t of ["11-22-33", "12345678", "1 High Street", "2 Low Road", "1001", "£48"]) assert.ok(page.includes(t), t);
   assert.equal((await crm(ann, "invoice.cancel", { id: i.id })).json.invoice.off_day, londonDay()); assert.match((await call("/d/" + i.token)).text, /nothing to pay/); assert.equal((await crm(ann, "invoice.paid", { id: i.id, paid: true })).status, 409);
@@ -178,4 +179,9 @@ test("crm: forgetting a customer keeps only the invoices; what customers type ca
 test("pages with a button never hide where it was pressed, or the browser sends \"null\" and we refuse it", async () => {
   mails.length = 0; await call("/api/login", { body: { email: "ann@x.com" }, ip: "9.9.9.9" }); const t = mails[0].match(/verify\?t=(\w+)/)[1]; assert.equal((await call("/api/verify?t=" + t)).headers.get("referrer-policy"), "same-origin");
   assert.equal((await call("/d/" + "0".repeat(32))).headers.get("referrer-policy"), "same-origin");
+});
+test("the morning tidy-up only takes what's past its time", async () => {
+  const d = y => londonDay(Date.now() - y * 365.25 * 864e5), left = t => db.prepare(`SELECT id FROM ${t} WHERE site='other' ORDER BY id`).all().map(r => r.id).join();
+  [["a", 1, "sent"], ["b", 3, "sent"], ["c", 3, "yes"], ["e", 8, "yes"]].forEach(([id, y, s], i) => { db.prepare("INSERT INTO quotes(id,site,customer,no,lines,total,status,day,until,token,created_at) VALUES(?,'other','x',?,'[]',1,?,?,?,?,'')").run(id, 900 + i, s, d(y), d(y), "t" + id); db.prepare("INSERT INTO invoices(id,site,customer,no,bill_to,lines,total,supplied,day,due,token,created_at) VALUES(?,'other','x',?,'{}','[]',1,'',?,'',?,'')").run(id, 900 + i, d(y), "t" + id); });
+  const had = db.prepare("SELECT COUNT(*) n FROM enquiries").get().n; await worker.scheduled({}, env); assert.equal(left("quotes"), "a,c"); assert.equal(left("invoices"), "a,b,c"); assert.equal(db.prepare("SELECT COUNT(*) n FROM enquiries").get().n, had);
 });

@@ -46,12 +46,12 @@ export default {
   },
   /* Every morning: tidy up, nudge about anyone left waiting overnight, and on the 1st send last month's report. */
   async scheduled(event, env) {
-    const now = Math.floor(Date.now() / 1000), day = londonDay(), old = londonDay(Date.now() - 730 * 864e5);
+    const now = Math.floor(Date.now() / 1000), day = londonDay(), old = londonDay(Date.now() - 730 * 864e5), tax = londonDay(Date.now() - 2557 * 864e5);
     await env.DB.batch([
       env.DB.prepare("DELETE FROM limits WHERE expires<?").bind(now), env.DB.prepare("DELETE FROM logins WHERE expires<?").bind(now),
       env.DB.prepare("DELETE FROM sessions WHERE expires<?").bind(now),
       env.DB.prepare("DELETE FROM enquiries WHERE day<?").bind(old),         // customers' details are not kept longer than two years
-      env.DB.prepare("DELETE FROM quotes WHERE day<? AND status<>'yes'").bind(old), env.DB.prepare("DELETE FROM invoices WHERE day<?").bind(londonDay(Date.now() - 2557 * 864e5))      // seven years covers tax records
+      env.DB.prepare("DELETE FROM quotes WHERE day<? OR (day<? AND status<>'yes')").bind(tax, old), env.DB.prepare("DELETE FROM invoices WHERE day<?").bind(tax)      // seven years covers tax records
     ]);
     const { results } = await env.DB.prepare("SELECT DISTINCT site FROM enquiries WHERE status='new' AND created_at<?").bind(new Date(Date.now() - 12 * 36e5).toISOString()).all();
     for (const r of results) await push(env, r.site);

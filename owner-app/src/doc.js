@@ -1,6 +1,6 @@
 /* The page a customer sees for a quote or an invoice: /d/<32 random letters and numbers>. No login, so the address is the key.
    It shows that one document and nothing else about anybody. */
-import { esc, money, parse, allow, who, londonDay } from "./util.js";
+import { esc, money, parse, allow, who, londonDay, sha } from "./util.js";
 import { loadBusiness, answer, digits } from "./crm.js";
 import { session } from "./auth.js";
 import { mail, owners, push, button } from "./notify.js";
@@ -34,12 +34,12 @@ export async function handleDoc(request, env, url, ctx) {
   let d = await db.prepare("SELECT q.*,c.name AS cname,c.address AS caddr FROM quotes q LEFT JOIN customers c ON c.id=q.customer AND c.site=q.site WHERE q.token=?").bind(key).first(); const quote = !!d;
   d ||= await db.prepare("SELECT * FROM invoices WHERE token=?").bind(key).first(); if (!d) return gone();
   const s = await db.prepare("SELECT slug,name,url,phone,theme,crm FROM sites WHERE slug=?").bind(d.site).first(); if (!s?.crm) return gone();
-  const b = await loadBusiness(env, d.site);
+  const b = await loadBusiness(env, d.site), version = quote ? (await sha(d.lines + "|" + d.total)).slice(0, 24) : "";
 
   if (request.method === "POST") {
     if (request.headers.get("origin") !== url.origin) return new Response("Please open the link again.", { status: 403 });
-    const saw = (await request.formData().catch(() => null))?.get("saw");      // the price on the page they pressed yes on. If it's changed since, they see the new one first
-    if (quote && saw === String(d.total) && d.until >= day && await answer(env, d.site, d.id, true, "them")) ctx.waitUntil((async () => {
+    const saw = (await request.formData().catch(() => null))?.get("saw");      // which version of the quote they pressed yes on. If it's changed since, they see the new one first
+    if (quote && saw === version && d.until >= day && await answer(env, d.site, d.id, true, "them", d)) ctx.waitUntil((async () => {
       await push(env, d.site); const link = `${env.APP_URL}/#quote/${d.id}`;
       for (const to of await owners(env, d.site)) await mail(env, to, `${d.cname} said yes to ${money(d.total)}`, `${d.cname} said yes to your quote for ${money(d.total)}.\n\nBook it in: ${link}`, `<p style="font-size:30px;font-weight:800;line-height:1.1">${esc(d.cname)} said yes to ${money(d.total)}</p>${button(link, "Book it in")}`);
     })());
@@ -55,7 +55,7 @@ export async function handleDoc(request, env, url, ctx) {
   const ask = t => s.phone ? `<a class="b o no" href="${wa ? `https://wa.me/${digits(s.phone)}?text=${encodeURIComponent(t)}` : `tel:${esc(s.phone.replace(/\s/g, ""))}`}">Ask a question</a>` : "", print = `<button class="o no" data-print>Save or print</button>`;
   const foot = `<footer class="in">${esc([b.legal && b.legal !== s.name ? `${b.legal}, trading as ${s.name}` : s.name, b.address, b.company && "Company number " + b.company, b.vat && "VAT number " + b.vat, s.phone].filter(Boolean).join("\n"))}</footer>`;
   if (quote) {
-    const no = "Q" + d.no, act = d.status === "yes" ? `<h2>You said yes. Thank you.</h2><p>${esc(s.name)} will be in touch to sort out the day.</p>` : d.status === "no" ? `<h2>This quote is closed.</h2><p>If you've changed your mind, just get in touch.</p>` : d.until < day ? `<h2>This quote ran out on ${long(d.until)}.</h2><p>Get in touch and we'll check the price for you.</p>` : `<h2>Happy with that?</h2><form method="post" class="no"><input type="hidden" name="saw" value="${d.total}"><button>Yes, go ahead</button></form>`;
+    const no = "Q" + d.no, act = d.status === "yes" ? `<h2>You said yes. Thank you.</h2><p>${esc(s.name)} will be in touch to sort out the day.</p>` : d.status === "no" ? `<h2>This quote is closed.</h2><p>If you've changed your mind, just get in touch.</p>` : d.until < day ? `<h2>This quote ran out on ${long(d.until)}.</h2><p>Get in touch and we'll check the price for you.</p>` : `<h2>Happy with that?</h2><form method="post" class="no"><input type="hidden" name="saw" value="${version}"><button>Yes, go ahead</button></form>`;
     return shell(s, `Quote from ${s.name}`, `<header><div class="in"><p>${esc(s.name)}</p><h1>${money(d.total)}</h1><p>Quote for ${esc(to.name)}</p></div></header><main><div class="in"><dl class="meta"><dt>Quote</dt><dd>${no}</dd><dt>Date</dt><dd>${long(d.sent_day || d.day)}</dd><dt>Good until</dt><dd>${long(d.until)}</dd></dl>${rows}${d.note ? `<p class="note">${esc(d.note)}</p>` : ""}</div><section class="act"><div class="in">${act}${ask(`Hi, I have a question about quote ${no}.`)}${print}</div></section></main>${foot}`);
   }
   const late = !d.paid_day && d.due < day, act = d.off_day ? `<h2>This invoice was cancelled.</h2><p>There's nothing to pay.</p>` : d.paid_day ? `<h2>Paid on ${long(d.paid_day)}. Thank you.</h2>` : `<h2>${late ? `This was due on ${long(d.due)}.` : `Please pay by ${long(d.due)}.`}</h2><p class="pay">Bank transfer to<br><b>${esc(b.bank)}</b><br>Sort code <b>${esc(b.sort)}</b><br>Account <b>${esc(b.account)}</b><br>Reference <b>${d.no}</b></p>`;

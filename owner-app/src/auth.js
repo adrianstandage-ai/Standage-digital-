@@ -26,7 +26,7 @@ export async function session(request, env) {
   if (!t) return null;
   const s = await env.DB.prepare("SELECT email FROM sessions WHERE token_hash=? AND expires>?").bind(await sha(t), now()).first();
   if (!s) return null;
-  const { results } = await env.DB.prepare("SELECT m.site,m.role,m.name AS person,s.name FROM members m JOIN sites s ON s.slug=m.site WHERE m.email=? ORDER BY s.name").bind(s.email).all();
+  const { results } = await env.DB.prepare("SELECT m.site,m.role,m.name AS person,s.name FROM members m JOIN sites s ON s.slug=m.site WHERE m.email=? ORDER BY m.rowid").bind(s.email).all();
   return results.length ? { email: s.email, sites: results } : null;
 }
 async function login(request, env, url, ctx) {
