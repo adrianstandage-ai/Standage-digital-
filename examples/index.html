@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <script>/* Christmas deal: £99 until the end of 31 December 2026, then the normal £149 shows by itself */if(Date.now()<Date.UTC(2027,0,1))document.documentElement.classList.add('deal99')</script>
+<link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/site.css">
 <style>
 .eh{padding-block:64px 58px}.eh h1{font-size:clamp(3.4rem,17vw,7.6rem)}
@@ -23,11 +24,15 @@
 </style>
 </head><body>
 <header class="top"><div class="w">
-  <a class="brand" href="/" aria-label="Standage Digital home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2C10 2 2 9.4 2 18.6c0 5 2.4 9.4 6.2 12.4L6.5 38l8.3-3.9c1.6.4 3.4.6 5.2.6 10 0 18-7.4 18-16.6S30 2 20 2z" fill="#C9A24A"/><text x="20" y="26.5" text-anchor="middle" font-family="Bricolage Grotesque, Trebuchet MS, sans-serif" font-weight="800" font-size="21" fill="#12212B">S</text></svg><span>Standage Digital</span></a>
-  <nav class="tabs" aria-label="Main"><a href="/">Home</a><a href="/examples/" aria-current="page">Examples</a><a href="/#prices">Prices</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a></nav>
-  <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="/">Home</a><a href="/examples/" aria-current="page">Examples</a><a href="/#prices">Prices</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a></nav></details>
+  <a class="brand" href="/">Standage<i>.</i>Digital</a>
+  <nav class="tabs" aria-label="Main"><a href="/examples/" aria-current="page">Examples</a><a href="/#prices">Prices</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a></nav>
   <a class="btn" href="/start/">Free draft</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </div></header>
+<dialog class="mn" id="menu" aria-label="Menu"><div><button class="x" type="button" aria-label="Close menu">×</button>
+  <nav aria-label="All pages"><a href="/">Home</a><a href="/examples/" aria-current="page">Examples</a><a href="/work/adalina-cleaning/">Adalina's story</a><a href="/#prices">Prices</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/reviews/">Reviews</a><a href="/contact/">Contact</a></nav>
+  <a class="btn" href="/start/">Get my free draft</a>
+  <p><a href="https://wa.me/447751435993">WhatsApp me</a><br><a href="tel:+447751435993">07751 435993</a><br>Basingstoke, Hampshire</p></div></dialog>
 <div data-sd="notice" data-sd-area="notice" hidden></div>
 <main>
 <section class="navy eh" aria-labelledby="h"><div class="w"><h1 id="h">Go on, play with them.</h1><p class="lead">Six demo websites for made-up businesses. Every one does something, and no two are alike. Yours won't look like any of them.</p></div></section>
@@ -61,10 +66,10 @@
 <section class="gold end"><div class="w"><h2>What would yours do?</h2><p class="lead">Tell me about your business and I'll make you a free draft. You only pay if you like it.</p><a class="btn dk" href="/start/">Get my free draft</a></div></section>
 </main>
 <footer class="ft"><div class="w">
-  <nav aria-label="Footer"><a href="/">Websites</a><a href="/examples/">Examples</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a><a href="/reviews/">Reviews</a><a href="/website-designer-basingstoke/">Website designer Basingstoke</a><a href="/website-cost-basingstoke/">Website cost</a><a href="/google-business-profile-basingstoke/">Google Business Profile help</a><a href="/terms/">Terms</a></nav>
-  <p>Standage Digital, Adrian Standage, Basingstoke, Hampshire. <a href="tel:+447751435993">07751 435993</a>, <a href="mailto:hello@standagedigital.co.uk">hello@standagedigital.co.uk</a>. Mon to Fri 9am to 5.30pm, Sat 9.30am to 4.30pm. The examples on this site are made-up businesses.</p>
+  <nav aria-label="Footer"><a href="/">Websites</a><a href="/examples/">Examples</a><a href="/work/adalina-cleaning/">Adalina's story</a><a href="/digital-help/">Google and social</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a><a href="/reviews/">Reviews</a><a href="/websites-for-cleaners/">Websites for cleaners</a><a href="/websites-for-builders/">Websites for builders and trades</a><a href="/websites-for-salons/">Websites for salons</a><a href="/website-designer-basingstoke/">Website designer Basingstoke</a><a href="/website-cost-basingstoke/">Website cost</a><a href="/google-business-profile-basingstoke/">Google Business Profile help</a><a href="/terms/">Terms</a></nav>
+  <p>Standage Digital, Adrian Standage, Basingstoke, Hampshire. <a href="tel:+447751435993">07751 435993</a>, <a href="mailto:hello@standagedigital.co.uk">hello@standagedigital.co.uk</a>. Mon to Fri 9am to 5.30pm, Sat 9.30am to 4.30pm. Adalina Cleaning is a real customer. The other examples are made-up businesses.</p>
 </div></footer>
-<script>(function(){var m=document.querySelector('.menu');document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false})})();</script>
+<script src="/ui.js"></script>
 <script>
 /* each phone plays only while you can see it, and not at all if the visitor has asked for less movement */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(e){e.forEach(function(x){var v=x.target;if(x.isIntersecting){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p)p.catch(function(){})}else v.pause()})},{threshold:.25});document.querySelectorAll('video').forEach(function(v){o.observe(v)})})();

@@ -53,6 +53,8 @@ section{padding-block:68px;position:relative}
 .shot0>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
 .shot0::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0A1F4480 0,#0A1F441f 16%,#0A1F4466 38%,#0A1F44d4 68%,#0A1F44f5)}
 .shot0>.bg{z-index:-2}
+/* pages whose first words sit near the top need the photo darker there */
+.shot0:not(.hero):not(.h0):not(.fin)::before{background:linear-gradient(180deg,#0A1F44e6,#0A1F44b8 45%,#0A1F44f2)}
 .shot0 .lead,.shot0 .soft{color:#E7ECF4}
 @media (min-width:900px){.shot0::before{background:linear-gradient(90deg,#0A1F44f2 0,#0A1F44c4 45%,#0A1F4466)}}
 .eb{font:700 .95rem/1.3 var(--body);letter-spacing:.02em;margin-bottom:14px;color:var(--gold)}
