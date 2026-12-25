@@ -4,7 +4,7 @@ import worker from "./src/worker.js";
 import { d1 } from "./demo/d1.js";
 import { seed } from "./demo/seed.js";
 import { sha } from "./src/util.js";
-const here = new URL(".", import.meta.url), KEY = "sd-practice-2", VER = KEY + ":v", TOKEN = "d".repeat(64);
+const here = new URL(".", import.meta.url), KEY = "sd-practice-3", VER = KEY + ":v", TOKEN = "d".repeat(64);
 let SQL, db, ver = "";
 const b64 = u => { let s = ""; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
 const save = () => { ver = String(Date.now()) + Math.random(); try { localStorage.setItem(KEY, b64(db.export())); localStorage.setItem(VER, ver); } catch { console.warn("This device has no room left for the practice copy"); } };
