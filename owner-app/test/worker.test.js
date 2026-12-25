@@ -11,6 +11,7 @@ const call = async (path, o = {}) => { const h = { "cf-connecting-ip": o.ip || "
   return { status: r.status, headers: r.headers, json: await r.clone().json().catch(() => null), text: await r.text() }; };
 const ask = (site, body, o = {}) => call(`/p/${site}/enquiry`, { body, headers: { origin: SITE }, ...o });
 async function login(email, ip) { mails.length = 0; await call("/api/login", { body: { email }, ip }); const code = mails[0].match(/(\d{8}) is your/)[1]; const r = await call("/api/code", { body: { email, code }, ip }); assert.equal(r.status, 200); return r.headers.getSetCookie()[0].split(";")[0]; }
+const cron = h => worker.scheduled({ scheduledTime: Date.UTC(2027, 0, 1, h) }, env);
 let db, ann, bob, ade;
 before(async () => {
   db = new DatabaseSync(":memory:"); for (const f of readdirSync(new URL("../migrations/", import.meta.url)).sort()) db.exec(readFileSync(new URL("../migrations/" + f, import.meta.url), "utf8"));
@@ -131,7 +132,7 @@ test("visits are counted; an unfinished month is compared like for like", async 
 });
 test("the morning job sends one report a month, never two", async () => {
   const real = Date.now; try { Date.now = () => Date.parse("2026-09-01T08:00:00Z"); db.prepare("INSERT INTO hits VALUES('lark','2026-08-10','visit','all',40)").run(); mails.length = 0;
-    await worker.scheduled({}, env); await worker.scheduled({}, env); assert.equal(mails.length, 1); assert.match(mails[0], /August: how your website did[\s\S]*40 visits/); } finally { Date.now = real; }
+    await cron(9); await cron(9); assert.equal(mails.length, 1); assert.match(mails[0], /August: how your website did[\s\S]*40 visits/); } finally { Date.now = real; }
 });
 test("logging out ends the session", async () => { const c = await login("bob@x.com", "9.9"); await call("/api/logout", { cookie: c, body: {} }); assert.equal((await call("/api/me", { cookie: c })).status, 401); });
 
@@ -183,7 +184,7 @@ test("pages with a button never hide where it was pressed, or the browser sends 
 test("the morning tidy-up only takes what's past its time", async () => {
   const d = y => londonDay(Date.now() - y * 365.25 * 864e5), left = t => db.prepare(`SELECT id FROM ${t} WHERE site='other' ORDER BY id`).all().map(r => r.id).join();
   [["a", 1, "sent"], ["b", 3, "sent"], ["c", 3, "yes"], ["e", 8, "yes"]].forEach(([id, y, s], i) => { db.prepare("INSERT INTO quotes(id,site,customer,no,lines,total,status,day,until,token,created_at) VALUES(?,'other','x',?,'[]',1,?,?,?,?,'')").run(id, 900 + i, s, d(y), d(y), "t" + id); db.prepare("INSERT INTO invoices(id,site,customer,no,bill_to,lines,total,supplied,day,due,token,created_at) VALUES(?,'other','x',?,'{}','[]',1,'',?,'',?,'')").run(id, 900 + i, d(y), "t" + id); });
-  const had = db.prepare("SELECT COUNT(*) n FROM enquiries").get().n; await worker.scheduled({}, env); assert.equal(left("quotes"), "a,c"); assert.equal(left("invoices"), "a,b,c"); assert.equal(db.prepare("SELECT COUNT(*) n FROM enquiries").get().n, had);
+  const had = db.prepare("SELECT COUNT(*) n FROM enquiries").get().n; await cron(8); assert.equal(left("quotes"), "a,c"); assert.equal(left("invoices"), "a,b,c"); assert.equal(db.prepare("SELECT COUNT(*) n FROM enquiries").get().n, had);
 });
 test("someone from the free draft form keeps their business name when they become a customer", async () => {
   await ask("lark", { name: "Bea", phone: "07700900222", message: "Business: Bea's Bakes\nWants: a website" }, { ip: "8.77" });
@@ -191,7 +192,7 @@ test("someone from the free draft form keeps their business name when they becom
   assert.equal(c.note, "Business: Bea's Bakes");
 });
 test("monthly invoices: raised once a month, on their day, sent by themselves only if the owner chose that", async () => {
-  const real = Date.now, at = d => Date.now = () => Date.parse(d + "T08:00:00Z"), morning = async d => { at(d); mails.length = 0; await worker.scheduled({}, env); };
+  const real = Date.now, at = d => Date.now = () => Date.parse(d + "T08:00:00Z"), morning = async d => { at(d); mails.length = 0; await cron(8); };
   const bills = id => db.prepare("SELECT no,supplied,day,due,total,sent_day,lines FROM invoices WHERE plan=? ORDER BY supplied").all(id), raw = id => db.prepare("SELECT * FROM plans WHERE id=?").get(id);
   try {
     at("2027-01-20"); ann = await login("ann@x.com", "7.7"); bob = await login("bob@x.com", "7.8"); ade = await login("ade@x.com", "7.9");
@@ -222,5 +223,50 @@ test("monthly invoices: raised once a month, on their day, sent by themselves on
     db.prepare("UPDATE plans SET auto=1 WHERE id=?").run(tap.id); await morning("2027-05-31"); assert.equal(bills(tap.id).at(-1).sent_day, null); assert.ok(!got.includes("mia@example.test"));
 
     await crm(ann, "customer.forget", { id: c.id }); assert.equal(raw(tap.id), undefined); assert.equal(bills(tap.id).length, 5, "invoices stay for tax");
+  } finally { Date.now = real; env.MAIL_MODE = "log"; delete env.MAILER; }
+});
+test("monthly invoices: moving the day can't bill a month twice", async () => {
+  const real = Date.now, at = d => Date.now = () => Date.parse(d + "T08:00:00Z");
+  try {
+    at("2027-07-01"); ann = await login("ann@x.com", "8.1"); const c = (await crm(ann, "customer.save", { item: { name: "Moved Day", email: "moved@example.test" } })).json.customer, item = { what: "Hosting", amount: 20, next: "2027-07-02" };
+    const p = (await crm(ann, "plan.save", { customer: c.id, item })).json.plan, n = () => db.prepare("SELECT supplied s FROM invoices WHERE plan=? ORDER BY s").all(p.id).map(x => x.s);
+    at("2027-07-02"); await cron(8); assert.deepEqual(n(), ["2027-07-02"]);
+    assert.equal((await crm(ann, "plan.save", { id: p.id, item: { ...item, next: "2027-07-15" } })).json.error, "billed");
+    db.prepare("UPDATE plans SET next='2027-07-15' WHERE id=?").run(p.id); at("2027-07-15"); await cron(8); assert.deepEqual(n(), ["2027-07-02"], "even if the date got through"); assert.equal(db.prepare("SELECT next FROM plans WHERE id=?").get(p.id).next, "2027-08-02");
+    assert.throws(() => db.prepare("INSERT INTO invoices(id,site,customer,no,bill_to,lines,total,supplied,day,due,plan,token,created_at) VALUES('dup','lark','c',9999,'{}','[]',1,'2027-07-20','2027-07-20','2027-07-20',?,'dup','x')").run(p.id), /UNIQUE/);
+    assert.equal((await crm(ann, "plan.save", { id: p.id, item: { ...item, next: "2027-08-15" } })).status, 200); at("2027-08-15"); await cron(8); assert.deepEqual(n(), ["2027-07-02", "2027-08-15"]);
+    await crm(ann, "plan.stop", { id: p.id });
+  } finally { Date.now = real; }
+});
+test("mornings: 40 busy sites stay inside 50 database calls, every email goes once, a failed one waits for the owner", async () => {
+  const real = Date.now, DB = env.DB, fetch0 = globalThis.fetch, wait = globalThis.setTimeout, at = d => Date.now = () => Date.parse(d + "T08:00:00Z"); let calls = 0, web = 0, open = 0, most = 0; const got = [], reply = {};
+  const count = s => new Proxy(s, { get: (t, k) => ["all", "first", "run", "raw"].includes(k) ? (...a) => { calls++; return t[k](...a); } : k === "bind" ? (...a) => count(t.bind(...a)) : k === "raw_" ? t : t[k] });
+  const visit = async h => { calls = web = 0; await cron(h); assert.ok(calls <= 50, `${calls} database calls at ${h}`); assert.ok(web <= 50, `${web} web calls at ${h}`); };
+  const biz = JSON.stringify({ legal: "A", address: "B", bank: "C", sort: "00-00-00", account: "00000000", days: 7 });
+  try {
+    at("2027-10-01");
+    for (let i = 0; i < 40; i++) {
+      const s = "m" + String(i).padStart(2, "0"); db.prepare("INSERT INTO sites(slug,name,url,email,crm,created_at) VALUES(?,?,?,?,1,'2026-01-01')").run(s, s, SITE, i ? `shop@${s}.test` : null); db.prepare("INSERT INTO members(email,site,role) VALUES(?,?,'owner')").run(`own@${s}.test`, s);
+      db.prepare("INSERT INTO business(site,json,updated_at) VALUES(?,?,'x')").run(s, i < 38 ? biz : "{}"); db.prepare("INSERT INTO push_subs(endpoint,site,email,created_at) VALUES(?,?,?,?)").run("https://push.test/" + s, s, `own@${s}.test`, "x");
+      db.prepare("INSERT INTO customers(id,site,name,email,created_at) VALUES(?,?,?,?,'x')").run("c" + s, s, "Pat", `pat@${s}.test`); db.prepare("INSERT INTO hits(site,day,kind,name,n) VALUES(?,'2027-09-10','visit','',5)").run(s);
+      db.prepare("INSERT INTO enquiries(id,site,name,day,created_at,status) VALUES(?,?,'Q','2027-09-30','2027-09-30T01:00:00Z','new')").run("e" + s, s);
+      db.prepare("INSERT INTO plans(id,site,customer,what,amount,start,next,auto,created_at) VALUES(?,?,?,'Care',10,?,?,1,'x')").run("p" + s, s, "c" + s, i < 38 ? "2027-10-01" : "2027-09-01", i < 38 ? "2027-10-01" : "2027-09-01");
+    }
+    env.DB = { prepare: s => count(DB.prepare(s)), batch: l => { calls++; return DB.batch(l.map(x => x.raw_ || x)); } };
+    env.MAIL_MODE = "resend"; env.MAIL_FROM = "Standage Digital <app@example.test>"; env.RESEND_API_KEY = "k"; globalThis.setTimeout = (f, ms) => wait(f, ms === 600 ? 0 : ms);
+    globalThis.fetch = async (u, o) => { web++; if (String(u).startsWith("https://push.test")) return new Response("", { status: 201 }); open++; most = Math.max(most, open); await new Promise(r => setImmediate(r)); open--; const m = JSON.parse(o.body), to = m.to[0]; if (to === "pat@m03.test") return new Response("no", { status: 500 }); got.push(`${to} ${m.subject}`); if (/^pat@/.test(to)) reply[to] = m.reply_to; return new Response("{}"); };
+    await visit(8); assert.equal(most, 1, "one email at a time"); await visit(9); const pats = () => got.filter(x => x.startsWith("pat@"));
+    for (let d = 2; d <= 14; d++) { at("2027-10-" + String(d).padStart(2, "0")); await visit(8); await visit(9); }
+    assert.equal(pats().length, 37); assert.equal(new Set(pats()).size, 37); assert.equal(db.prepare("SELECT COUNT(*) n FROM invoices WHERE plan LIKE 'pm%' AND sent_day IS NULL").get().n, 1); assert.equal(db.prepare("SELECT mail FROM invoices WHERE plan='pm03'").get().mail, 0);
+    assert.equal(reply["pat@m01.test"], "shop@m01.test"); assert.equal(reply["pat@m00.test"], "own@m00.test");
+    const reps = got.filter(x => /how your website did/.test(x)); assert.equal(new Set(reps).size, reps.length); assert.ok(reps.length >= 33, `${reps.length} reports`);
+  } finally { Date.now = real; env.DB = DB; env.MAIL_MODE = "log"; globalThis.fetch = fetch0; globalThis.setTimeout = wait; }
+});
+test("reports: one that didn't go is tried again the next morning, then never again", async () => {
+  const real = Date.now, at = d => Date.now = () => Date.parse(d + "T09:00:00Z");
+  try {
+    db.prepare("UPDATE meta SET value='sent' WHERE key LIKE 'report:%'").run(); db.prepare("INSERT OR IGNORE INTO meta(key,value) SELECT 'report:'||slug||':2027-11','sent' FROM sites WHERE slug<>'m00'").run(); db.prepare("INSERT INTO hits(site,day,kind,name,n) VALUES('m00','2027-11-10','visit','',5)").run();
+    let up = false; const got = []; env.MAIL_MODE = "service"; env.MAILER = { send: async m => { if (!up) return { ok: false, error: "down" }; got.push(m.to); return { ok: true }; } };
+    at("2027-12-01"); await cron(9); up = true; await cron(9); assert.equal(got.length, 0, "one try a day"); at("2027-12-02"); await cron(9); at("2027-12-03"); await cron(9); assert.deepEqual(got, ["own@m00.test"]);
   } finally { Date.now = real; env.MAIL_MODE = "log"; delete env.MAILER; }
 });

@@ -10,7 +10,7 @@ import { handleOwner } from "./owner.js";
 import { handleDoc } from "./doc.js";
 import { emailReports } from "./report.js";
 import { push } from "./notify.js";
-import { billPlans } from "./plans.js";
+import { billPlans, sendPlans } from "./plans.js";
 
 async function media(request, env, id) {
   const m = await env.DB.prepare("SELECT site,ct FROM media WHERE id=?").bind(id).first(), key = m && `sites/${m.site}/${id}`;
@@ -45,9 +45,16 @@ export default {
     } catch (e) { console.error(p, e?.stack || String(e)); return json({ ok: false, error: "server" }, 500); }
     return env.ASSETS ? env.ASSETS.fetch(request) : fail("not-found", 404);
   },
-  /* Every morning: tidy up, raise the monthly invoices, nudge about anyone left waiting overnight, and on the 1st send last month's report. */
+  /* Two visits a morning from one trigger, because each visit is only allowed 50 calls to the database.
+     8:00 tidy up, raise the monthly invoices, nudge about anyone left waiting overnight.
+     9:00 email any invoices that were left over, and in the first week of the month send last month's reports, a few sites a day. */
   async scheduled(event, env) {
-    const now = Math.floor(Date.now() / 1000), day = londonDay(), old = londonDay(Date.now() - 730 * 864e5), tax = londonDay(Date.now() - 2557 * 864e5);
+    if (new Date(event.scheduledTime).getUTCHours() === 9) {
+      await sendPlans(env, londonDay()).catch(e => console.error("plan emails", e?.stack || String(e)));
+      if (+londonDay().slice(8) <= 7) await emailReports(env);
+      return;
+    }
+    const now = Math.floor(Date.now() / 1000), old = londonDay(Date.now() - 730 * 864e5), tax = londonDay(Date.now() - 2557 * 864e5);
     await env.DB.batch([
       env.DB.prepare("DELETE FROM limits WHERE expires<?").bind(now), env.DB.prepare("DELETE FROM logins WHERE expires<?").bind(now),
       env.DB.prepare("DELETE FROM sessions WHERE expires<?").bind(now),
@@ -55,8 +62,7 @@ export default {
       env.DB.prepare("DELETE FROM quotes WHERE day<? OR (day<? AND status<>'yes')").bind(tax, old), env.DB.prepare("DELETE FROM invoices WHERE day<?").bind(tax)      // seven years covers tax records
     ]);
     await billPlans(env).catch(e => console.error("plans", e?.stack || String(e)));       // the rest of the morning still happens
-    const { results } = await env.DB.prepare("SELECT DISTINCT site FROM enquiries WHERE status='new' AND created_at<?").bind(new Date(Date.now() - 12 * 36e5).toISOString()).all();
+    const { results } = await env.DB.prepare("SELECT site FROM enquiries WHERE status='new' AND created_at<? GROUP BY site ORDER BY RANDOM() LIMIT 8").bind(new Date(Date.now() - 12 * 36e5).toISOString()).all();
     for (const r of results) await push(env, r.site);
-    if (day.endsWith("-01")) await emailReports(env);
   }
 };

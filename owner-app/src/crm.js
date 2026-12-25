@@ -133,6 +133,7 @@ export async function handleCrm(request, env, site, email) {
       const i = d.item || {}, x = { what: str(i.what, 120), amount: pounds(i.amount), next: real(i.next) ? i.next : "" }, was = id ? await one("plans", "id,customer,next,off_day") : null;
       if (id && (!was || was.off_day)) return fail("closed", 409);
       if (!x.what) return fail("what"); if (!x.amount) return fail("amount"); if (!x.next || (x.next <= day && x.next !== was?.next) || x.next > plus(day, 400)) return fail("next");
+      if (was && x.next !== was.next && await db.prepare("SELECT 1 AS n FROM invoices WHERE plan=? AND site=? AND substr(supplied,1,7)=?").bind(id, site, x.next.slice(0, 7)).first()) return fail("billed", 409);      // that month already has its invoice
       const c = was ? await one("customers", C, was.customer) : customer; if (!c) return fail("customer"); if (!ready(await loadBusiness(env, site))) return fail("business", 409);
       const auto = i.auto && reaches(env) && isEmail(c.email) ? 1 : 0;
       if (was) { await db.prepare("UPDATE plans SET what=?,amount=?,start=CASE WHEN next=? THEN start ELSE ? END,next=?,auto=? WHERE id=? AND site=? AND off_day IS NULL").bind(x.what, x.amount, x.next, x.next, x.next, auto, id, site).run(); return back("plan", "plans", P, id); }

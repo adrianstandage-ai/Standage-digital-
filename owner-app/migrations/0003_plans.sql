@@ -7,4 +7,5 @@ CREATE INDEX plans_next ON plans(next) WHERE off_day IS NULL;
 CREATE INDEX plans_customer ON plans(site, customer);
 CREATE UNIQUE INDEX plans_quote ON plans(quote) WHERE quote IS NOT NULL AND off_day IS NULL;      -- two taps can't set up the same one twice
 ALTER TABLE invoices ADD COLUMN plan TEXT;
-CREATE UNIQUE INDEX invoices_plan ON invoices(plan, supplied) WHERE plan IS NOT NULL;            -- a month is only ever billed once
+ALTER TABLE invoices ADD COLUMN mail INTEGER NOT NULL DEFAULT 0;      -- 1 = still to be emailed to the customer by us
+CREATE UNIQUE INDEX invoices_plan ON invoices(plan, substr(supplied,1,7)) WHERE plan IS NOT NULL;      -- a month is only ever billed once
