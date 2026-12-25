@@ -17,7 +17,7 @@ section{padding-block:68px;position:relative}
 .lead{font-size:1.2rem;line-height:1.45;margin-top:18px;max-width:36ch}
 @view-transition{navigation:auto}
 .sm{font-size:1rem;line-height:1.5}
-.dl{display:none}.deal99 .dl{display:inline}.deal99 .nodl{display:none!important}
+.dl{display:none}html:not(.deal99) .dl{display:none!important}.deal99 .dl{display:inline}.deal99 .nodl{display:none!important}
 /* section colours */
 .navy{background:var(--navy);color:#fff}.gold{background:var(--gold);color:var(--navy)}.paper{background:var(--paper)}.teal{background:var(--teal);color:#fff}.grey{background:var(--grey);color:#14181f}
 .navy .lead,.navy .soft{color:#D5DEEC}.teal .lead,.teal .soft{color:#CDE8EC}
