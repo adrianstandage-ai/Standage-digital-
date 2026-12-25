@@ -152,7 +152,7 @@ label.f{display:block;font-weight:700;margin-top:18px}
 <select name="Email"><option value="">Choose</option><option>I have one</option><option>No, I use Gmail or similar</option><option>I'd like one</option><option>Not sure</option></select></label>
 </fieldset>
 </details>
-<div class="note small">Privacy: Adrian Standage, trading as Standage Digital, Basingstoke. I'll only use your details to reply about your draft. Until you send it, your answers stay on this phone. This form is delivered through FormSubmit, a third-party form service. I won't sell your details, share them or add you to a mailing list. If we don't go ahead I'll delete them after 6 months, or sooner if you ask: email hello@standagedigital.co.uk.</div>
+<div class="note small">Privacy: Adrian Standage, trading as Standage Digital, Basingstoke. I'll only use your details to reply about your draft. Until you send it, your answers stay on this phone. When you do, it reaches me by email through FormSubmit, a third-party form service, and is saved in my own customer app, hosted by Cloudflare. I won't sell your details, share them or add you to a mailing list. If we don't go ahead I'll delete them within two years, or sooner if you ask: email hello@standagedigital.co.uk.</div>
 </section>
 </form>
 <section class="done" id="done"><h2>Thank you, that's with me.</h2>
@@ -188,19 +188,24 @@ f.addEventListener("submit",function(e){e.preventDefault();next.click()});
 /* the phone's Back button goes back a step instead of leaving the form */
 back.onclick=function(){history.back()};
 addEventListener("popstate",function(e){if(!sent)show(Math.min(N-1,(e.state&&e.state.s)||0))});
-function summary(){var o=[],m={};new FormData(f).forEach(function(v,k){if(!v||k[0]==="_")return;m[k]=m[k]?m[k]+", "+v:v});for(var k in m)o.push(k+": "+m[k]);return o.join("\n")}
+function summary(skip){var o=[],m={};new FormData(f).forEach(function(v,k){if(!v||k[0]==="_"||(skip&&skip.indexOf(k)>-1))return;m[k]=m[k]?m[k]+", "+v:v});for(var k in m)o.push(k+": "+m[k]);return o.join("\n")}
 next.onclick=function(){
 if(!el.Business.value.trim()){if(i)show(0);bad(el.Business,"Add your business name first.");return}
 if(i<N-1){history.pushState({s:i+1},"");show(i+1);return}
 var p=el.Phone.value.trim(),e=el.email.value.trim();
 if(!el.name.value.trim()){bad(el.name,"What's your name?");return}
 if(!p&&!e){bad(el.Phone,"Add a mobile number or an email so I can reply.");return}
+if(!e&&p.replace(/\D/g,"").length<7){bad(el.Phone,"That number looks short. Can you check it?");return}
 if(e&&!/^\S+@\S+\.\S+$/.test(e)){bad(el.email,"That email doesn't look right. Can you check it?");return}
 if(!$("ok").checked){bad($("ok"),"Tick the box so I'm allowed to contact you.");return}
 if(el._honey.value)return;
 clear();next.disabled=true;next.textContent="Sending…";
 var wa="https://wa.me/447751435993?text="+encodeURIComponent("Hi Adrian, I've just filled in the free draft form.\n\n"+summary());$("wa").href=wa;
-fetch(f.action,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(fin).catch(function(){
+/* two routes at once: the email, and Adrian's own app. One failing doesn't matter; the visitor only hears about it if both do */
+function within(x){return Promise.race([x,new Promise(function(_,no){setTimeout(no,12000)})]).then(function(){return true},function(){return false})}
+var mail=fetch(f.action,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){if(String(r.success)==="false")throw 0});
+var app=new Promise(function(ok){ok(window.SD.send({name:el.name.value.trim(),phone:p,email:e,service:"Free draft",message:summary(["name","Phone","email"]).slice(0,3000)}))}).then(function(r){if(!r||!r.ok)throw 0});
+Promise.all([within(mail),within(app)]).then(function(r){if(r[0]||r[1]){fin();return}
 next.disabled=false;next.textContent="Try again";err.innerHTML='That didn\'t send, but your answers are safe. <a href="'+wa+'">Send it on WhatsApp instead</a>.'})};
 function fin(){sent=true;forget();f.style.display="none";$("nav").style.display="none";document.querySelector(".bar").style.display="none";$("pv").hidden=true;$("done").style.display="block";$("stepLabel").textContent="Done";window.scrollTo(0,0);var h=$("done").querySelector("h2");h.tabIndex=-1;h.focus()}
 history.replaceState({s:0},"");show(0)})();
