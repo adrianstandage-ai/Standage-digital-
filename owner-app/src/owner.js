@@ -26,7 +26,8 @@ export async function handleOwner(request, env, url, me) {
       db.prepare("SELECT id,name,role,stars,text,status,day FROM reviews WHERE site=? ORDER BY created_at DESC LIMIT 200").bind(site),
       db.prepare("SELECT * FROM media WHERE site=? ORDER BY created_at DESC LIMIT 300").bind(site),
       db.prepare("SELECT id,day,text FROM worklog WHERE site=? ORDER BY day DESC LIMIT 5").bind(site)])).map(r => r.results);
-    return json({ ok: true, demo: !!env.DEMO, email: me.email, person: mine.person || "", role: mine.role, sites: me.sites.map(x => ({ slug: x.site, name: x.name })),
+    const tasks = mine.role === "owner" ? (await db.prepare("SELECT id,title,due,done FROM tasks WHERE site=? AND (done IS NULL OR done>=?) ORDER BY created_at LIMIT 500").bind(site, londonDay(Date.now() - 60 * 864e5)).all()).results : [];
+    return json({ ok: true, tasks, demo: !!env.DEMO, email: me.email, person: mine.person || "", role: mine.role, sites: me.sites.map(x => ({ slug: x.site, name: x.name })),
       site: { slug: s.slug, name: s.name, url: s.url, phone: s.phone, googleReview: s.google_review, theme: parse(s.theme, {}), crm: !!s.crm && mine.role === "owner", crmLink: mine.role === "owner" ? s.crm_link || "" : "" },
       content, updated: when, enquiries: enq, reviews: rev, photos: med.map(x => mediaItem(env, url.origin, x)), work: log, today: day });
   }
@@ -50,8 +51,29 @@ export async function handleOwner(request, env, url, me) {
   const d = await body(request, 60000);
   if (!d) return fail("format");
 
+  if (p === "/api/task") {             // the owner's own to-do list, never the support login's
+    if (mine.role !== "owner") return fail("role", 403);
+    const own = ID.test(d.id || ""), auto = /^x:[a-z0-9\/-]{1,80}$/.test(d.id || ""), later = n => londonDay(Date.now() + Math.round(num(n, 1, 90)) * 864e5);
+    if (d.op === "add") {
+      const t = { id: hex(8), title: str(d.title, 140), due: /^\d{4}-\d{2}-\d{2}$/.test(d.due || "") && d.due > day ? d.due : day, done: null };
+      if (!t.title) return fail("text");
+      if ((await db.prepare("SELECT COUNT(*) AS n FROM tasks WHERE site=? AND done IS NULL AND title<>''").bind(site).first()).n >= 200) return fail("many", 409);
+      await db.prepare("INSERT INTO tasks(site,id,title,due,created_at) VALUES(?,?,?,?,?)").bind(site, t.id, t.title, t.due, at).run();
+      return json({ ok: true, item: t });
+    }
+    if (!own && !auto) return fail("id");
+    if (d.op === "later" && auto) await db.prepare("INSERT INTO tasks(site,id,due,created_at) VALUES(?,?,?,?) ON CONFLICT(site,id) DO UPDATE SET due=excluded.due").bind(site, d.id, later(d.days), at).run();
+    else if (d.op === "delete") await db.prepare("DELETE FROM tasks WHERE site=? AND id=?").bind(site, d.id).run();
+    else if (own && ["later", "done", "undone"].includes(d.op)) {
+      const r = await (d.op === "later" ? db.prepare("UPDATE tasks SET due=? WHERE site=? AND id=? RETURNING id").bind(later(d.days), site, d.id) : db.prepare("UPDATE tasks SET done=? WHERE site=? AND id=? RETURNING id").bind(d.op === "done" ? day : null, site, d.id)).first();
+      if (!r) return fail("id", 404);
+    } else return fail("op");
+    return json({ ok: true, item: await db.prepare("SELECT id,title,due,done FROM tasks WHERE site=? AND id=?").bind(site, d.id).first() });
+  }
+
   if (p === "/api/content") {
     if (!KEYS.includes(d.key)) return fail("key");
+    if (d.key === "card" && mine.role !== "owner") return fail("role", 403);
     if (d.undo) { if (!(await undoContent(env, site, d.key, me.email))) return fail("nothing", 409); }
     else { const v = clean(d.key, d.value); if (!v) return fail("format"); await saveContent(env, site, d.key, v, me.email); }
     const { content } = await loadContent(env, site);
