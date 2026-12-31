@@ -104,6 +104,7 @@
 .rv{background:var(--grey)}.rv .cl{display:grid;gap:44px;margin-top:34px}.rv blockquote{font:700 clamp(1.6rem,6.8vw,2.6rem)/1.15 var(--display);letter-spacing:-.025em}.rv .s{letter-spacing:3px;color:#8a6410;font-size:1.3rem}.rv cite{font-style:normal;font-weight:600;display:block;margin-top:12px}
 /* last thing you see */
 .fin{min-height:86svh;display:flex;align-items:flex-end;padding-block:120px 60px}.fin h2{font-size:clamp(3rem,14vw,7rem);max-width:9ch;overflow-wrap:anywhere;line-height:.93}.fin .btn{margin:24px 8px 0 0}
+.fm{position:relative;width:min(360px,86vw);margin-inline:auto;border-radius:28px;overflow:hidden;background:#0A1F44;box-shadow:0 40px 70px -30px #000c}.fm video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}.fm .btn{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 14px 34px #0009}.film .cr{font-size:.85rem;margin-top:22px;max-width:38ch}@media (min-width:900px){.film .fm{width:360px}}
 </style>
 </head><body class="hm">
 <header class="top"><div class="w">
@@ -127,6 +128,9 @@
   <ul class="tk"><li>Your first draft is free, and it's designed for you</li><li><span class="dl">£99 to go live until 31 December, then £35 a month</span><span class="nodl"><span data-sd-price="starter">£149</span> to go live, then <span data-sd-price="live">£35</span> a month</span></li><li>Leave any month you like</li></ul>
 </div><button class="ph" type="button" id="hp" aria-label="Open the sample website"><span class="scr" id="hs" style="display:block" aria-hidden="true"></span></button></div></section>
 <div class="pk"><p id="pkl">Or tap what you do</p><div class="rl" id="rl" role="group" aria-labelledby="pkl"></div></div>
+
+<section class="teal film" id="watch" aria-labelledby="h2w"><div class="w two"><div><h2 id="h2w">We build websites. And a lot more.</h2><p class="lead">39 seconds on how your site can keep a busy business moving: the message already written, press send, next job.</p><p class="soft cr">Demo with made-up people. The robot is an AI animation. Music: "Nowhere Land" by Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited.</p></div>
+<div class="fm" id="fm"><video muted loop playsinline preload="none" width="360" height="640" poster="/img/promo/app-loop.webp" data-src="/img/promo/app-loop.mp4" aria-label="A short silent clip of the video"></video><button class="btn" type="button" id="fmb">&#9654;&nbsp; Watch with sound</button></div></div></section>
 
 <section class="ada" id="story" aria-labelledby="h2a"><div class="w"><h2 id="h2a">One week live. One new customer.</h2><p class="lead">Alina and Adina run Adalina Cleaning in Basingstoke. I built their website, their cards and their app. Here's how it went.</p></div>
 <div class="trk" id="trk"><div class="pin">
@@ -221,4 +225,8 @@ a.slice(0,3).forEach(function(r){var c=d.createElement('figure'),n=Math.max(1,Ma
 })();
 </script>
 <script src="https://sd-owner.adrianstandage.workers.dev/site.js" data-site="standage-digital" defer></script>
+<script>
+/* the film: a tiny silent loop until tapped, then the full video with sound */
+(function(){var b=document.getElementById('fmb'),f=document.getElementById('fm');if(!b)return;b.addEventListener('click',function(){var v=document.createElement('video');v.src='/img/promo/app-video.mp4';v.controls=true;v.setAttribute('playsinline','');v.poster='/img/promo/app-loop.webp';v.setAttribute('aria-label','Standage Digital video, 39 seconds');f.textContent='';f.appendChild(v);v.play().catch(function(){});v.focus()})})();
+</script>
 </body></html>
