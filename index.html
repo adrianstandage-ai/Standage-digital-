@@ -71,13 +71,13 @@
 /* Adalina: four moments */
 .ada{background:var(--teal);color:#fff;padding-block:78px 0}
 .ada h2{max-width:11ch;font-size:clamp(2.7rem,12.4vw,5.6rem)}
-.trk{height:330svh;margin-top:20px}.pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:78px 20px 18px}
+.trk{margin-top:28px}.pin{position:relative;--pw:min(320px,78vw,44svh);height:calc(var(--pw)*2.04 + 96px);overflow:hidden;display:flex;flex-direction:column;align-items:center;cursor:pointer}
 .mo{display:contents}.cpt{position:absolute;left:0;right:0;bottom:0;padding:90px 24px 46px;background:linear-gradient(#0F4A5C00,#0F4A5C 36%);z-index:3;opacity:0;transition:opacity .25s;pointer-events:none}.mo.on .cpt{opacity:1;transition-delay:.2s}
 .cpt b{display:block;font:800 clamp(2rem,8.8vw,2.7rem)/1 var(--display);letter-spacing:-.035em}.cpt span{display:block;margin-top:8px;font-size:1.16rem;line-height:1.4;max-width:30ch}
-.pin .ph{position:absolute;top:84px;width:min(330px,80vw,46svh);opacity:0;transform:translateY(36px) scale(.96);transition:opacity .4s,transform .5s}.mo.on .ph{opacity:1;transform:none}
+.pin .ph{position:absolute;top:6px;width:var(--pw);opacity:0;transform:translateY(36px) scale(.96);transition:opacity .4s,transform .5s}.mo.on .ph{opacity:1;transform:none}
 .pin .ph::after{display:none}.pin .scr img{width:100%;height:auto}
 .dots{position:absolute;bottom:22px;left:24px;display:flex;gap:6px;z-index:4}.dots i{width:26px;height:4px;border-radius:9px;background:#ffffff4d}.dots .on{background:var(--gold)}
-.flat .trk{height:auto;margin-top:46px}.flat .pin{position:static;height:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:0 max(20px,calc((100vw - 1200px)/2)) 20px;align-items:start}
+.flat .trk{height:auto;margin-top:46px}.flat .pin{cursor:auto;position:static;height:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:0 max(20px,calc((100vw - 1200px)/2)) 20px;align-items:start}
 .flat .mo{display:flex;flex-direction:column}.flat .pin .ph{position:static;opacity:1;transform:none;width:100%;max-width:270px;border-radius:38px;padding:7px}.flat .scr{border-radius:31px}.flat .cpt{position:static;opacity:1;background:none;padding:22px 4px 0}.flat .cpt b{font-size:1.7rem}.flat .dots{display:none}
 @media (max-width:899px){.flat .pin{grid-template-columns:repeat(2,1fr)}}@media (max-width:560px){.flat .pin{grid-template-columns:1fr;gap:50px}.flat .pin .ph{margin:0}}
 .ada-e{padding:44px 0 80px}.ada-e .sub{max-width:26ch;margin:0;font-size:clamp(1.7rem,7vw,2.6rem);line-height:1.08}.ada-e .btn{margin-top:26px}
@@ -129,9 +129,6 @@
 </div><button class="ph" type="button" id="hp" aria-label="Open the sample website"><span class="scr" id="hs" style="display:block" aria-hidden="true"></span></button></div></section>
 <div class="pk"><p id="pkl">Or tap what you do</p><div class="rl" id="rl" role="group" aria-labelledby="pkl"></div></div>
 
-<section class="teal film" id="watch" aria-labelledby="h2w"><div class="w two"><div><h2 id="h2w">We build websites. And a lot more.</h2><p class="lead">39 seconds on how your site can keep a busy business moving: the message already written, press send, next job.</p><p class="soft cr">Demo with made-up people. The robot is an AI animation. Music: "Nowhere Land" by Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited.</p></div>
-<div class="fm" id="fm"><video muted loop playsinline preload="none" width="360" height="640" poster="/img/promo/app-loop.webp" data-src="/img/promo/app-loop.mp4" aria-label="A short silent clip of the video"></video><button class="btn" type="button" id="fmb">&#9654;&nbsp; Watch with sound</button></div></div></section>
-
 <section class="ada" id="story" aria-labelledby="h2a"><div class="w"><h2 id="h2a">One week live. One new customer.</h2><p class="lead">Alina and Adina run Adalina Cleaning in Basingstoke. I built their website, their cards and their app. Here's how it went.</p></div>
 <div class="trk" id="trk"><div class="pin">
   <div class="mo on"><div class="ph"><div class="scr"><img src="/img/home/ad-card.webp" width="560" height="1212" alt="Alina's digital business card" loading="lazy"></div></div><p class="cpt"><b>They share a link.</b><span>In a local Facebook group. Free to post.</span></p></div>
@@ -157,8 +154,8 @@
 <div data-in><div class="msgs"><p class="bb u">Hi Adrian, can you put a cut and finish up to £42 please?</p><p class="bb a"><img src="/img/adrian-s.webp" width="34" height="34" alt="">Done. Have a look.</p></div>
 <div class="mini"><img src="/img/t/hair.webp" width="900" height="1200" alt="" loading="lazy"><div><b>Prices</b><dl><div><dt>Cut and finish</dt><dd><i>£38</i><i>£42</i></dd></div><div><dt>Colour</dt><dd><i>from £65</i></dd></div></dl><p class="sm" style="margin-top:12px;color:#56616f">An example, not a real salon.</p></div></div></div></div></section>
 
-<section class="gold owna" aria-labelledby="h2d"><div class="w two"><div><h2 id="h2d">Run it from your phone.</h2><p class="lead">See who's asked for a quote, reply, put up a notice and add photos, all from your phone. I'm running it on my own website first, and it's what I'm building for customers next.</p><a class="btn go" href="/apps/">See the apps</a></div>
-<div class="ph"><div class="scr"><video muted loop playsinline preload="none" width="540" height="1080" poster="/img/dashboard.webp" data-src="/img/dashboard.mp4" aria-label="A walk round the owner app, using a practice copy with made-up people"></video></div></div></div></section>
+<section class="gold owna film" id="watch" aria-labelledby="h2d"><div class="w two"><div><h2 id="h2d">Run it from your phone.</h2><p class="lead">See who's asked for a quote, reply, put up a notice and add photos, all from your phone. I'm running it on my own website first, and it's what I'm building for customers next.</p><a class="btn go" href="/apps/">See the apps</a><p class="soft cr">Demo with made-up people. The robot is an AI animation. Music: "Nowhere Land" by Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited.</p></div>
+<div class="fm" id="fm"><video muted loop playsinline preload="none" width="360" height="640" poster="/img/promo/app-loop.webp" data-src="/img/promo/app-loop.mp4" aria-label="A short silent clip of the video"></video><button class="btn" type="button" id="fmb">&#9654;&nbsp; Watch with sound</button></div></div></section>
 
 <section aria-labelledby="h2e" id="how"><div class="w"><h2 id="h2e">Three steps to live.</h2><ol class="st"><li><i>1</i><div><h3>Tell me what you do</h3><p>Your Facebook or Instagram page is usually enough to start.</p></div></li><li><i>2</i><div><h3>Try your free draft</h3><p>I send a private link. Open it on your phone and tell me what to change.</p></div></li><li><i>3</i><div><h3>Love it? Then you pay</h3><p>It goes live on your own web address. If you don't like it, you owe nothing.</p></div></li></ol></div></section>
 
@@ -210,13 +207,18 @@ set(cur);addEventListener('resize',function(){if(hs.offsetParent&&!hs.firstChild
 /* until they touch it, wander through a few trades */
 if(!reduce&&!name()&&!mine){var tour=['cafe','hair','garden','let','barber','builder'],n=0;setTimeout(function(){if(mine||name())return;timer=setInterval(function(){if(scrollY<innerHeight&&!d.hidden&&d.activeElement!==nm)set(Taste.by(tour[n++%tour.length]))},4200)},1500)}
 
-/* Adalina: pinned on a phone held upright, side by side everywhere else */
-var trk=$('trk'),sec=$('story'),mo=[].slice.call(trk.querySelectorAll('.mo')),dt=trk.querySelectorAll('.dots i'),lng=$('lng'),k=-1,q=false;
-function mode(){sec.classList.toggle('flat',reduce||innerWidth>=900||innerWidth>innerHeight||innerHeight<520)}
-function step(){q=false;if(sec.classList.contains('flat')){lng.style.transform='';return}var r=trk.getBoundingClientRect(),p=Math.max(0,Math.min(.999,-r.top/(r.height-innerHeight))),f=p*4,i=f|0;
-  if(i!==k){k=i;mo.forEach(function(m,j){m.classList.toggle('on',j===i);dt[j].classList.toggle('on',j===i)})}
-  if(i===1&&lng.offsetHeight)lng.style.transform='translateY('+(-(lng.offsetHeight-lng.parentNode.offsetHeight)*Math.min(1,(f-1)*1.15))+'px)'}
-mode();step();addEventListener('resize',function(){mode();step()});addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(step)}},{passive:true});
+/* Adalina: plays by itself on a phone held upright (tap for the next one), side by side everywhere else */
+var pin=d.querySelector('#trk .pin'),sec=$('story'),mo=[].slice.call(pin.querySelectorAll('.mo')),dt=pin.querySelectorAll('.dots i'),lng=$('lng'),k=0,tm=0,seen=false;
+function mode(){sec.classList.toggle('flat',reduce||innerWidth>=900||innerWidth>innerHeight||innerHeight<520);play()}
+function show(i){k=i;mo.forEach(function(m,j){m.classList.toggle('on',j===i);dt[j].classList.toggle('on',j===i)});
+  lng.style.transition='none';lng.style.transform='';
+  if(i===1){lng.offsetHeight;lng.style.transition='transform 4.2s ease-in-out .6s';lng.style.transform='translateY('+(-Math.max(0,lng.offsetHeight-lng.parentNode.offsetHeight))+'px)'}}
+function play(){clearTimeout(tm);if(!seen||sec.classList.contains('flat')){if(sec.classList.contains('flat')){lng.style.transition='none';lng.style.transform=''}return}
+  tm=setTimeout(function(){show((k+1)%4);play()},k===1?5400:3400)}
+pin.addEventListener('click',function(){if(!sec.classList.contains('flat')){show((k+1)%4);play()}});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){e=e[e.length-1];if(e.isIntersecting===seen)return;seen=e.isIntersecting;if(seen)show(0);play()},{threshold:.45}).observe(pin);
+addEventListener('resize',function(){var f=sec.classList.contains('flat');if(f!==(reduce||innerWidth>=900||innerWidth>innerHeight||innerHeight<520))mode()});
+mode();
 try{var t=Taste.by(Taste.trade());if(t)$('eb').src='/img/t/'+t.k+'.webp'}catch(e){}
 
 /* reviews Adrian has approved */
