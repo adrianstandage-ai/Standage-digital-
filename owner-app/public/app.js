@@ -1,12 +1,14 @@
 /* Owner app, front end. One page, no build step. Screens are plain functions that return html; taps go through ACT. */
 import { makeCrm } from "./crm.js";
 import { makeInstall } from "./install.js";
+import { makeDeck } from "./deck.js";
+import { makeCard } from "./card.js";
 const ADRIAN = "447751435993";                                   // Adrian's WhatsApp, for "ask for a change"
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], app = $("#app");
 const { clock, money, state, on: hoursOn, days: DAYS } = window.SD;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, one = (n, a, b) => n === 1 ? a : b;
-const I = { home: "M4 11.5 12 5l8 6.5V20h-5.5v-5.5h-5V20H4z", chat: "M4 5h16v11H10l-4.5 4v-4H4z", site: "M4 5h16v14H4zM4 9.5h16M7 7.2h.01M10 7.2h.01", chart: "M5 20v-7M12 20V5M19 20v-10", people: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.4a3.5 3.5 0 0 1 0 6.2M18 14.5c2.1.8 3.5 2.800 3.5 5.5", diary: "M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4", cash: "M17 7.5C16.300 5.9 14.9 5 13 5c-2.5 0-4 1.6-4 4v6.5c0 1.700-.8 3-2.2 3.5H17.5M6.5 12.5H14", back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", find: "M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM16 16l4.5 4.5", down: "M6 9l6 6 6-6", plus: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6 6 18", phone: "M6.5 4h3l1.5 4.5-2 1.5a11 11 0 0 0 5 5l1.5-2L20 14.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z", mail: "M4 6h16v12H4zM4 7l8 6 8-6" };
+const I = { home: "M4 11.5 12 5l8 6.5V20h-5.5v-5.5h-5V20H4z", chat: "M4 5h16v11H10l-4.5 4v-4H4z", site: "M4 5h16v14H4zM4 9.5h16M7 7.2h.01M10 7.2h.01", chart: "M5 20v-7M12 20V5M19 20v-10", people: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.4a3.5 3.5 0 0 1 0 6.2M18 14.5c2.1.8 3.5 2.800 3.5 5.5", diary: "M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4", cash: "M17 7.5C16.300 5.9 14.9 5 13 5c-2.5 0-4 1.6-4 4v6.5c0 1.700-.8 3-2.2 3.5H17.5M6.5 12.5H14", back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", find: "M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM16 16l4.5 4.5", down: "M6 9l6 6 6-6", plus: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6 6 18", phone: "M6.5 4h3l1.5 4.5-2 1.5a11 11 0 0 0 5 5l1.5-2L20 14.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z", mail: "M4 6h16v12H4zM4 7l8 6 8-6", tick: "M4.5 12.5l5 5L20 7" };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 let S = null, site = "", draft = null, timer;
 try { site = localStorage.getItem("sd-site") || ""; } catch {}
@@ -70,11 +72,11 @@ function begin() {
   return S.role !== "owner" || !l.length ? "" : `<div class="in"><div class="grp"><h2>Get set up</h2><span>${l.length} left</span></div>${l.map(([, g, a, b]) => `<${g[0] === "#" ? `a href="${g}"` : `button data-a="${g}"`} class="row"><strong>${a}</strong><em>${ic("next")}</em><p>${b}</p></${g[0] === "#" ? "a" : "button"}>`).join("")}<button class="txt" data-a="begun">I don't need these</button></div>`;
 }
 function home() {
-  const w = [...waiting()].reverse(), st = state(S.content.hours), off = nextOff(), n = w.length, t = S.site.theme, more = S.site.crm ? CRM.todo().length : 0, start = begin(), fresh = start && !S.enquiries.length && !S.crm?.customers.length;
-  app.innerHTML = tabs("") + `<header class="hero${t.photo ? "" : " bare"}">${t.photo ? `<img src="${esc(t.photo)}" alt="" style="object-position:${esc(t.focus || "50% 50%")}">` : ""}<div class="top"><div class="nm">${esc(S.site.name)}${st ? `<span class="st${st.open ? " on" : ""}">${st.text}</span>` : ""}</div><span class="tops"><button class="me" data-a="find" aria-label="Find anything">${ic("find")}</button><button class="me" data-a="account" aria-label="Your account">${esc((S.person || S.site.name)[0])}</button></span></div>
+  const w = [...waiting()].reverse(), st = state(S.content.hours), off = nextOff(), n = w.length, t = S.site.theme, own = S.role === "owner", more = own ? DECK.list().length - DECK.list().filter(x => x.key.startsWith("x:enquiries/")).length : 0, start = begin(), fresh = start && !S.enquiries.length && !S.crm?.customers.length;
+  app.innerHTML = tabs("") + `<header class="hero${t.photo ? "" : " bare"}${own && !fresh ? " low" : ""}">${t.photo ? `<img src="${esc(t.photo)}" alt="" style="object-position:${esc(t.focus || "50% 50%")}">` : ""}<div class="top"><div class="nm">${esc(S.site.name)}${st ? `<span class="st${st.open ? " on" : ""}">${st.text}</span>` : ""}</div><span class="tops"><button class="me" data-a="find" aria-label="Find anything">${ic("find")}</button><button class="me" data-a="account" aria-label="Your account">${esc((S.person || S.site.name)[0])}</button></span></div>
   <div class="slab">${n ? `<h1>${count(n)} ${one(n, "person is", "people are")} waiting for you.</h1><a class="btn" href="#enquiries/${w[0].id}">Answer ${esc(first(w[0].name))}</a>` : fresh ? `<h1>Welcome${S.person ? ", " + esc(first(S.person)) : ""}.</h1><p>Here's how to get set up.</p>` : `<h1>${more ? "Everyone's had an answer." : "You're all caught up."}</h1><p>${more ? `${count(more)} ${one(more, "thing", "things")} to do below.` : "Nobody is waiting for an answer."}</p>`}</div></header>
-  ${start}${INST.button()}
-  ${n ? `<div class="in"><ul class="people">${w.slice(0, 4).map(person).join("")}</ul></div>` : ""}
+  ${fresh ? start + INST.button() + DECK.html() : DECK.html() + start + INST.button()}${CARD.strip()}
+  ${n && !own ? `<div class="in"><ul class="people">${w.slice(0, 4).map(person).join("")}</ul></div>` : ""}
   ${off ? `<section class="ask"><div class="in"><h2>${esc(off[1])} is ${daysBetween(S.today, off[0]) === 0 ? "today" : daysBetween(S.today, off[0]) === 1 ? "tomorrow" : daysBetween(S.today, off[0]) < 7 ? wd(off[0]) : "on " + dm(off[0], { day: "numeric", month: "long" })}. Are you closed?</h2><div class="two"><button class="btn" data-a="shut" data-d="${off[0]}" data-l="${esc(off[1])}">Yes, closed</button><button class="btn o" data-a="openday" data-d="${off[0]}">No, open</button></div></div></section>` : ""}
   ${S.site.crm ? CRM.homeMid() : S.site.crmLink ? `<section class="ask" style="background:none"><div class="in"><h2>Customers, quotes and invoices</h2><p style="margin:12px 0 20px">They're in your back office, for both businesses.</p><a class="btn" href="${esc(S.site.crmLink)}">Open your back office</a></div></section>` : ""}
   <a class="sofar" href="#report" style="margin-top:${off || !n || S.site.crm || S.site.crmLink ? 0 : 34}px" id="sofar"><div class="in"><p>Visits to your website in the last 30 days</p><div class="n" id="sv">&nbsp;</div></div><div id="sg" style="height:142px"></div><div class="in trio" id="st" style="min-height:130px"></div><div class="in more">See this month's report${ic("next")}</div></a>
@@ -270,7 +272,7 @@ async function account() {
 }
 /* one box that finds people, prices and settings, whatever word the owner thinks of */
 const PLACES = [["Change a price", "Website, Prices", "website/prices", "price cost charge rate add remove"], ["Opening hours", "Website, Opening hours", "website/hours", "hours open close times week"], ["Take a day off", "Website, Opening hours", "website/hours", "holiday bank christmas easter closed shut day off away"], ["Put up a notice", "Website, Notice", "website/notice", "notice offer message banner news sale"], ["Add a photo or video", "Website, Photos", "website/photos", "photo picture image video gallery upload job"], ["Read and approve reviews", "Website, Reviews", "website/reviews", "review stars rating feedback approve"], ["Ask for a review", "Website, Reviews", "website/reviews", "review google ask link"],
-  ["This month's report", "Report", "report", "report visits visitors numbers stats traffic google money won"], ["Everyone who got in touch", "Enquiries", "enquiries", "enquiries messages customers leads people quotes contact"], ["Put this app on your home screen", "Your account", "@install", "install add home screen app icon desktop shortcut phone download"], ["Find the app's icon on your phone", "Your account", "@instfind", "icon lost missing where app drawer apps list home screen"], ["Turn on phone alerts", "Your account", "@account", "alerts notifications buzz phone sound"], ["Download my enquiries", "Your account", "@csv", "download export excel spreadsheet backup data"], ["Log out everywhere", "Your account", "@account", "lost stolen phone security log out"], ["Log out", "Your account", "@account", "log out sign password email account"]];
+  ["Your business card", "Home", "card", "card business contact qr code share save number vcard"], ["Your jobs", "Home", "@dall", "jobs to do todo list remember remind task done"], ["Add a job", "Home", "@dadd", "add job todo remember remind task note"], ["This month's report", "Report", "report", "report visits visitors numbers stats traffic google money won"], ["Everyone who got in touch", "Enquiries", "enquiries", "enquiries messages customers leads people quotes contact"], ["Put this app on your home screen", "Your account", "@install", "install add home screen app icon desktop shortcut phone download"], ["Find the app's icon on your phone", "Your account", "@instfind", "icon lost missing where app drawer apps list home screen"], ["Turn on phone alerts", "Your account", "@account", "alerts notifications buzz phone sound"], ["Download my enquiries", "Your account", "@csv", "download export excel spreadsheet backup data"], ["Log out everywhere", "Your account", "@account", "lost stolen phone security log out"], ["Log out", "Your account", "@account", "log out sign password email account"]];
 function hunt(q) {
   const w = q.toLowerCase().split(/\s+/).filter(Boolean), digits = q.replace(/\D/g, ""), has = t => w.every(x => t.includes(x));
   const go1 = PLACES.filter(p => !w.length || has((p[0] + " " + p[3]).toLowerCase())).map(p => `<button class="row" data-a="goto" data-g="${p[2]}"><strong>${p[0]}</strong><em>${ic("next")}</em><p>${p[1]}</p></button>`);
@@ -376,14 +378,18 @@ app.addEventListener("input", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
 const INST = makeInstall({ sheet, closeSheet, toast, ic, demo: () => !!S?.demo, redraw: () => { if (S && !location.hash.slice(1)) route(true); } }); Object.assign(ACT, INST.act);
+const KIT = { get S() { return S; }, $, app, esc, ic, one, money, api, toast, sheet, closeSheet, go, dm, first, calm, tabs, waiting, status, crm: () => CRM, redraw: () => location.hash.slice(1) ? route(true) : redrawHome() };
+const DECK = makeDeck(KIT), CARD = makeCard(KIT); Object.assign(ACT, DECK.act, CARD.act);
 const CRM = makeCrm({ get S() { return S; }, $, $$, app, esc, ic, one, money, api, toast, sheet, closeSheet, go, ago, dm, wd, at, first, intl, mobile, count, SRC, clock, tabs, person, waiting, cur, calm, ACT, party, csv, message: open, route: x => route(x), fresh: load });
 
 /* ---------- moving around ---------- */
+function redrawHome() { const y = scrollY; home(); scrollTo(0, y); }
 let leaving = false;
 function route(stay) {
   if (!S) return; closeSheet(); const [a, b, c, d] = location.hash.slice(1).split("/");
   if (!(a === "website" && b)) draft = null;
-  if (S.site.crm && CRM.screens[a]) CRM.screens[a](b, c, d);
+  if (a === "card") CARD.view(b);
+  else if (S.site.crm && CRM.screens[a]) CRM.screens[a](b, c, d);
   else ({ enquiries: () => b ? enquiry(b) : enquiries(), website: () => b ? edit(b) : website(), report: () => reportView(b) })[a]?.() ?? (["enquiries", "website", "report"].includes(a) || home());
   if (!stay) scrollTo(0, 0);
 }
@@ -396,6 +402,6 @@ addEventListener("hashchange", e => {
   }
   route();
 });
-document.addEventListener("visibilitychange", async () => { if (document.hidden || !S || draft || /^#(quote|invoice|job)\/(new|.*edit)|^#(job|plan)/.test(location.hash) || document.activeElement?.matches("input,textarea") || $(".sheet,.view,.party")) return; const was = JSON.stringify([S.enquiries, S.reviews, S.content, S.crm]); if (await load() && JSON.stringify([S.enquiries, S.reviews, S.content, S.crm]) !== was) { for (const k in reps) delete reps[k]; route(true); } });
+document.addEventListener("visibilitychange", async () => { if (document.hidden || !S || draft || /^#(quote|invoice|job)\/(new|.*edit)|^#(job|plan)/.test(location.hash) || document.activeElement?.matches("input,textarea") || $(".sheet,.view,.party")) return; const was = JSON.stringify([S.enquiries, S.reviews, S.content, S.crm, S.tasks]); if (await load() && JSON.stringify([S.enquiries, S.reviews, S.content, S.crm, S.tasks]) !== was) { for (const k in reps) delete reps[k]; route(true); } });
 async function boot() { app.innerHTML = `<div class="load"></div>`; if (window.sdReady) await window.sdReady; if (await load()) route(); app.removeAttribute("aria-busy"); if ("serviceWorker" in navigator && S && !S.demo) navigator.serviceWorker.register("sw.js").catch(() => {}); }
 boot();

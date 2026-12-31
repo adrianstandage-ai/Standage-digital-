@@ -28,3 +28,8 @@ A row in `sites` (their web addresses in `origins`, colours and photo in `theme`
 
 ## Monthly invoices
 A row in `plans` raises an invoice on its day each month (`src/plans.js`, run every morning with the rest). A month can't be billed twice, even if the day is moved. Emails go one at a time, and each invoice gets one try. If it fails, it waits for the owner. The one trigger (`0 8,9 * * *`) makes two visits: 8:00 raises invoices, 9:00 emails any left over and, in the first week of the month, the reports. The owner picks, for each one, whether it's emailed to the customer or waits for their tap. The email choice only opens up once `MAIL_MODE` is `resend`, because until then emails only reach Adrian. Demo, tests and the live app share the same rule (`reaches` in `src/notify.js`).
+
+## Jobs one at a time, and the business card
+
+- Home shows one job at a time ("Have you done this?"): new enquiries, the CRM's to-do list, reviews to read, and the owner's own added jobs (`public/deck.js`). "Later", and a yes that nothing else records, are rows in `tasks`. Owner only, never the support login.
+- `/c/<site>` is the owner's business card with save-to-contacts and a QR code (`src/card.js`). Nothing is public until they switch it on, and it shows only what they typed.

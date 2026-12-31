@@ -1,6 +1,6 @@
 /* What an owner can change on their own site. Everything is checked here before it is saved. */
-import { str, num, parse } from "./util.js";
-export const KEYS = ["prices", "hours", "notice"];
+import { str, num, parse, isEmail } from "./util.js";
+export const KEYS = ["prices", "hours", "notice", "card"];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const span = v => { if (!Array.isArray(v)) return null; const a = Math.round(num(v[0], 0, 1435)), b = Math.round(num(v[1], 5, 1440)); return b > a ? [a, b] : null; };
 
@@ -26,11 +26,15 @@ export function clean(key, v) {
     return { week: v.week.map(span), special };          // week[0] is Monday; null means shut
   }
   if (key === "notice") return { text: str(v.text, 160), on: !!v.on && !!str(v.text, 160), until: DAY.test(v.until || "") ? v.until : "" };
+  if (key === "card") {                              // the business card at /c/<site>. Nothing is public until `on`
+    const email = str(v.email, 120), o = { on: !!v.on, name: str(v.name, 60), job: str(v.job, 60), phone: str(v.phone, 30).replace(/[^\d+ ()-]/g, ""), email: isEmail(email) ? email : "", line: str(v.line, 140) };
+    return o.name && (o.phone || o.email) && (o.email || !email) ? o : null;
+  }
   return null;
 }
 export async function loadContent(env, site) {
   const { results } = await env.DB.prepare("SELECT key,json,updated_at FROM content WHERE site=?").bind(site).all();
-  const o = { prices: { items: [] }, hours: null, notice: { text: "", on: false, until: "" } }, at = {};
+  const o = { prices: { items: [] }, hours: null, notice: { text: "", on: false, until: "" }, card: null }, at = {};
   for (const r of results) if (KEYS.includes(r.key)) { o[r.key] = parse(r.json, o[r.key]); at[r.key] = r.updated_at; }
   return { content: o, at };
 }

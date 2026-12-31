@@ -270,3 +270,28 @@ test("reports: one that didn't go is tried again the next morning, then never ag
     at("2027-12-01"); await cron(9); up = true; await cron(9); assert.equal(got.length, 0, "one try a day"); at("2027-12-02"); await cron(9); at("2027-12-03"); await cron(9); assert.deepEqual(got, ["own@m00.test"]);
   } finally { Date.now = real; env.MAIL_MODE = "log"; delete env.MAILER; }
 });
+test("own jobs and later: the owner's alone, kept to their own site, never the support login's", async () => {
+  const task = (cookie, body, site) => call("/api/task", { cookie, body, site }), list = async (cookie, site) => (await call("/api/me", { cookie, site })).json.tasks;
+  assert.equal((await task(ade, { op: "add", title: "x" }, "lark")).status, 403);
+  const t = (await task(ann, { op: "add", title: "  Order cloths  " })).json.item; assert.equal(t.title, "Order cloths"); assert.equal(t.due, londonDay());
+  assert.equal((await task(ann, { op: "add", title: " " })).status, 400);
+  for (const op of ["done", "later", "undone"]) assert.equal((await task(bob, { op, id: t.id })).status, 404);        // someone else's job can't be touched
+  await task(bob, { op: "delete", id: t.id }); assert.equal((await list(ann)).length, 1); assert.equal((await list(bob)).length, 0);
+  assert.equal((await task(ann, { op: "done", id: t.id })).json.item.done, londonDay()); assert.equal((await task(ann, { op: "undone", id: t.id })).json.item.done, null);
+  assert.ok((await task(ann, { op: "later", id: t.id })).json.item.due > londonDay());
+  assert.ok((await task(ann, { op: "later", id: "x:quote/0011223344556677", days: 5 })).json.item.due > londonDay());
+  assert.equal((await task(ann, { op: "done", id: "x:quote/0011223344556677" })).status, 400); assert.equal((await task(ann, { op: "later", id: "../nope" })).status, 400);
+  assert.equal((await list(ade, "lark")).length, 0);
+});
+test("business card: nothing public until the owner turns it on; only what they typed goes on it", async () => {
+  const save = (value, cookie = ann, site) => call("/api/content", { cookie, site, body: { key: "card", value } });
+  assert.equal((await call("/c/lark")).status, 404); assert.equal((await call("/c/lark.vcf")).status, 404);
+  assert.equal((await save({ on: true, name: "Ann", phone: "07700 900001" }, ade, "lark")).status, 403);
+  assert.equal((await save({ on: true, name: "Ann" })).status, 400); assert.equal((await save({ on: true, name: "Ann", phone: "07700 900001", email: "nope" })).status, 400);
+  assert.equal((await save({ on: true, name: "Ann <b>Lee;", job: "Cleaner", phone: "07700 900001", email: "", line: "Hello,\nworld" })).status, 200);
+  const page = await call("/c/lark"); assert.equal(page.status, 200); assert.match(page.text, /Ann &lt;b&gt;Lee;/); assert.doesNotMatch(page.text, /ann@x\.com|<script/); assert.match(page.headers.get("content-security-policy"), /default-src 'none'/);
+  const v = await call("/c/lark.vcf"); assert.match(v.headers.get("content-type"), /text\/vcard/); assert.match(v.text, /FN:Ann <b>Lee\\;\r\n/); assert.match(v.text, /TEL;TYPE=CELL:07700 900001/); assert.match(v.text, /NOTE:Hello\\,world|NOTE:Hello\\,\\nworld/);
+  assert.match((await call("/c/lark/qr.svg")).text, /^<svg/);
+  assert.equal((await call("/p/lark/site")).json.card, undefined);                                                    // the website feed doesn't carry it
+  await save({ on: false, name: "Ann", phone: "07700 900001" }); assert.equal((await call("/c/lark")).status, 404); assert.equal((await call("/c/lark.vcf")).status, 404);
+});

@@ -20,15 +20,15 @@ export function makeCrm(K) {
   function todo() {
     const t = today(), l = [], stuck = plans().filter(p => p.next <= t && !ready(D().business));
     if (stuck.length) l.push(["money", "Add your bank details", "", `${stuck.length} monthly ${one(stuck.length, "invoice is", "invoices are")} waiting for them`, 1]);
-    for (const i of owing().filter(i => i.plan && !i.sent_day)) l.push(["invoice/" + i.id, `Send ${first(bill(i))}'s monthly invoice`, money(i.total), i.lines[0].what]);
+    for (const i of owing().filter(i => i.plan && !i.sent_day)) l.push(["invoice/" + i.id, `Send ${first(bill(i))}'s monthly invoice`, money(i.total), i.lines[0].what, 0, { ask: `Have you sent ${first(bill(i))}'s monthly invoice?`, open: "Send it", said: "Marked as sent.", run: async () => { await post("invoice.sent", { id: i.id }); } }]);
     for (const q of unplanned()) l.push([`plan/new/${q.customer}/${q.id}`, `Set up ${first(nm(q.customer))}'s monthly invoice`, money(firstMonth(q).price), "So next month's raises itself"]);
     for (const q of D().quotes.filter(q => q.status === "yes")) { const j = undated().find(j => j.quote === q.id); if (j) l.push(["job/" + j.id, `Book in ${first(nm(q.customer))}`, money(q.total), `Said yes ${rel(q.decided_day)}. Pick a day.`]); }
     for (const j of undated().filter(j => !j.quote)) l.push(["job/" + j.id, `Pick a day for ${first(nm(j.customer))}`, "", j.title]);
-    for (const i of owing().filter(i => i.due < t && (i.sent_day || !i.plan))) l.push(["invoice/" + i.id, `Chase ${first(bill(i))}`, money(i.total), `${days(gap(i.due, t))} late. A message is ready to send.`, 1]);
-    for (const j of missed()) l.push(["job/" + j.id, `Did you do ${first(nm(j.customer))}'s job?`, rel(j.day), j.title]);
+    for (const i of owing().filter(i => i.due < t && (i.sent_day || !i.plan))) l.push(["invoice/" + i.id, `Chase ${first(bill(i))}`, money(i.total), `${days(gap(i.due, t))} late. A message is ready to send.`, 1, { ask: `Have you chased ${first(bill(i))}?`, open: "See the message", later: 7, said: "Good. I'll ask again in a week if it's still unpaid." }]);
+    for (const j of missed()) l.push(["job/" + j.id, `Did you do ${first(nm(j.customer))}'s job?`, rel(j.day), j.title, 0, { open: "See the job", said: "Done. Next, getting paid for it.", run: async () => { await post("job.done", { id: j.id, done: true }); return () => post("job.done", { id: j.id, done: false }); } }]);
     for (const j of toBill()) l.push(["job/" + j.id, `Get paid by ${first(nm(j.customer))}`, money(j.amount), `${j.title}, done ${rel(j.day)}`]);
-    for (const q of out().filter(q => gap(q.sent_day, t) >= 3)) l.push(["quote/" + q.id, `Nudge ${first(nm(q.customer))}`, money(q.total), `Quote sent ${days(gap(q.sent_day, t))} ago${q.seen_at ? ". They've looked at it" : ". Not opened yet"}`]);
-    for (const q of D().quotes.filter(q => q.status === "draft")) l.push(["quote/" + q.id, `Send ${first(nm(q.customer))}'s quote`, money(q.total), "It's written but not sent"]);
+    for (const q of out().filter(q => gap(q.sent_day, t) >= 3)) l.push(["quote/" + q.id, `Nudge ${first(nm(q.customer))}`, money(q.total), `Quote sent ${days(gap(q.sent_day, t))} ago${q.seen_at ? ". They've looked at it" : ". Not opened yet"}`, 0, { ask: `Have you nudged ${first(nm(q.customer))} about the quote?`, open: "See the message", later: 5, said: "Good. I'll ask again in 5 days if there's no answer." }]);
+    for (const q of D().quotes.filter(q => q.status === "draft")) l.push(["quote/" + q.id, `Send ${first(nm(q.customer))}'s quote`, money(q.total), "It's written but not sent", 0, { ask: `Have you sent ${first(nm(q.customer))}'s quote?`, open: "Send it", said: "Marked as sent. I'll remind you to nudge them.", run: async () => { await post("quote.sent", { id: q.id }); } }]);
     return l;
   }
   const guess = () => forecast({ today: today(), invoices: live().map(i => ({ amount: i.total, due: i.due, paid: i.paid_day })), work: D().jobs.filter(j => !j.invoice && j.amount > 0).map(j => ({ amount: j.amount, day: j.day, repeat: j.status === "booked" ? j.repeat : "" })).concat(plans().map(p => ({ amount: p.amount, day: p.next, repeat: "month" }))), quotes: D().quotes.filter(q => q.status !== "draft").map(q => ({ amount: q.total, sent: q.sent_day, status: q.status })) });
@@ -58,9 +58,8 @@ export function makeCrm(K) {
     return l;
   }
   function homeMid() {
-    const l = todo(), f = guess(), ins = insights(f), js = D().jobs.filter(j => j.day === today()).sort((a, b) => a.time.localeCompare(b.time));
-    return `${js.length ? `<div class="in">${grp("Today", money(sumOf(js, j => j.amount)), js.map(jobRow).join(""))}</div>` : ""}<div class="in">${grp("To do", l.length, l.slice(0, 5).map(x => row(...x)).join(""))}${l.length > 5 ? `<button class="txt" data-a="ctodo">See all ${l.length}</button>` : ""}
-    <div class="quick"><button class="btn" data-a="cnew" data-k="quote">New quote</button><button class="btn" data-a="cnew" data-k="job">Book a job</button><button class="btn o" data-a="cnew" data-k="invoice">Invoice</button></div></div>${picture(f)}
+    const f = guess(), ins = insights(f), js = D().jobs.filter(j => j.day === today()).sort((a, b) => a.time.localeCompare(b.time));
+    return `${js.length ? `<div class="in">${grp("Today", money(sumOf(js, j => j.amount)), js.map(jobRow).join(""))}</div>` : ""}<div class="in"><div class="quick"><button class="btn" data-a="cnew" data-k="quote">New quote</button><button class="btn" data-a="cnew" data-k="job">Book a job</button><button class="btn o" data-a="cnew" data-k="invoice">Invoice</button></div></div>${picture(f)}
     ${ins.length ? `<section class="tells"><div class="in"><h2>What your numbers say</h2>${ins.slice(0, 5).map(([a, b, g]) => `<a href="#${g}"><b class="n">${a}</b><span>${esc(b)}</span></a>`).join("")}</div></section>` : ""}`;
   }
 
@@ -192,7 +191,7 @@ export function makeCrm(K) {
 
   Object.assign(K.ACT, {
     cbar(b) { const o = $("#bars output"); o.textContent = JSON.parse($("#bars").dataset.v)[+b.dataset.i]; $$("#bars button").forEach(x => x.setAttribute("aria-pressed", x === b)); },
-    ctodo() { sheet(`<h2>To do</h2>${todo().map(x => row(...x)).join("")}`); }, cpast: () => go("enquiries"),
+    cpast: () => go("enquiries"),
     cnew(b) { const k = b.dataset.k, d = b.dataset.d; closeSheet(); choose({ quote: "Who's the quote for?", job: "Who's the job for?", invoice: "Who's the invoice for?" }[k], id => go(`${k}/new/${id}${d ? "/" + d : ""}`)); },
     cedit: b => edit(b.dataset.id ? who(b.dataset.id) : null, b.dataset.id ? () => K.route(true) : null),
     async cforget(b) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again. Their details, quotes and jobs go for good. Invoices stay for your tax records."; return; } const id = b.dataset.id; await post("customer.forget", { id }); for (const k of ["quotes", "jobs", "plans"]) D()[k] = D()[k].filter(x => x.customer !== id); D().customers = D().customers.filter(x => x.id !== id); S().enquiries = S().enquiries.filter(e => D().links[e.id] !== id); closeSheet(); go("people"); toast("Removed"); },

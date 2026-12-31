@@ -8,7 +8,7 @@ cpSync(join(me, "public"), out, { recursive: true }); cpSync(join(me, "src"), jo
 for (const f of ["_headers", "sw.js", "manifest.webmanifest"]) rmSync(join(out, f));
 for (const f of ["d1.js", "seed.js"]) copyFileSync(join(me, "demo", f), join(out, "demo", f));
 copyFileSync(join(me, "demo/boot.js"), join(out, "boot.js")); writeFileSync(join(out, "demo/schema.sql"), readdirSync(join(me, "migrations")).sort().map(f => readFileSync(join(me, "migrations", f), "utf8")).join("\n")); rmSync(join(out, "src/index.js"));
-mkdirSync(join(out, "public"), { recursive: true }); copyFileSync(join(me, "public/forecast.js"), join(out, "public/forecast.js"));
+mkdirSync(join(out, "public"), { recursive: true }); for (const f of ["forecast.js", "qr.js"]) copyFileSync(join(me, "public", f), join(out, "public", f));
 for (const f of ["sql-wasm.js", "sql-wasm.wasm"]) copyFileSync(join(sql, f), join(out, "demo", f));
 const swap = (s, list) => { for (const [a, b] of list) { if (s.split(a).length !== 2) throw Error("Expected once: " + a.slice(0, 80)); s = s.replace(a, () => b); } return s; };
 

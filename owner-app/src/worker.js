@@ -2,12 +2,14 @@
    /            the app (public/)            /p/<site>/...  what the client's website reads and sends
    /api/...     the logged-in owner          /m/<id>        photos and videos
    /d/<key>     a quote or invoice, for the customer
+   /c/<site>    the owner's business card, once they have turned it on
    Bindings: DB (D1), MEDIA (R2), ASSETS. Vars: APP_URL, MAIL_MODE, MAIL_FROM. Secrets: RESEND_API_KEY, SALT. */
 import { json, fail, londonDay } from "./util.js";
 import { handleAuth, session } from "./auth.js";
 import { handlePublic } from "./public.js";
 import { handleOwner } from "./owner.js";
 import { handleDoc } from "./doc.js";
+import { handleCard } from "./card.js";
 import { emailReports } from "./report.js";
 import { push } from "./notify.js";
 import { billPlans, sendPlans } from "./plans.js";
@@ -33,6 +35,7 @@ export default {
     try {
       if (p.startsWith("/p/")) return (await handlePublic(request, env, url, ctx)) || fail("not-found", 404);
       if (p.startsWith("/d/")) return await handleDoc(request, env, url, ctx);
+      if (p.startsWith("/c/")) return await handleCard(request, env, url);
       const m = p.match(/^\/m\/([a-f0-9]{16})$/);
       if (m && request.method === "GET") return await media(request, env, m[1]);
       if (p.startsWith("/api/")) {
@@ -59,6 +62,7 @@ export default {
       env.DB.prepare("DELETE FROM limits WHERE expires<?").bind(now), env.DB.prepare("DELETE FROM logins WHERE expires<?").bind(now),
       env.DB.prepare("DELETE FROM sessions WHERE expires<?").bind(now),
       env.DB.prepare("DELETE FROM enquiries WHERE day<?").bind(old),         // customers' details are not kept longer than two years
+      env.DB.prepare("DELETE FROM tasks WHERE done<? OR (title='' AND due<?)").bind(old, old),
       env.DB.prepare("DELETE FROM quotes WHERE day<? OR (day<? AND status<>'yes')").bind(tax, old), env.DB.prepare("DELETE FROM invoices WHERE day<?").bind(tax)      // seven years covers tax records
     ]);
     await billPlans(env).catch(e => console.error("plans", e?.stack || String(e)));       // the rest of the morning still happens
